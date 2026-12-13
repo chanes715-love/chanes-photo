@@ -1117,11 +1117,11 @@
                         onSnapshot(configRef, (docSnap) => {
                             if (docSnap.exists()) {
                                 const data = docSnap.data();
-                                currentConfig.siteTitle = data.siteTitle || "2026臺中EDU-BUFFET課程流動心饗宴";
+                                currentConfig.siteTitle = data.siteTitle || "長安拍貼機";
                                 currentConfig.logoUrl = data.logoUrl || DEFAULT_LOGO;
                                 currentConfig.bgUrl = data.bgUrl || "";
                             } else {
-                                currentConfig = { siteTitle: "2026臺中EDU-BUFFET課程流動心饗宴", logoUrl: DEFAULT_LOGO, bgUrl: "" };
+                                currentConfig = { siteTitle: "長安拍貼機", logoUrl: DEFAULT_LOGO, bgUrl: "" };
                             }
                             applyConfigToUI();
                         }, () => {
