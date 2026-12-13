@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026臺中EDU-BUFFET課程流動心饗宴</title>
+    <title>長安拍貼機</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome -->
@@ -729,7 +729,7 @@
 
         const DEFAULT_LOGO = "https://placehold.co/200x200/0d3b8c/ffffff?text=EDU";
         let currentConfig = {
-            siteTitle: "2026臺中EDU-BUFFET課程流動心饗宴",
+            siteTitle: "長安拍貼機",
             logoUrl: DEFAULT_LOGO,
             bgUrl: ""
         };
@@ -775,7 +775,17 @@
         // ==========================================
         // 初始化 Firebase
         // ==========================================
-        let firebaseConfig = { apiKey: "dummy", projectId: "dummy", appId: "dummy" };
+      const firebaseConfig = {
+  apiKey: "AIzaSyC4xX1pgQECCv_0BPJ7c3evNJHDLPvZkmE",
+  authDomain: "photobooth-92401.firebaseapp.com",
+  projectId: "photobooth-92401",
+  storageBucket: "photobooth-92401.firebasestorage.app",
+  messagingSenderId: "948611804541",
+  appId: "1:948611804541:web:7503665164cc4ac6907014"
+};
+        // 給您的拍貼機取一個專屬的 ID
+        appId = 'my-custom-photo-booth';
+
         if (typeof __firebase_config !== 'undefined' && __firebase_config) {
             try { firebaseConfig = JSON.parse(__firebase_config); } catch (e) {}
         }
@@ -790,7 +800,7 @@
         }
 
         // 請在此填入您的 Google Apps Script 網址 (處理 Google Drive 上傳/刪除)
-        const GOOGLE_SCRIPT_URL = "請填入您的_Google_Apps_Script_網址";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxp0gkhMx2F_YeFzPG14d5HjZOT9gHnYhYZMNarRxXll1KraGFGwiGMVfAjx3bxngzn/exec";
 
         // ==========================================
         // 預設邊框 (使用 SVG Data URI)
