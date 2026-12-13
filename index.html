@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>長安拍貼機</title>
+    <title>2026臺中EDU-BUFFET課程流動心饗宴</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome -->
@@ -42,6 +42,16 @@
             background-size: 10px 10px;
             background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
         }
+        @keyframes bgFloatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes bgFloatGentle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(8px) rotate(-2deg); }
+        }
+        .animate-bg-float { animation: bgFloatSlow 6s ease-in-out infinite; }
+        .animate-bg-float-alt { animation: bgFloatGentle 7.5s ease-in-out infinite; }
     </style>
 
     <!-- 連線逾時保護：若 4 秒內未完成初始化，強制顯示拍貼機主畫面 -->
@@ -59,12 +69,16 @@
         }, 4000);
     </script>
 </head>
-<body class="min-h-screen text-gray-800 flex flex-col overflow-x-hidden bg-[#f8f9fa] relative z-0">
+<body class="min-h-screen text-gray-800 flex flex-col overflow-x-hidden bg-gradient-to-br from-[#cfe8ff] via-[#eef6ff] to-[#fef9c3] relative">
 
     <!-- 可愛動物風格 SVG 背景層 -->
-    <div id="dynamic-svg-bg" class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none transition-opacity duration-300">
-        <!-- 藍鳥 -->
-        <svg class="absolute top-[5%] left-[5%] w-32 h-32 md:w-48 md:h-48" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <div id="dynamic-svg-bg" class="fixed inset-0 z-0 overflow-hidden pointer-events-none transition-opacity duration-300">
+        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-sky-200/50 blur-3xl"></div>
+        <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-amber-200/50 blur-3xl"></div>
+        <div class="absolute top-1/3 left-1/4 w-64 h-64 rounded-full bg-pink-200/30 blur-3xl"></div>
+
+        <!-- 藍鳥 (左上) -->
+        <svg class="animate-bg-float absolute top-[6%] left-[3%] w-28 h-28 md:w-44 md:h-44 opacity-90 drop-shadow-sm" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
             <path d="M30,80 Q100,40 170,80 L160,110 L40,110 Z" fill="#2563eb"/>
             <path d="M80,80 L80,150 L120,150 L120,80 Z" fill="#2563eb"/>
             <path d="M40,110 L40,130 M60,110 L60,130 M140,110 L140,130 M160,110 L160,130 M90,150 L90,170 M100,150 L100,170 M110,150 L110,170" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
@@ -72,8 +86,8 @@
             <path d="M100,40 L115,20 L130,45 Z" fill="#eab308"/>
             <circle cx="90" cy="60" r="3" fill="#111827"/>
         </svg>
-        <!-- 紅毛獅子 -->
-        <svg class="absolute top-[5%] right-[5%] w-40 h-40 md:w-56 md:h-56" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- 紅毛獅子 (右上) -->
+        <svg class="animate-bg-float-alt absolute top-[6%] right-[3%] w-32 h-32 md:w-48 md:h-48 opacity-90 drop-shadow-sm" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
             <circle cx="100" cy="100" r="85" fill="#ff4d4f"/>
             <line x1="100" y1="15" x2="100" y2="40" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
             <line x1="160" y1="40" x2="142" y2="58" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
@@ -90,8 +104,18 @@
             <circle cx="85" cy="95" r="5" fill="#111827"/>
             <circle cx="115" cy="95" r="5" fill="#111827"/>
         </svg>
-        <!-- 綠色鱷魚 -->
-        <svg class="absolute bottom-[2%] right-[5%] w-64 h-32 md:w-80 md:h-40" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+        <!-- 可愛雲朵彩虹 (左下) -->
+        <svg class="animate-bg-float-alt absolute bottom-[3%] left-[3%] w-40 h-28 md:w-56 md:h-40 opacity-90 drop-shadow-sm" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+            <path d="M35,120 A85,85 0 0,1 205,120" fill="none" stroke="#f472b6" stroke-width="14" stroke-linecap="round"/>
+            <path d="M50,120 A70,70 0 0,1 190,120" fill="none" stroke="#facc15" stroke-width="14" stroke-linecap="round"/>
+            <path d="M65,120 A55,55 0 0,1 175,120" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="48" cy="122" r="22" fill="#ffffff"/>
+            <circle cx="72" cy="126" r="18" fill="#ffffff"/>
+            <circle cx="192" cy="122" r="22" fill="#ffffff"/>
+            <circle cx="168" cy="126" r="18" fill="#ffffff"/>
+        </svg>
+        <!-- 綠色鱷魚 (右下) -->
+        <svg class="animate-bg-float absolute bottom-[2%] right-[3%] w-52 h-28 md:w-72 md:h-36 opacity-90 drop-shadow-sm" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
             <path d="M20,120 L280,120 L280,90 L260,90 L250,70 L240,90 L220,90 L210,70 L200,90 L180,90 L170,70 L160,90 L140,90 L130,70 L120,90 L100,90 L90,70 L80,90 L60,90 Q20,90 20,120 Z" fill="#84cc16"/>
             <path d="M30,110 L40,100 L50,110 M60,110 L70,100 L80,110 M90,110 L100,100 L110,110 M120,110 L130,100 L140,110" stroke="#4d7c0f" stroke-width="3" fill="none" stroke-linejoin="round"/>
             <rect x="70" y="120" width="15" height="20" fill="#84cc16"/>
@@ -103,7 +127,7 @@
             <circle cx="125" cy="65" r="5" fill="#111827"/>
         </svg>
         <!-- 紫色小魚 -->
-        <svg class="absolute bottom-[18%] right-[30%] w-20 h-20 md:w-28 md:h-28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <svg class="animate-bg-float-alt absolute bottom-[22%] left-[8%] w-16 h-16 md:w-24 md:h-24 opacity-85" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
             <path d="M20,50 Q20,20 60,35 L60,65 Q20,80 20,50 Z" fill="#8b5cf6"/>
             <path d="M60,35 L90,25 L85,50 L90,75 L60,65 Z" fill="#8b5cf6"/>
             <line x1="70" y1="35" x2="70" y2="65" stroke="#4c1d95" stroke-width="3"/>
@@ -112,7 +136,7 @@
             <path d="M30,55 Q35,60 40,55" stroke="#111827" stroke-width="2" fill="none"/>
         </svg>
         <!-- 小蜜蜂 -->
-        <svg class="absolute bottom-[22%] right-[2%] w-16 h-16 md:w-20 md:h-20" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <svg class="animate-bg-float absolute bottom-[24%] right-[4%] w-14 h-14 md:w-20 md:h-20 opacity-90" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="50" cy="30" rx="15" ry="25" fill="white" opacity="0.8" transform="rotate(-30 50 30)"/>
             <ellipse cx="70" cy="30" rx="15" ry="25" fill="white" opacity="0.8" transform="rotate(30 70 30)"/>
             <rect x="20" y="40" width="60" height="40" rx="20" fill="#facc15"/>
@@ -126,7 +150,7 @@
     <!-- 全局自訂訊息提示 Toast -->
     <div id="custom-toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[100] hidden max-w-[90vw] bg-gray-900/95 text-white px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold text-center backdrop-blur-md transition-all"></div>
 
-    <!-- 全局自訂確認 / 輸入視窗 (取代瀏覽器原生 alert/confirm/prompt) -->
+    <!-- 全局自訂確認 / 輸入視窗 -->
     <div id="custom-dialog" class="fixed inset-0 bg-gray-900/60 z-[110] flex items-center justify-center hidden backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-gray-100">
             <h3 id="custom-dialog-title" class="text-lg font-black text-gray-800 mb-2">系統提示</h3>
@@ -148,7 +172,7 @@
     </div>
 
     <!-- 主視圖：拍貼機畫面 -->
-    <div id="view-booth" class="flex-1 flex flex-col items-center justify-center p-2 sm:p-3 relative hidden w-full overflow-y-auto no-scrollbar">
+    <div id="view-booth" class="flex-1 flex flex-col items-center justify-center p-2 sm:p-3 relative z-10 hidden w-full overflow-y-auto no-scrollbar">
         <!-- 頂部 Logo 與活動標題 -->
         <div class="flex items-center justify-center mb-2 md:mb-3 bg-white/80 px-4 sm:px-6 py-1.5 rounded-full backdrop-blur-sm shadow-sm max-w-[88vw]">
             <div class="w-9 h-9 md:w-12 md:h-12 mr-2.5 rounded-full overflow-hidden border-2 border-white shadow-sm bg-white flex items-center justify-center shrink-0">
@@ -160,7 +184,6 @@
         <!-- 相機與畫布容器 (4×6 吋 3:2 橫式與 2:3 直式動態切換) -->
         <div id="camera-container" class="relative w-full max-w-[min(96vw,94vh)] aspect-[3/2] bg-white p-1.5 sm:p-2 rounded-3xl shadow-xl overflow-hidden ring-1 ring-gray-200 shrink-0 transition-all duration-300">
             <div class="w-full h-full relative rounded-2xl overflow-hidden bg-gray-900">
-                <!-- 使用透明 1px 取代 display:none，避免 iOS Safari 暫停解碼鏡頭畫面 -->
                 <video id="webcam" autoplay playsinline muted class="absolute w-px h-px opacity-0 pointer-events-none"></video>
                 <canvas id="output_canvas" class="w-full h-full object-cover"></canvas>
                 
@@ -176,7 +199,7 @@
                     </button>
                 </div>
 
-                <!-- 鏡頭切換按鈕 (右下角) -->
+                <!-- 鏡頭切換按鈕 -->
                 <button id="btn-switch-camera" type="button" class="hidden absolute bottom-3 right-3 z-20 bg-black/55 hover:bg-black/75 text-white w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm shadow-md transition" title="切換前後鏡頭">
                     <i class="fa-solid fa-camera-rotate"></i>
                 </button>
@@ -191,10 +214,8 @@
 
         <!-- 控制按鈕列 -->
         <div class="mt-2.5 md:mt-3 flex flex-col items-center z-10 w-full max-w-[min(96vw,94vh)] shrink-0 mb-2 bg-white/80 px-3 sm:px-4 py-3 rounded-3xl backdrop-blur-md shadow-sm border border-white">
-            
-            <!-- ⭐ 方向與拍攝模式切換（橫式/直式 ＋ 單張/2張/4張/直式3連拍） -->
+            <!-- 方向與拍攝模式切換 -->
             <div class="flex flex-wrap items-center justify-center gap-2 w-full mb-2.5">
-                <!-- 橫式 / 直式 切換膠囊 -->
                 <div class="inline-flex items-center bg-white/95 p-1 rounded-full shadow-sm border border-blue-100">
                     <button id="btn-orient-landscape" type="button" class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-bold transition-all bg-[#0d3b8c] text-white shadow-sm">
                         <span class="inline-block w-3.5 h-2.5 border-[1.5px] border-current rounded-[2px]"></span>
@@ -206,7 +227,6 @@
                     </button>
                 </div>
 
-                <!-- 單張 / 2張 / 4張 / 直式3連拍 切換膠囊 -->
                 <div class="inline-flex items-center bg-white/95 p-1 rounded-full shadow-sm border border-blue-100">
                     <button id="btn-mode-1" type="button" class="px-3.5 py-1.5 rounded-full text-sm font-bold transition-all bg-[#0d3b8c] text-white shadow-sm whitespace-nowrap">
                         單張
@@ -236,12 +256,12 @@
                 </button>
             </div>
 
-            <!-- 目前邊框與背景選擇鈕 -->
+            <!-- 邊框與背景設定鈕 -->
             <button id="btn-open-frame-select" type="button" class="flex items-center gap-2 bg-white px-5 py-2 rounded-full shadow-sm text-gray-700 text-sm font-bold border border-gray-200 hover:bg-blue-50 hover:border-blue-200 transition transform hover:scale-[1.02] active:scale-95 w-full justify-center">
                 <i class="fa-solid fa-layer-group text-[#0d3b8c]"></i>
                 <span>邊框與背景：</span>
                 <span id="current-frame-name" class="text-pink-600 truncate max-w-[140px]">載入中...</span>
-                <span id="greenscreen-badge" class="hidden text-[11px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-bold">綠幕開</span>
+                <span id="greenscreen-badge" class="hidden text-[11px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-bold">AI背景開</span>
                 <i class="fa-solid fa-sliders text-gray-400 ml-1"></i>
             </button>
 
@@ -257,7 +277,7 @@
             <span class="hidden sm:inline">返回</span>
         </button>
 
-        <!-- 右上角：全螢幕切換 & 管理員入口按鈕 -->
+        <!-- 右上角：全螢幕切換 & 管理員入口 -->
         <div class="absolute top-4 right-4 flex items-center gap-2 z-40">
             <button type="button" class="btn-toggle-fullscreen bg-white/90 backdrop-blur shadow-md px-3.5 py-2 rounded-full text-gray-700 hover:text-[#0d3b8c] hover:bg-blue-50 transition text-xs sm:text-sm font-bold border border-gray-100 flex items-center gap-1.5" title="切換全螢幕">
                 <i class="fa-solid fa-expand text-[#0d3b8c] fullscreen-icon"></i>
@@ -270,14 +290,12 @@
     </div>
 
     <!-- 拍攝結果與下載視圖 -->
-    <div id="view-result" class="flex-1 flex flex-col items-center justify-center p-4 relative hidden">
-        <!-- 左上角：返回拍貼機 -->
+    <div id="view-result" class="flex-1 flex flex-col items-center justify-center p-4 relative z-10 hidden">
         <button id="btn-result-back" type="button" class="absolute top-4 left-4 bg-white/90 backdrop-blur shadow-md px-4 py-2 rounded-full text-gray-700 hover:text-[#0d3b8c] hover:bg-blue-50 transition text-xs sm:text-sm font-bold z-40 border border-gray-100 flex items-center gap-1.5" title="返回拍貼機">
             <i class="fa-solid fa-arrow-left text-[#0d3b8c]"></i>
             <span>返回</span>
         </button>
 
-        <!-- 右上角：全螢幕切換 -->
         <button type="button" class="btn-toggle-fullscreen absolute top-4 right-4 bg-white/90 backdrop-blur shadow-md px-3.5 py-2 rounded-full text-gray-700 hover:text-[#0d3b8c] hover:bg-blue-50 transition text-xs sm:text-sm font-bold z-40 border border-gray-100 flex items-center gap-1.5" title="切換全螢幕">
             <i class="fa-solid fa-expand text-[#0d3b8c] fullscreen-icon"></i>
             <span class="hidden sm:inline fullscreen-label">全螢幕</span>
@@ -319,7 +337,7 @@
     </div>
 
     <!-- 單純瀏覽照片視圖 (QRCode 掃描分享頁) -->
-    <div id="view-shared" class="flex-1 flex flex-col items-center justify-center p-4 bg-gray-900/90 relative hidden">
+    <div id="view-shared" class="flex-1 flex flex-col items-center justify-center p-4 bg-gray-900/90 relative z-10 hidden">
         <button id="btn-shared-back" type="button" class="absolute top-4 left-4 bg-white/90 backdrop-blur shadow-md px-4 py-2 rounded-full text-gray-700 hover:text-[#0d3b8c] hover:bg-blue-50 transition text-xs sm:text-sm font-bold z-40 border border-gray-100 flex items-center gap-1.5" title="返回拍貼機">
             <i class="fa-solid fa-arrow-left text-[#0d3b8c]"></i>
             <span>返回</span>
@@ -346,8 +364,8 @@
         </div>
     </div>
 
-    <!-- ⭐ 邊框與背景 側邊抽屜視窗（含本機上傳、透明洞說明、綠幕去背與虛擬背景） -->
-    <div id="modal-frame-select" class="fixed inset-0 bg-gray-900/45 z-50 flex justify-end hidden backdrop-blur-sm transition-opacity">
+    <!-- 邊框與背景 側邊抽屜視窗 -->
+    <div id="modal-frame-select" class="fixed inset-0 bg-gray-900/20 z-50 flex justify-end hidden transition-opacity">
         <div class="bg-white w-full max-w-md h-full shadow-2xl relative flex flex-col border-l border-gray-100">
             <!-- 頂部標題列 -->
             <div class="flex justify-between items-center px-6 py-5 border-b border-gray-100 shrink-0">
@@ -364,37 +382,51 @@
             <div class="flex-1 overflow-y-auto custom-scrollbar px-6 py-5 space-y-6">
                 <!-- 區塊一：選擇邊框 -->
                 <div>
-                    <h3 class="text-base font-black text-[#0d3b8c] mb-3">選擇邊框</h3>
+                    <h3 class="text-lg font-black text-[#0d3b8c] mb-3">選擇邊框</h3>
                     <div id="frame-select-grid" class="grid grid-cols-3 gap-3">
                         <!-- 邊框縮圖與「+上傳邊框」將由 JS 動態生成 -->
                     </div>
-                    <input type="file" id="input-upload-frame" accept="image/png,image/webp,image/*" class="hidden">
+                    <input type="file" id="input-upload-frame" accept="image/png,image/*" class="hidden">
 
-                    <!-- 黃色自訂邊框規範提示框 -->
-                    <div class="mt-4 bg-[#fefce8] border border-[#fef08a] rounded-2xl p-4 text-sm text-slate-700 leading-relaxed">
-                        <span class="mr-1">📐</span>
-                        自訂邊框請用 <strong class="text-slate-900">PNG</strong>，尺寸 <strong class="text-slate-900">1800×1200</strong>（橫）或 <strong class="text-slate-900">1200×1800</strong>（直），拍照的地方要「挖空成透明」。挖 2 個或 4 個透明洞，選 2 張／4 張時照片會自動放進每個洞；只有 1 個洞時會自動分格。
+                    <!-- 邊框尺寸與透明洞自動偵測說明 -->
+                    <div class="mt-4 bg-[#fefce8] border border-amber-200/80 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <p>
+                            📐 自訂邊框請用 <strong>PNG</strong>，尺寸 <strong>1800×1200（橫）</strong>或 <strong>1200×1800（直）</strong>，拍照的地方要「挖空成透明」。挖 2 個或 4 個透明洞，選 2 張／4 張時照片會自動放進每個洞；只有 1 個洞時會自動分格。
+                        </p>
+                        <p id="frame-holes-status" class="hidden mt-2 text-xs font-bold text-[#0d3b8c] bg-white/80 px-2.5 py-1.5 rounded-lg border border-amber-200"></p>
                     </div>
-                    <p id="frame-holes-status" class="mt-2 text-xs font-bold text-[#0d3b8c]/80 hidden"></p>
                 </div>
 
                 <hr class="border-gray-100">
 
-                <!-- 區塊二：綠幕去背 -->
+                <!-- 區塊二：背景去背替換 (支援免綠布 AI 人像去背 & 綠幕去背) -->
                 <div>
                     <h3 class="text-xl font-black text-[#0d3b8c] mb-3 flex items-center gap-2">
                         <span class="inline-block w-5 h-5 rounded-md bg-gradient-to-br from-emerald-400 to-green-600 shadow-sm"></span>
-                        綠幕去背
+                        去背換背景（相機畫面）
                     </h3>
 
-                    <!-- 開啟綠幕去背開關卡片 -->
-                    <label for="toggle-greenscreen" class="flex items-center gap-3.5 bg-[#f0f6ff] hover:bg-blue-50 border border-blue-100 rounded-2xl px-4 py-4 cursor-pointer transition select-none">
-                        <input id="toggle-greenscreen" type="checkbox" class="w-6 h-6 rounded-md accent-[#0d3b8c] cursor-pointer">
-                        <span class="text-lg font-black text-[#0d3b8c]">開啟綠幕去背</span>
+                    <label for="toggle-greenscreen" class="flex items-center justify-between gap-3 bg-[#f0f6ff] hover:bg-blue-50 border border-blue-100 rounded-2xl px-4 py-3.5 cursor-pointer transition select-none">
+                        <div class="flex items-center gap-3">
+                            <input id="toggle-greenscreen" type="checkbox" class="w-6 h-6 rounded-md accent-[#0d3b8c] cursor-pointer">
+                            <span class="text-lg font-black text-[#0d3b8c]">開啟去背換背景</span>
+                        </div>
+                        <span id="bg-replace-status" class="text-xs font-bold text-slate-400">未開啟</span>
                     </label>
 
-                    <!-- 去背強度滑桿 -->
-                    <div class="mt-5">
+                    <div class="grid grid-cols-2 gap-2 mt-3">
+                        <button id="btn-keymode-ai" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black border-2 transition bg-[#0d3b8c] text-white border-[#0d3b8c] shadow-sm">
+                            ✨ AI 人像去背（免綠布）
+                        </button>
+                        <button id="btn-keymode-chroma" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black border-2 transition bg-white text-[#0d3b8c] border-blue-100 hover:bg-blue-50">
+                            🟩 綠幕去背（需綠布）
+                        </button>
+                    </div>
+                    <p id="keymode-hint" class="mt-2 text-xs text-slate-500 leading-relaxed">
+                        💡 選擇下方背景後，會即時套用在<strong>相機拍攝畫面的人物背後</strong>（免綠布，任何空間皆可使用）。
+                    </p>
+
+                    <div class="mt-4">
                         <div class="flex justify-between items-center mb-2">
                             <label for="slider-chroma-strength" class="text-base font-bold text-[#0d3b8c]">去背強度</label>
                             <span id="chroma-strength-val" class="text-xs font-bold bg-blue-50 text-[#0d3b8c] px-2.5 py-1 rounded-full">60%</span>
@@ -406,8 +438,7 @@
                         </div>
                     </div>
 
-                    <!-- 區塊三：選擇虛擬背景 -->
-                    <div id="virtual-bg-section" class="mt-6">
+                    <div id="virtual-bg-section" class="mt-5">
                         <h4 class="text-base font-bold text-[#0d3b8c] mb-3">選擇替換背景</h4>
                         <div id="bg-select-grid" class="grid grid-cols-3 gap-3">
                             <!-- 虛擬背景縮圖與「+上傳背景」將由 JS 動態生成 -->
@@ -446,11 +477,11 @@
             <form id="form-login" class="flex flex-col gap-4">
                 <div>
                     <label class="block text-sm font-bold text-gray-600 mb-1">帳號</label>
-                    <input type="text" id="login-username" placeholder="" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
+                    <input type="text" id="login-username" placeholder="預設: admin" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-600 mb-1">密碼</label>
-                    <input type="password" id="login-password" placeholder="" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
+                    <input type="password" id="login-password" placeholder="預設: admin123" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
                 </div>
                 <button type="submit" id="btn-submit-login" class="w-full bg-gray-800 text-white py-3 rounded-xl font-bold hover:bg-gray-900 transition mt-2 shadow-md">
                     安全登入
@@ -461,13 +492,13 @@
     </div>
 
     <!-- 管理員控制台 -->
-    <div id="view-admin-dashboard" class="flex-1 flex flex-col bg-[#f8f9fa]/95 backdrop-blur-md hidden h-screen overflow-hidden">
+    <div id="view-admin-dashboard" class="flex-1 flex flex-col bg-[#f8f9fa]/95 backdrop-blur-md relative z-10 hidden h-screen overflow-hidden">
         <header class="bg-white shadow-sm px-4 sm:px-6 py-4 flex justify-between items-center z-10 border-b border-gray-200">
             <h1 class="font-cute text-lg md:text-2xl font-black text-gray-800 flex items-center gap-2 overflow-hidden">
                 <div class="w-8 h-8 rounded-full overflow-hidden border border-gray-200 shadow-sm bg-white flex items-center justify-center shrink-0">
                     <img src="https://placehold.co/200x200/0d3b8c/ffffff?text=EDU" alt="Logo" class="dynamic-site-logo w-full h-full object-contain p-0.5" onerror="this.src='https://placehold.co/200x200/0d3b8c/ffffff?text=EDU'">
                 </div>
-                <span class="dynamic-site-title text-[#2c3e50] truncate">長安拍貼機</span> <span class="text-base sm:text-lg text-pink-600 shrink-0">後台</span>
+                <span class="dynamic-site-title text-[#2c3e50] truncate">2026臺中EDU-BUFFET課程流動心饗宴</span> <span class="text-base sm:text-lg text-pink-600 shrink-0">後台</span>
             </h1>
             <div class="flex gap-2 sm:gap-4 items-center shrink-0">
                 <span id="admin-user-display" class="text-sm font-bold text-gray-600 hidden md:block bg-gray-100 px-3 py-1 rounded-full"></span>
@@ -603,8 +634,46 @@
         import { getAuth, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, signInWithCustomToken, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDoc, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+        // =========================================================================
+        // ⭐⭐⭐ 【資料庫與雲端硬碟設定區】請在這裡填入您的 Firebase 與 GAS 設定 ⭐⭐⭐
+        // =========================================================================
+        const firebaseConfig = {
+  apiKey: "AIzaSyC4xX1pgQECCv_0BPJ7c3evNJHDLPvZkmE",
+  authDomain: "photobooth-92401.firebaseapp.com",
+  projectId: "photobooth-92401",
+  storageBucket: "photobooth-92401.firebasestorage.app",
+  messagingSenderId: "948611804541",
+  appId: "1:948611804541:web:7503665164cc4ac6907014"
+};
+      
+
+
+        // 若在雲端預覽環境執行，自動套用環境變數的設定
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            try { firebaseConfig = JSON.parse(__firebase_config); } catch (e) {}
+        }
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-photo-booth';
+
+        // ⭐ 請在這裡填入您用來處理 Google Drive 照片上傳／刪除的 Google Apps Script 網址
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxp0gkhMx2F_YeFzPG14d5HjZOT9gHnYhYZMNarRxXll1KraGFGwiGMVfAjx3bxngzn/exec";
+        // =========================================================================
+
+        // 初始化 Firebase 連線
+        let db = null, auth = null, currentUserId = null;
+        try {
+            if (firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("請填入")) {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            } else {
+                console.info("尚未填入 Firebase 金鑰，目前以本機離線模式運行");
+            }
+        } catch (e) {
+            console.warn("Firebase 初始化失敗，將以離線模式運行:", e);
+        }
+
         // ==========================================
-        // 自訂通知與確認視窗工具 (取代原生 alert/confirm/prompt)
+        // 自訂通知與確認視窗工具
         // ==========================================
         let toastTimer = null;
         function showToast(message, duration = 3000) {
@@ -627,19 +696,9 @@
 
                 titleEl.innerText = title;
                 msgEl.innerText = message;
-
-                if (showInput) {
-                    inputEl.value = defaultValue;
-                    inputEl.classList.remove('hidden');
-                } else {
-                    inputEl.classList.add('hidden');
-                }
-
-                if (showCancel) {
-                    btnCancel.classList.remove('hidden');
-                } else {
-                    btnCancel.classList.add('hidden');
-                }
+                inputEl.classList.toggle('hidden', !showInput);
+                if (showInput) inputEl.value = defaultValue;
+                btnCancel.classList.toggle('hidden', !showCancel);
 
                 dialog.classList.remove('hidden');
                 if (showInput) setTimeout(() => inputEl.focus(), 50);
@@ -670,7 +729,6 @@
         // ==========================================
         // 系統與狀態變數
         // ==========================================
-        let db = null, auth = null, appId, currentUserId = null;
         let unsubscribePhotos = null;
         let unsubscribeFrames = null;
         let currentMode = 'init';
@@ -685,10 +743,9 @@
 
         const video = document.getElementById('webcam');
         const canvas = document.getElementById('output_canvas');
-        // 移除 willReadFrequently 以避免舊版 iOS 記憶體與渲染異常
         const ctx = canvas.getContext('2d');
 
-        // 預覽畫布使用 3:2 / 2:3 (兼顧流暢度)，最終輸出統一為標準 4×6 吋 (1800×1200 / 1200×1800 像素)
+        // 預覽畫布使用 3:2 / 2:3，最終輸出統一為標準 4×6 吋 (1800×1200 / 1200×1800 像素)
         const ORIENTATION_SIZES = {
             landscape: { width: 900, height: 600 },
             portrait: { width: 600, height: 900 }
@@ -697,27 +754,110 @@
             landscape: { width: 1800, height: 1200 },
             portrait: { width: 1200, height: 1800 }
         };
-        let orientation = 'landscape'; // 'landscape' | 'portrait'
+        let orientation = 'landscape';
         canvas.width = ORIENTATION_SIZES[orientation].width;
         canvas.height = ORIENTATION_SIZES[orientation].height;
 
-        let frames = [];
+        // 邊框狀態
+        const btoaUTF8 = (str) => btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (match, p1) => String.fromCharCode('0x' + p1)));
+
+        const frameData1 = `data:image/svg+xml;base64,` + btoaUTF8(`
+            <svg width="1800" height="1200" xmlns="http://www.w3.org/2000/svg">
+                <rect x="28" y="28" width="1744" height="1144" fill="none" stroke="#ffffff" stroke-width="44" rx="28" />
+                <path d="M0,0 L220,0 L0,220 Z" fill="#ff69b4" opacity="0.85"/>
+                <path d="M1800,0 L1580,0 L1800,220 Z" fill="#38bdf8" opacity="0.85"/>
+                <path d="M0,1200 L220,1200 L0,980 Z" fill="#facc15" opacity="0.85"/>
+                <path d="M1800,1200 L1580,1200 L1800,980 Z" fill="#ff69b4" opacity="0.85"/>
+                <text x="900" y="1145" font-family="sans-serif" font-size="48" fill="#0d3b8c" text-anchor="middle" font-weight="900" letter-spacing="6">2026 EDU-BUFFET</text>
+            </svg>
+        `);
+        const frameData2 = `data:image/svg+xml;base64,` + btoaUTF8(`
+            <svg width="1800" height="1200" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="0" width="1800" height="1200" fill="none" stroke="#1e293b" stroke-width="76" />
+                <rect x="44" y="44" width="1712" height="1112" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="28,16" />
+                <text x="900" y="1182" font-family="monospace" font-size="34" fill="#ffffff" text-anchor="middle" font-weight="bold">/// FILM STRIP · 4x6 ///</text>
+            </svg>
+        `);
+        const frameData3 = `data:image/svg+xml;base64,` + btoaUTF8(`
+            <svg width="1800" height="1200" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="20" width="1760" height="1160" fill="none" stroke="#0d3b8c" stroke-width="34" rx="24" />
+                <rect x="46" y="46" width="1708" height="1108" fill="none" stroke="#facc15" stroke-width="10" rx="16" />
+                <text x="900" y="1140" font-family="sans-serif" font-size="44" fill="#0d3b8c" text-anchor="middle" font-weight="900">臺中教育課程流動心饗宴</text>
+            </svg>
+        `);
+
+        const DEFAULT_FRAMES = [
+            { id: 'def1', url: frameData1, name: '活動邊框', isDefault: true },
+            { id: 'def2', url: frameData2, name: '經典底片', isDefault: true },
+            { id: 'def3', url: frameData3, name: '榮耀金藍', isDefault: true }
+        ];
+
+        let frames = [...DEFAULT_FRAMES];
         let currentFrameIndex = 0;
         let currentFrameImage = new Image();
-        let currentFrameHoles = []; // 自動偵測目前邊框的透明洞區域 [{x, y, w, h}]
+        let currentFrameHoles = [];
 
-        // 綠幕去背與虛擬背景狀態
-        let greenScreenEnabled = false;
-        let chromaStrength = 60; // 10 ~ 100
-        let virtualBackgrounds = [];
+        // 內建虛擬替換背景 (藍天白雲、夢幻粉彩、星空派對、純白棚拍)
+        const bgSky = `data:image/svg+xml;base64,` + btoaUTF8(`
+            <svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="75%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs>
+                <rect width="1200" height="800" fill="url(#g1)"/>
+                <circle cx="240" cy="210" r="65" fill="#ffffff" opacity="0.92"/><circle cx="310" cy="215" r="55" fill="#ffffff" opacity="0.92"/><circle cx="185" cy="225" r="45" fill="#ffffff" opacity="0.92"/>
+                <circle cx="880" cy="180" r="70" fill="#ffffff" opacity="0.88"/><circle cx="955" cy="190" r="55" fill="#ffffff" opacity="0.88"/><circle cx="815" cy="195" r="48" fill="#ffffff" opacity="0.88"/>
+            </svg>
+        `);
+        const bgPastel = `data:image/svg+xml;base64,` + btoaUTF8(`
+            <svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbcfe8"/><stop offset="50%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient></defs>
+                <rect width="1200" height="800" fill="url(#g2)"/>
+                <circle cx="260" cy="220" r="140" fill="#fce7f3" opacity="0.7"/>
+                <circle cx="780" cy="180" r="95" fill="#fef08a" opacity="0.65"/>
+                <circle cx="980" cy="640" r="180" fill="#e0f2fe" opacity="0.75"/>
+            </svg>
+        `);
+        const bgStarry = `data:image/svg+xml;base64,` + btoaUTF8(`
+            <svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs>
+                <rect width="1200" height="800" fill="url(#g3)"/>
+                <circle cx="980" cy="150" r="58" fill="#fde047"/>
+                <circle cx="160" cy="130" r="4" fill="#ffffff"/><circle cx="320" cy="240" r="3" fill="#fde047"/><circle cx="520" cy="110" r="4" fill="#ffffff"/>
+                <circle cx="680" cy="260" r="3" fill="#ffffff"/><circle cx="810" cy="140" r="4" fill="#bae6fd"/><circle cx="220" cy="420" r="3" fill="#ffffff"/>
+                <circle cx="430" cy="360" r="4" fill="#fde047"/><circle cx="740" cy="460" r="3" fill="#ffffff"/><circle cx="1040" cy="390" r="4" fill="#ffffff"/>
+            </svg>
+        `);
+        const bgWhiteStudio = `data:image/svg+xml;base64,` + btoaUTF8(`
+            <svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+                <defs><radialGradient id="g4" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2e8f0"/></radialGradient></defs>
+                <rect width="1200" height="800" fill="url(#g4)"/>
+            </svg>
+        `);
+
+        let virtualBackgrounds = [
+            { id: 'bg_sky', url: bgSky, name: '藍天白雲' },
+            { id: 'bg_pastel', url: bgPastel, name: '夢幻粉彩' },
+            { id: 'bg_starry', url: bgStarry, name: '星空派對' },
+            { id: 'bg_white', url: bgWhiteStudio, name: '純白棚拍' }
+        ];
         let currentBgIndex = 0;
         let currentBgImage = new Image();
+        currentBgImage.src = virtualBackgrounds[0].url;
+
+        // 去背狀態
+        let greenScreenEnabled = false;
+        let bgKeyMode = 'ai'; // 'ai' (免綠布 AI 人像去背) | 'chroma' (綠幕去背)
+        let chromaStrength = 60;
         const keyCanvas = document.createElement('canvas');
         const keyCtx = keyCanvas.getContext('2d', { willReadFrequently: true });
+        const maskCanvas = document.createElement('canvas');
+        const maskCtx = maskCanvas.getContext('2d');
+        let imageSegmenter = null;
+        let isSegmenterLoading = false;
+        let lastSegmentTime = -1;
+        let hasValidMask = false;
 
         let gestureRecognizer = null;
         let isWebcamRunning = false;
-        let currentFacingMode = 'user'; // 'user' (前鏡頭) | 'environment' (後鏡頭)
+        let currentFacingMode = 'user';
         let currentStream = null;
         let isCountingDown = false;
         let animationFrameId = null;
@@ -727,31 +867,30 @@
         let capturedShots = [];
         let isShootingSequence = false;
 
-        const DEFAULT_LOGO = "https://raw.githubusercontent.com/chanes715-love/chanes-photo/refs/heads/main/chanes-1.png";
+        const DEFAULT_LOGO = "https://placehold.co/200x200/0d3b8c/ffffff?text=EDU";
         let currentConfig = {
-            siteTitle: "長安拍貼機",
+            siteTitle: "2026臺中EDU-BUFFET課程流動心饗宴",
             logoUrl: DEFAULT_LOGO,
             bgUrl: ""
         };
 
         // ==========================================
-        // 方向與拍攝張數工具函式
+        // 比例、拍攝張數與 PNG 透明洞自動偵測
         // ==========================================
         function getTotalShots() {
             if (shootMode === '2') return 2;
-            if (shootMode === '3-strip') return 3;
             if (shootMode === '4') return 4;
+            if (shootMode === '3-strip') return 3;
             return 1;
         }
 
         function updateSizeHint() {
             const hintEl = document.getElementById('photo-size-hint');
             if (!hintEl) return;
-            if (shootMode === '3-strip' || orientation === 'portrait') {
-                hintEl.innerText = '照片為 4×6 吋（1200×1800 像素）';
-            } else {
-                hintEl.innerText = '照片為 4×6 吋（1800×1200 像素）';
-            }
+            const isPortraitOut = (shootMode === '3-strip' || orientation === 'portrait');
+            hintEl.innerText = isPortraitOut
+                ? '照片為 4×6 吋（1200×1800 像素）'
+                : '照片為 4×6 吋（1800×1200 像素）';
         }
 
         function updateCanvasOrientation() {
@@ -761,140 +900,44 @@
 
             const container = document.getElementById('camera-container');
             if (container) {
-                if (orientation === 'landscape') {
-                    container.classList.remove('aspect-[2/3]', 'max-w-[min(92vw,50vh)]');
-                    container.classList.add('aspect-[3/2]', 'max-w-[min(96vw,94vh)]');
-                } else {
+                if (orientation === 'portrait') {
                     container.classList.remove('aspect-[3/2]', 'max-w-[min(96vw,94vh)]');
-                    container.classList.add('aspect-[2/3]', 'max-w-[min(92vw,50vh)]');
+                    container.classList.add('aspect-[2/3]', 'max-w-[min(92vw,54vh)]');
+                } else {
+                    container.classList.remove('aspect-[2/3]', 'max-w-[min(92vw,54vh)]');
+                    container.classList.add('aspect-[3/2]', 'max-w-[min(96vw,94vh)]');
                 }
             }
             updateSizeHint();
         }
 
-        // ==========================================
-        // 初始化 Firebase
-        // ==========================================
-      const firebaseConfig = {
-  apiKey: "AIzaSyC4xX1pgQECCv_0BPJ7c3evNJHDLPvZkmE",
-  authDomain: "photobooth-92401.firebaseapp.com",
-  projectId: "photobooth-92401",
-  storageBucket: "photobooth-92401.firebasestorage.app",
-  messagingSenderId: "948611804541",
-  appId: "1:948611804541:web:7503665164cc4ac6907014"
-};
-        // 給您的拍貼機取一個專屬的 ID
-        appId = 'my-custom-photo-booth';
-
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-            try { firebaseConfig = JSON.parse(__firebase_config); } catch (e) {}
-        }
-        appId = typeof __app_id !== 'undefined' ? __app_id : 'default-photo-booth';
-
-        try {
-            const app = initializeApp(firebaseConfig);
-            auth = getAuth(app);
-            db = getFirestore(app);
-        } catch (e) {
-            console.warn("Firebase 初始化失敗，將以離線模式運行");
-        }
-
-        // 請在此填入您的 Google Apps Script 網址 (處理 Google Drive 上傳/刪除)
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxp0gkhMx2F_YeFzPG14d5HjZOT9gHnYhYZMNarRxXll1KraGFGwiGMVfAjx3bxngzn/exec";
-
-        // ==========================================
-        // 預設邊框 (使用 SVG Data URI)
-        // ==========================================
-        const btoaUTF8 = (str) => btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (match, p1) => String.fromCharCode('0x' + p1)));
-
-        const frameData1 = `data:image/svg+xml;base64,` + btoaUTF8(`
-            <svg width="800" height="800" viewBox="0 0 800 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="18" y="18" width="764" height="764" fill="none" stroke="#ffffff" stroke-width="26" rx="18" />
-                <path d="M0,0 L140,0 L0,140 Z" fill="#ff69b4" opacity="0.85"/>
-                <path d="M800,0 L660,0 L800,140 Z" fill="#ffb6c1" opacity="0.85"/>
-                <path d="M0,800 L140,800 L0,660 Z" fill="#ffb6c1" opacity="0.85"/>
-                <path d="M800,800 L660,800 L800,660 Z" fill="#ff69b4" opacity="0.85"/>
-                <text x="400" y="752" font-family="sans-serif" font-size="38" fill="white" text-anchor="middle" font-weight="900" letter-spacing="5">LOVE MOMENT</text>
-            </svg>
-        `);
-        const frameData2 = `data:image/svg+xml;base64,` + btoaUTF8(`
-            <svg width="800" height="800" viewBox="0 0 800 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="0" y="0" width="800" height="800" fill="none" stroke="#1e293b" stroke-width="40" />
-                <rect x="28" y="28" width="744" height="744" fill="none" stroke="white" stroke-width="5" stroke-dasharray="20,10" />
-                <text x="400" y="762" font-family="monospace" font-size="28" fill="white" text-anchor="middle" font-weight="bold">/// FILM STRIP ///</text>
-            </svg>
-        `);
-        const frameData3 = `data:image/svg+xml;base64,` + btoaUTF8(`
-            <svg width="800" height="800" viewBox="0 0 800 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="16" y="16" width="768" height="768" fill="none" stroke="#0d3b8c" stroke-width="24" rx="20" />
-                <rect x="34" y="34" width="732" height="732" fill="none" stroke="#facc15" stroke-width="6" rx="14" />
-                <text x="400" y="756" font-family="sans-serif" font-size="30" fill="#ffffff" text-anchor="middle" font-weight="bold">EDU-BUFFET 2026</text>
-            </svg>
-        `);
-
-        const DEFAULT_FRAMES = [
-            { id: 'def1', url: frameData1, name: 'Love Moment', isDefault: true },
-            { id: 'def2', url: frameData2, name: 'Film Strip', isDefault: true },
-            { id: 'def3', url: frameData3, name: 'EDU 經典藍金', isDefault: true }
-        ];
-
-        // 內建綠幕替換虛擬背景 (SVG Data URI，支援無網路與高速渲染)
-        const DEFAULT_VIRTUAL_BGS = [
-            {
-                id: 'vbg1',
-                name: '藍天白雲',
-                url: `data:image/svg+xml;base64,` + btoaUTF8(`<svg width="900" height="600" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs><rect width="900" height="600" fill="url(#sky)"/><g fill="#ffffff" opacity="0.9"><circle cx="180" cy="150" r="55"/><circle cx="235" cy="145" r="70"/><circle cx="295" cy="160" r="50"/><circle cx="630" cy="120" r="45"/><circle cx="685" cy="115" r="60"/><circle cx="740" cy="130" r="40"/></g><path d="M0,510 Q220,440 450,490 T900,470 L900,600 L0,600 Z" fill="#4ade80"/></svg>`)
-            },
-            {
-                id: 'vbg2',
-                name: '夢幻粉彩',
-                url: `data:image/svg+xml;base64,` + btoaUTF8(`<svg width="900" height="600" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pastel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbcfe8"/><stop offset="50%" stop-color="#ddd6fe"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient></defs><rect width="900" height="600" fill="url(#pastel)"/><circle cx="160" cy="140" r="90" fill="#ffffff" opacity="0.28"/><circle cx="740" cy="440" r="120" fill="#ffffff" opacity="0.25"/><circle cx="520" cy="110" r="55" fill="#fef08a" opacity="0.45"/></svg>`)
-            },
-            {
-                id: 'vbg3',
-                name: '星空派對',
-                url: `data:image/svg+xml;base64,` + btoaUTF8(`<svg width="900" height="600" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs><rect width="900" height="600" fill="url(#night)"/><g fill="#fef08a"><circle cx="120" cy="90" r="4"/><circle cx="260" cy="160" r="3"/><circle cx="420" cy="70" r="5"/><circle cx="580" cy="140" r="3"/><circle cx="760" cy="95" r="4"/><circle cx="820" cy="210" r="3"/><circle cx="190" cy="280" r="3"/><circle cx="670" cy="260" r="4"/></g><circle cx="750" cy="110" r="38" fill="#fde047" opacity="0.9"/></svg>`)
-            },
-            {
-                id: 'vbg4',
-                name: '純白棚拍',
-                url: `data:image/svg+xml;base64,` + btoaUTF8(`<svg width="900" height="600" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="studio" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2e8f0"/></radialGradient></defs><rect width="900" height="600" fill="url(#studio)"/></svg>`)
-            }
-        ];
-        virtualBackgrounds = [...DEFAULT_VIRTUAL_BGS];
-        currentBgImage.src = virtualBackgrounds[0].url;
-
-        // ==========================================
-        // 智慧偵測邊框中的透明挖空洞 (支援 1 / 2 / 3 / 4 洞自動分格)
-        // ==========================================
+        // 自動偵測 PNG 邊框內的透明洞 (若挖了 2 或 4 個洞，多張拍攝將自動放入對應洞位)
         function detectFrameHoles(img) {
             try {
                 const sw = 180;
-                const sh = Math.max(90, Math.round(sw * ((img.naturalHeight || 1200) / (img.naturalWidth || 1800))));
+                const sh = Math.max(60, Math.round(sw * (img.naturalHeight / Math.max(1, img.naturalWidth))));
                 const c = document.createElement('canvas');
                 c.width = sw;
                 c.height = sh;
-                const cctx = c.getContext('2d');
+                const cctx = c.getContext('2d', { willReadFrequently: true });
                 cctx.drawImage(img, 0, 0, sw, sh);
                 const data = cctx.getImageData(0, 0, sw, sh).data;
 
                 const visited = new Uint8Array(sw * sh);
                 const holes = [];
-                const totalPixels = sw * sh;
+                const minPixels = Math.floor(sw * sh * 0.04);
 
                 for (let y = 0; y < sh; y++) {
                     for (let x = 0; x < sw; x++) {
                         const idx = y * sw + x;
-                        if (visited[idx]) continue;
-                        if (data[idx * 4 + 3] >= 40) continue; // 非透明像素略過
+                        if (visited[idx] || data[idx * 4 + 3] >= 40) continue;
 
-                        // BFS 連通區塊搜尋
                         let minX = x, maxX = x, minY = y, maxY = y, count = 0;
                         const queue = [idx];
                         visited[idx] = 1;
-                        let head = 0;
-                        while (head < queue.length) {
-                            const cur = queue[head++];
+
+                        while (queue.length > 0) {
+                            const cur = queue.pop();
                             const cx = cur % sw;
                             const cy = (cur - cx) / sw;
                             count++;
@@ -903,14 +946,21 @@
                             if (cy < minY) minY = cy;
                             if (cy > maxY) maxY = cy;
 
-                            if (cx > 0 && !visited[cur - 1] && data[(cur - 1) * 4 + 3] < 40) { visited[cur - 1] = 1; queue.push(cur - 1); }
-                            if (cx < sw - 1 && !visited[cur + 1] && data[(cur + 1) * 4 + 3] < 40) { visited[cur + 1] = 1; queue.push(cur + 1); }
-                            if (cy > 0 && !visited[cur - sw] && data[(cur - sw) * 4 + 3] < 40) { visited[cur - sw] = 1; queue.push(cur - sw); }
-                            if (cy < sh - 1 && !visited[cur + sw] && data[(cur + sw) * 4 + 3] < 40) { visited[cur + sw] = 1; queue.push(cur + sw); }
+                            const neighbors = [
+                                cx > 0 ? cur - 1 : -1,
+                                cx < sw - 1 ? cur + 1 : -1,
+                                cy > 0 ? cur - sw : -1,
+                                cy < sh - 1 ? cur + sw : -1
+                            ];
+                            for (const n of neighbors) {
+                                if (n >= 0 && !visited[n] && data[n * 4 + 3] < 40) {
+                                    visited[n] = 1;
+                                    queue.push(n);
+                                }
+                            }
                         }
 
-                        // 過濾過小的雜點，只保留面積 > 4% 的拍照洞
-                        if (count / totalPixels >= 0.04) {
+                        if (count >= minPixels) {
                             holes.push({
                                 x: minX / sw,
                                 y: minY / sh,
@@ -925,14 +975,105 @@
                 holes.sort((a, b) => (Math.abs(a.y - b.y) > 0.12 ? a.y - b.y : a.x - b.x));
                 return holes;
             } catch (e) {
-                // 跨域圖片無法讀取像素時回傳空陣列，自動改用標準分格
                 return [];
             }
         }
 
         // ==========================================
-        // 綠幕去背核心演算法 (Chroma Key + 邊緣柔化)
+        // AI 人像去背模型載入 (免綠布) & 去背核心演算法
         // ==========================================
+        async function initImageSegmenter() {
+            if (imageSegmenter || isSegmenterLoading) return;
+            isSegmenterLoading = true;
+            const statusEl = document.getElementById('bg-replace-status');
+            if (statusEl) {
+                statusEl.innerText = 'AI 模型載入中...';
+                statusEl.className = 'text-xs font-bold text-amber-600';
+            }
+            try {
+                const { ImageSegmenter, FilesetResolver } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.mjs");
+                const vision = await FilesetResolver.forVisionTasks(
+                    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm"
+                );
+                const modelUrl = "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
+                try {
+                    imageSegmenter = await ImageSegmenter.createFromOptions(vision, {
+                        baseOptions: { modelAssetPath: modelUrl, delegate: "GPU" },
+                        runningMode: "VIDEO",
+                        outputCategoryMask: false,
+                        outputConfidenceMasks: true
+                    });
+                } catch (gpuErr) {
+                    imageSegmenter = await ImageSegmenter.createFromOptions(vision, {
+                        baseOptions: { modelAssetPath: modelUrl, delegate: "CPU" },
+                        runningMode: "VIDEO",
+                        outputCategoryMask: false,
+                        outputConfidenceMasks: true
+                    });
+                }
+                if (statusEl && greenScreenEnabled) {
+                    statusEl.innerText = 'AI 去背中';
+                    statusEl.className = 'text-xs font-bold text-emerald-600';
+                }
+                showToast("✨ AI 人像去背已就緒，背景已套用到相機畫面！");
+            } catch (err) {
+                console.warn("AI 人像去背載入失敗，自動切換為綠幕去背:", err);
+                bgKeyMode = 'chroma';
+                updateKeyModeUI();
+                showToast("⚠️ AI 模型載入受限，已改用綠幕去背模式");
+            } finally {
+                isSegmenterLoading = false;
+            }
+        }
+
+        function updateAISegmentMask() {
+            if (!imageSegmenter || video.readyState < 2) return false;
+            const now = performance.now();
+            if (now === lastSegmentTime) return hasValidMask;
+            lastSegmentTime = now;
+
+            try {
+                const result = imageSegmenter.segmentForVideo(video, now);
+                if (result.confidenceMasks && result.confidenceMasks.length > 0) {
+                    const maskObj = result.confidenceMasks.length > 1
+                        ? result.confidenceMasks[1]
+                        : result.confidenceMasks[0];
+                    const mw = maskObj.width;
+                    const mh = maskObj.height;
+                    const floatData = maskObj.getAsFloat32Array();
+
+                    if (maskCanvas.width !== mw || maskCanvas.height !== mh) {
+                        maskCanvas.width = mw;
+                        maskCanvas.height = mh;
+                    }
+                    const imgData = maskCtx.createImageData(mw, mh);
+                    const out = imgData.data;
+
+                    const threshold = 0.15 + (chromaStrength / 100) * 0.65;
+                    const feather = 0.16;
+                    const low = Math.max(0, threshold - feather);
+                    const high = Math.min(1, threshold + feather);
+                    const span = Math.max(0.01, high - low);
+
+                    for (let i = 0; i < floatData.length; i++) {
+                        const conf = floatData[i];
+                        let alpha = 0;
+                        if (conf >= high) alpha = 255;
+                        else if (conf > low) alpha = Math.round(((conf - low) / span) * 255);
+                        const p = i * 4;
+                        out[p] = 255;
+                        out[p + 1] = 255;
+                        out[p + 2] = 255;
+                        out[p + 3] = alpha;
+                    }
+                    maskCtx.putImageData(imgData, 0, 0);
+                    hasValidMask = true;
+                }
+                result.close();
+            } catch (e) {}
+            return hasValidMask;
+        }
+
         function drawCameraFrameToContext(targetCtx, targetW, targetH, isPreview = false) {
             if (!(video.videoWidth > 0 && video.videoHeight > 0)) return;
 
@@ -947,7 +1088,6 @@
                 return;
             }
 
-            // 1. 先鋪上虛擬背景
             if (currentBgImage.complete && currentBgImage.naturalWidth > 0) {
                 drawImageCover(targetCtx, currentBgImage, 0, 0, targetW, targetH);
             } else {
@@ -955,31 +1095,44 @@
                 targetCtx.fillRect(0, 0, targetW, targetH);
             }
 
-            // 2. 將相機畫面繪製到離屏畫布進行綠幕去背 (預覽用較低解析度維持流暢 FPS)
-            const procW = isPreview ? Math.round(targetW * 0.5) : targetW;
-            const procH = isPreview ? Math.round(targetH * 0.5) : targetH;
+            const procW = isPreview ? Math.round(targetW * 0.55) : targetW;
+            const procH = isPreview ? Math.round(targetH * 0.55) : targetH;
             if (keyCanvas.width !== procW || keyCanvas.height !== procH) {
                 keyCanvas.width = procW;
                 keyCanvas.height = procH;
             }
 
             keyCtx.save();
+            keyCtx.globalCompositeOperation = 'source-over';
             keyCtx.clearRect(0, 0, procW, procH);
             if (currentFacingMode === 'user') {
                 keyCtx.translate(procW, 0);
                 keyCtx.scale(-1, 1);
             }
             drawImageCover(keyCtx, video, 0, 0, procW, procH);
+
+            if (bgKeyMode === 'ai') {
+                if (!imageSegmenter && !isSegmenterLoading) {
+                    initImageSegmenter();
+                }
+                if (updateAISegmentMask()) {
+                    keyCtx.globalCompositeOperation = 'destination-in';
+                    drawImageCover(keyCtx, maskCanvas, 0, 0, procW, procH);
+                }
+                keyCtx.restore();
+                targetCtx.drawImage(keyCanvas, 0, 0, targetW, targetH);
+                return;
+            }
+
             keyCtx.restore();
 
             const frame = keyCtx.getImageData(0, 0, procW, procH);
             const data = frame.data;
 
-            // 依據去背強度 (10~100) 計算綠色判定門檻
-            const s = chromaStrength / 100; // 0.1 ~ 1.0
-            const minGreen = 125 - s * 75;        // 強度越高，越暗的綠也去背
-            const diffThreshold = 68 - s * 54;    // G 超出 max(R, B) 的差值門檻
-            const feather = 26;                   // 邊緣羽化帶寬度
+            const s = chromaStrength / 100;
+            const minGreen = 125 - s * 75;
+            const diffThreshold = 68 - s * 54;
+            const feather = 26;
 
             for (let i = 0; i < data.length; i += 4) {
                 const r = data[i];
@@ -991,9 +1144,8 @@
                 if (g > minGreen && greenness > diffThreshold) {
                     const excess = greenness - diffThreshold;
                     if (excess >= feather) {
-                        data[i + 3] = 0; // 完全透明
+                        data[i + 3] = 0;
                     } else {
-                        // 半透明羽化並抑制綠邊溢色
                         data[i + 3] = Math.round(255 * (1 - excess / feather));
                         data[i + 1] = Math.min(g, maxRB + diffThreshold * 0.6);
                     }
@@ -1043,7 +1195,6 @@
                     });
                 }
 
-                // 依據照片方向自動設定標準 4×6 吋 (152.4mm × 101.6mm) 滿版 PDF
                 const imgObj = new Image();
                 imgObj.src = base64Data;
                 await new Promise((resolve, reject) => {
@@ -1055,7 +1206,7 @@
                 const pdf = new jsPDF({
                     orientation: isLandscape ? "landscape" : "portrait",
                     unit: "mm",
-                    format: [101.6, 152.4] // 4×6 吋標準相紙尺寸
+                    format: [101.6, 152.4]
                 });
 
                 const pdfWidth = pdf.internal.pageSize.getWidth();
@@ -1117,11 +1268,11 @@
                         onSnapshot(configRef, (docSnap) => {
                             if (docSnap.exists()) {
                                 const data = docSnap.data();
-                                currentConfig.siteTitle = data.siteTitle || "長安拍貼機";
+                                currentConfig.siteTitle = data.siteTitle || "2026臺中EDU-BUFFET課程流動心饗宴";
                                 currentConfig.logoUrl = data.logoUrl || DEFAULT_LOGO;
                                 currentConfig.bgUrl = data.bgUrl || "";
                             } else {
-                                currentConfig = { siteTitle: "長安拍貼機", logoUrl: DEFAULT_LOGO, bgUrl: "" };
+                                currentConfig = { siteTitle: "2026臺中EDU-BUFFET課程流動心饗宴", logoUrl: DEFAULT_LOGO, bgUrl: "" };
                             }
                             applyConfigToUI();
                         }, () => {
@@ -1161,7 +1312,7 @@
                 document.body.style.backgroundAttachment = 'fixed';
             } else {
                 if (svgBg) svgBg.classList.remove('hidden');
-                document.body.style.backgroundImage = 'none';
+                document.body.style.backgroundImage = '';
             }
 
             const inputTitle = document.getElementById('admin-input-title');
@@ -1210,6 +1361,7 @@
             currentMode = 'shared';
             switchView('view-shared');
             try {
+                if (!db) throw new Error("尚未連接資料庫");
                 const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'photos', docId);
                 const docSnap = await getDoc(docRef);
 
@@ -1265,7 +1417,6 @@
                 updateFrameImage();
             }
 
-            // 同步啟動相機與背景載入手勢辨識，避免手勢模型卡住相機開啟
             startWebcam();
             initMediaPipe();
         }
@@ -1345,14 +1496,12 @@
                 if (retryBtn) retryBtn.classList.remove('hidden');
             };
 
-            // 顯示載入中狀態
             if (loadingState) loadingState.classList.remove('hidden');
             if (loadingIcon) loadingIcon.className = "fa-solid fa-spinner fa-spin text-4xl mb-3 text-pink-400";
             if (loadingText) loadingText.innerText = "正在檢測並啟動相機...";
             if (statusDetail) statusDetail.classList.add('hidden');
             if (retryBtn) retryBtn.classList.add('hidden');
 
-            // 1. 檢查安全環境與瀏覽器 API 支援度
             if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
                 showCameraError("需要 HTTPS 安全連線才能使用相機", "請改用 https:// 網址開啟此網頁。");
                 return;
@@ -1362,7 +1511,6 @@
                 return;
             }
 
-            // 若已有舊串流先關閉
             if (currentStream) {
                 currentStream.getTracks().forEach(track => track.stop());
                 currentStream = null;
@@ -1370,7 +1518,6 @@
             }
 
             try {
-                // 2. 嘗試以指定鏡頭開啟，若不支援則自動降級為預設鏡頭
                 let stream;
                 try {
                     stream = await navigator.mediaDevices.getUserMedia({
@@ -1388,7 +1535,6 @@
                 currentStream = stream;
                 video.srcObject = stream;
 
-                // 等待影像中繼資料載入並明確呼叫 play() (修正 iOS Safari 黑屏)
                 await new Promise((resolve, reject) => {
                     const onReady = () => {
                         video.removeEventListener('loadedmetadata', onReady);
@@ -1412,7 +1558,6 @@
                 if (loadingState) loadingState.classList.add('hidden');
                 isWebcamRunning = true;
 
-                // 檢查是否有超過一個鏡頭，有的話顯示切換鈕
                 try {
                     const devices = await navigator.mediaDevices.enumerateDevices();
                     const videoInputs = devices.filter(d => d.kind === 'videoinput');
@@ -1444,11 +1589,8 @@
 
             if (video.videoWidth > 0 && video.videoHeight > 0) {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                // 繪製相機畫面 (若開啟綠幕則即時去背並合成虛擬背景)
                 drawCameraFrameToContext(ctx, canvas.width, canvas.height, true);
 
-                // 疊加邊框預覽
                 if (currentFrameImage.complete && currentFrameImage.naturalWidth > 0) {
                     try {
                         ctx.drawImage(currentFrameImage, 0, 0, canvas.width, canvas.height);
@@ -1456,7 +1598,6 @@
                 }
             }
 
-            // 手勢辨識 (比 🖐 自動倒數拍照)
             const nowInMs = Date.now();
             if (video.currentTime !== lastVideoTime && gestureRecognizer && !isCountingDown && !isShootingSequence) {
                 lastVideoTime = video.currentTime;
@@ -1501,7 +1642,6 @@
             takePhoto(currentShotIndex);
         }
 
-        // 以等比例置中裁切 (cover) 將圖片繪製至指定區域，確保不變形
         function drawImageCover(targetCtx, img, x, y, w, h) {
             const imgW = img.videoWidth || img.naturalWidth || img.width;
             const imgH = img.videoHeight || img.naturalHeight || img.height;
@@ -1525,8 +1665,6 @@
             targetCtx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
         }
 
-        // 以標準 4×6 吋高解析度 (1800×1200 或 1200×1800) 擷取單張照片
-        // includeFrame = true 時會直接疊加邊框；多張拍攝若邊框有多個透明洞則先保留無邊框原圖
         function captureHighResShot(includeFrame = true) {
             const outSize = OUTPUT_SIZES[orientation];
             const shotCanvas = document.createElement('canvas');
@@ -1558,7 +1696,6 @@
             setTimeout(() => flash.style.opacity = '0', 150);
 
             const totalShots = getTotalShots();
-            // 若是多張拍攝且偵測到邊框內有多個透明洞 (>= totalShots)，先擷取純照片最後再套上整張邊框
             const useMultiHoleFrame = (totalShots > 1 && currentFrameHoles.length >= totalShots);
             const imageData = captureHighResShot(!useMultiHoleFrame);
             capturedShots.push(imageData);
@@ -1582,7 +1719,6 @@
                 document.getElementById('loading-text').innerText = modeLabels[shootMode] || "拼圖處理中...";
                 await new Promise(r => setTimeout(r, 50));
 
-                // 所有多格模式皆輸出為標準 4×6 吋 (橫式 1800×1200 / 直式 1200×1800 像素)
                 const outSize = (shootMode === '3-strip') ? OUTPUT_SIZES.portrait : OUTPUT_SIZES[orientation];
                 const compCanvas = document.createElement('canvas');
                 compCanvas.width = outSize.width;
@@ -1599,7 +1735,6 @@
                 })));
 
                 if (useMultiHoleFrame && currentFrameHoles.length >= totalShots) {
-                    // ⭐ 智慧填入邊框內的多個透明洞，再把 PNG 邊框疊加在最上層
                     loadedImgs.forEach((img, i) => {
                         const hole = currentFrameHoles[i];
                         const hx = Math.max(0, hole.x * compCanvas.width - 6);
@@ -1614,9 +1749,7 @@
                         } catch (e) {}
                     }
                 } else if (shootMode === '2') {
-                    // 橫式 1800×1200：左右兩張；直式 1200×1800：上下兩張
-                    const pad = 40;
-                    const gap = 30;
+                    const pad = 40, gap = 30;
                     const isLandscapeOut = (orientation === 'landscape');
                     const cols = isLandscapeOut ? 2 : 1;
                     const rows = isLandscapeOut ? 1 : 2;
@@ -1626,37 +1759,25 @@
                     loadedImgs.forEach((img, i) => {
                         const col = i % cols;
                         const row = Math.floor(i / cols);
-                        const x = pad + col * (cellW + gap);
-                        const y = pad + row * (cellH + gap);
-                        drawImageCover(compCtx, img, x, y, cellW, cellH);
+                        drawImageCover(compCtx, img, pad + col * (cellW + gap), pad + row * (cellH + gap), cellW, cellH);
                     });
                 } else if (shootMode === '4') {
-                    // 經典 2×2 四格拼圖，精準填滿 1800×1200 或 1200×1800
-                    const pad = 36;
-                    const gap = 24;
+                    const pad = 36, gap = 24;
                     const cellW = (compCanvas.width - pad * 2 - gap) / 2;
                     const cellH = (compCanvas.height - pad * 2 - gap) / 2;
 
                     loadedImgs.forEach((img, i) => {
                         const col = i % 2;
                         const row = Math.floor(i / 2);
-                        const x = pad + col * (cellW + gap);
-                        const y = pad + row * (cellH + gap);
-                        drawImageCover(compCtx, img, x, y, cellW, cellH);
+                        drawImageCover(compCtx, img, pad + col * (cellW + gap), pad + row * (cellH + gap), cellW, cellH);
                     });
                 } else if (shootMode === '3-strip') {
-                    // 經典直式 3 連拍 (1200×1800 像素，底部留白加上活動標題與日期)
-                    const padTop = 48;
-                    const padX = 160;
-                    const gap = 28;
-                    const footerH = 148;
+                    const padTop = 48, padX = 160, gap = 28, footerH = 148;
                     const cellW = compCanvas.width - padX * 2;
                     const cellH = (compCanvas.height - padTop - footerH - gap * 2) / 3;
 
                     loadedImgs.forEach((img, i) => {
-                        const x = padX;
-                        const y = padTop + i * (cellH + gap);
-                        drawImageCover(compCtx, img, x, y, cellW, cellH);
+                        drawImageCover(compCtx, img, padX, padTop + i * (cellH + gap), cellW, cellH);
                     });
 
                     compCtx.fillStyle = '#0d3b8c';
@@ -1693,7 +1814,7 @@
                     if (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
                         const res = await fetch(GOOGLE_SCRIPT_URL, {
                             method: 'POST',
-                            redirect: 'follow', // 讓 iOS Safari 正確跟隨 GAS 302 轉址
+                            redirect: 'follow',
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                             body: JSON.stringify({
                                 action: 'upload',
@@ -1773,12 +1894,7 @@
         }
 
         function updateShootModeUI() {
-            const map = {
-                '1': 'btn-mode-1',
-                '2': 'btn-mode-2',
-                '4': 'btn-mode-4',
-                '3-strip': 'btn-mode-3strip'
-            };
+            const map = { '1': 'btn-mode-1', '2': 'btn-mode-2', '4': 'btn-mode-4', '3-strip': 'btn-mode-3strip' };
             Object.entries(map).forEach(([modeKey, btnId]) => {
                 const el = document.getElementById(btnId);
                 if (el) el.className = shootMode === modeKey ? classModeActive : classModeInactive;
@@ -1791,31 +1907,26 @@
             orientation = 'landscape';
             updateOrientationUI();
         });
-
         document.getElementById('btn-orient-portrait')?.addEventListener('click', () => {
             if (isShootingSequence) return;
             orientation = 'portrait';
             updateOrientationUI();
         });
-
         document.getElementById('btn-mode-1')?.addEventListener('click', () => {
             if (isShootingSequence) return;
             shootMode = '1';
             updateShootModeUI();
         });
-
         document.getElementById('btn-mode-2')?.addEventListener('click', () => {
             if (isShootingSequence) return;
             shootMode = '2';
             updateShootModeUI();
         });
-
         document.getElementById('btn-mode-4')?.addEventListener('click', () => {
             if (isShootingSequence) return;
             shootMode = '4';
             updateShootModeUI();
         });
-
         document.getElementById('btn-mode-3strip')?.addEventListener('click', () => {
             if (isShootingSequence) return;
             shootMode = '3-strip';
@@ -1829,27 +1940,20 @@
             currentFrameIndex = (currentFrameIndex - 1 + frames.length) % frames.length;
             updateFrameImage();
         });
-
         document.getElementById('btn-next-frame')?.addEventListener('click', () => {
             if (frames.length === 0) return;
             currentFrameIndex = (currentFrameIndex + 1) % frames.length;
             updateFrameImage();
         });
-
         document.getElementById('btn-take-photo')?.addEventListener('click', () => {
             if (!isCountingDown && !isShootingSequence) startCountdown();
         });
-
-        document.getElementById('btn-retry-camera')?.addEventListener('click', () => {
-            startWebcam(true);
-        });
-
+        document.getElementById('btn-retry-camera')?.addEventListener('click', () => startWebcam(true));
         document.getElementById('btn-switch-camera')?.addEventListener('click', () => {
             if (isShootingSequence) return;
             currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
             startWebcam(true);
         });
-
         document.getElementById('btn-retake')?.addEventListener('click', () => {
             setupBoothMode();
             if (gestureRecognizer) document.getElementById('gesture-hint').classList.remove('hidden');
@@ -1933,7 +2037,6 @@
                 grid.appendChild(card);
             });
 
-            // 「＋ 上傳邊框」卡片
             const uploadCard = document.createElement('button');
             uploadCard.type = 'button';
             uploadCard.className = "cursor-pointer rounded-2xl border-2 border-dashed border-blue-200 bg-[#f0f6ff] hover:bg-blue-100/70 hover:border-[#0d3b8c] aspect-[3/2] flex flex-col items-center justify-center gap-1 text-[#0d3b8c] font-black text-xs transition";
@@ -1969,15 +2072,17 @@
                         greenScreenEnabled = true;
                         const chk = document.getElementById('toggle-greenscreen');
                         if (chk) chk.checked = true;
-                        document.getElementById('greenscreen-badge')?.classList.remove('hidden');
                     }
+                    if (bgKeyMode === 'ai' && !imageSegmenter) {
+                        initImageSegmenter();
+                    }
+                    updateKeyModeUI();
                     renderBgSelectGrid();
-                    showToast(`🏞️ 已切換背景：${bg.name}`);
+                    showToast(`🏞️ 已套用相機背景：${bg.name}（關閉右側選單即可完整查看）`);
                 };
                 grid.appendChild(card);
             });
 
-            // 「＋ 上傳背景」卡片
             const uploadBgCard = document.createElement('button');
             uploadBgCard.type = 'button';
             uploadBgCard.className = "cursor-pointer rounded-2xl border-2 border-dashed border-blue-200 bg-[#f0f6ff] hover:bg-blue-100/70 hover:border-[#0d3b8c] aspect-[3/2] flex flex-col items-center justify-center gap-1 text-[#0d3b8c] font-black text-xs transition";
@@ -1991,32 +2096,22 @@
             renderBgSelectGrid();
             document.getElementById('modal-frame-select').classList.remove('hidden');
         });
-
         document.getElementById('btn-close-frame-select').addEventListener('click', () => {
             document.getElementById('modal-frame-select').classList.add('hidden');
         });
-
-        // 點擊抽屜外部半透明背景可關閉
         document.getElementById('modal-frame-select').addEventListener('click', (e) => {
             if (e.target.id === 'modal-frame-select') {
                 document.getElementById('modal-frame-select').classList.add('hidden');
             }
         });
 
-        // 本機上傳自訂邊框 PNG
         document.getElementById('input-upload-frame')?.addEventListener('change', (e) => {
             const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = () => {
                 const customName = file.name.replace(/\.[^/.]+$/, '').slice(0, 12) || '自訂邊框';
-                frames.push({
-                    id: 'local_' + Date.now(),
-                    url: reader.result,
-                    name: customName,
-                    isDefault: false,
-                    isLocal: true
-                });
+                frames.push({ id: 'local_' + Date.now(), url: reader.result, name: customName, isDefault: false, isLocal: true });
                 currentFrameIndex = frames.length - 1;
                 updateFrameImage();
                 renderFrameSelectGrid();
@@ -2026,38 +2121,82 @@
             e.target.value = '';
         });
 
-        // 本機上傳綠幕替換背景
         document.getElementById('input-upload-bg')?.addEventListener('change', (e) => {
             const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = () => {
                 const bgName = file.name.replace(/\.[^/.]+$/, '').slice(0, 12) || '自訂背景';
-                virtualBackgrounds.push({
-                    id: 'local_bg_' + Date.now(),
-                    url: reader.result,
-                    name: bgName
-                });
+                virtualBackgrounds.push({ id: 'local_bg_' + Date.now(), url: reader.result, name: bgName });
                 currentBgIndex = virtualBackgrounds.length - 1;
                 currentBgImage.src = reader.result;
                 greenScreenEnabled = true;
                 const chk = document.getElementById('toggle-greenscreen');
                 if (chk) chk.checked = true;
-                document.getElementById('greenscreen-badge')?.classList.remove('hidden');
+                if (bgKeyMode === 'ai' && !imageSegmenter) initImageSegmenter();
+                updateKeyModeUI();
                 renderBgSelectGrid();
-                showToast(`✅ 已套用自訂背景：${bgName}`);
+                showToast(`✅ 已套用自訂相機背景：${bgName}`);
             };
             reader.readAsDataURL(file);
             e.target.value = '';
         });
 
-        // 綠幕去背開關與去背強度滑桿事件
+        function updateKeyModeUI() {
+            const btnAi = document.getElementById('btn-keymode-ai');
+            const btnChroma = document.getElementById('btn-keymode-chroma');
+            const hintEl = document.getElementById('keymode-hint');
+            const badge = document.getElementById('greenscreen-badge');
+            const statusEl = document.getElementById('bg-replace-status');
+
+            const activeCls = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black border-2 transition bg-[#0d3b8c] text-white border-[#0d3b8c] shadow-sm";
+            const inactiveCls = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black border-2 transition bg-white text-[#0d3b8c] border-blue-100 hover:bg-blue-50";
+
+            if (btnAi) btnAi.className = bgKeyMode === 'ai' ? activeCls : inactiveCls;
+            if (btnChroma) btnChroma.className = bgKeyMode === 'chroma' ? activeCls : inactiveCls;
+
+            if (hintEl) {
+                hintEl.innerHTML = bgKeyMode === 'ai'
+                    ? '💡 選擇下方背景後，會即時套用在<strong>相機拍攝畫面的人物背後</strong>（免綠布，任何空間皆可使用）。'
+                    : '💡 綠幕模式會自動挖空相機畫面中的<strong>綠色背景布</strong>，並透出下方選擇的替換背景。';
+            }
+
+            if (badge) {
+                badge.classList.toggle('hidden', !greenScreenEnabled);
+                badge.innerText = bgKeyMode === 'ai' ? 'AI背景開' : '綠幕開';
+            }
+
+            if (statusEl) {
+                if (!greenScreenEnabled) {
+                    statusEl.innerText = '未開啟';
+                    statusEl.className = 'text-xs font-bold text-slate-400';
+                } else if (bgKeyMode === 'ai' && isSegmenterLoading) {
+                    statusEl.innerText = 'AI 模型載入中...';
+                    statusEl.className = 'text-xs font-bold text-amber-600';
+                } else {
+                    statusEl.innerText = bgKeyMode === 'ai' ? 'AI 去背中' : '綠幕去背中';
+                    statusEl.className = 'text-xs font-bold text-emerald-600';
+                }
+            }
+        }
+
+        document.getElementById('btn-keymode-ai')?.addEventListener('click', () => {
+            bgKeyMode = 'ai';
+            if (greenScreenEnabled && !imageSegmenter) initImageSegmenter();
+            updateKeyModeUI();
+            showToast("✨ 已切換為 AI 人像去背（免綠布）");
+        });
+        document.getElementById('btn-keymode-chroma')?.addEventListener('click', () => {
+            bgKeyMode = 'chroma';
+            updateKeyModeUI();
+            showToast("🟩 已切換為綠幕去背（需綠布）");
+        });
         document.getElementById('toggle-greenscreen')?.addEventListener('change', (e) => {
             greenScreenEnabled = e.target.checked;
-            document.getElementById('greenscreen-badge')?.classList.toggle('hidden', !greenScreenEnabled);
-            showToast(greenScreenEnabled ? "🟩 已開啟綠幕去背" : "已關閉綠幕去背");
+            if (greenScreenEnabled && bgKeyMode === 'ai' && !imageSegmenter) initImageSegmenter();
+            updateKeyModeUI();
+            showToast(greenScreenEnabled ? "✨ 已開啟去背換背景" : "已關閉去背換背景");
         });
-
         document.getElementById('slider-chroma-strength')?.addEventListener('input', (e) => {
             chromaStrength = Number(e.target.value);
             const valEl = document.getElementById('chroma-strength-val');
@@ -2077,7 +2216,6 @@
                 document.getElementById('view-booth').classList.add('hidden');
             }
         });
-
         document.getElementById('btn-close-login').addEventListener('click', () => {
             document.getElementById('modal-admin-login').classList.add('hidden');
             setupBoothMode();
@@ -2092,7 +2230,7 @@
             errorEl.classList.add('hidden');
 
             if (!auth) {
-                errorEl.innerText = "尚未設定 Firebase 連線，無法登入後台。";
+                errorEl.innerText = "尚未設定 Firebase 連線，請先在程式碼中填入 firebaseConfig。";
                 errorEl.classList.remove('hidden');
                 return;
             }
@@ -2127,16 +2265,14 @@
             currentMode = 'admin';
             switchView('view-admin-dashboard');
 
-            if (!currentUserId || !auth.currentUser) return;
+            if (!currentUserId || !auth?.currentUser) return;
 
             const email = auth.currentUser.email || '';
             const username = email.split('@')[0];
             const isAdmin = username === 'admin';
 
             const userDisplay = document.getElementById('admin-user-display');
-            if (userDisplay) {
-                userDisplay.innerText = `${isAdmin ? '👑 管理者' : '👤 協作者'}：${username}`;
-            }
+            if (userDisplay) userDisplay.innerText = `${isAdmin ? '👑 管理者' : '👤 協作者'}：${username}`;
 
             const btnCollabModal = document.getElementById('btn-open-collab-modal');
             const adminCollabSection = document.getElementById('admin-collab-section');
@@ -2336,22 +2472,17 @@
         document.getElementById('btn-close-photo-preview')?.addEventListener('click', () => {
             document.getElementById('modal-photo-preview').classList.add('hidden');
         });
-
         document.getElementById('btn-preview-download-img')?.addEventListener('click', () => {
-            const src = document.getElementById('preview-modal-img').src;
-            handleImageDownload(src, `photo-${Date.now()}.jpg`);
+            handleImageDownload(document.getElementById('preview-modal-img').src, `photo-${Date.now()}.jpg`);
         });
-
         document.getElementById('btn-preview-download-pdf')?.addEventListener('click', () => {
-            const src = document.getElementById('preview-modal-img').src;
-            downloadAsPDF(src);
+            downloadAsPDF(document.getElementById('preview-modal-img').src);
         });
 
         function updateBatchDeleteUI() {
             const btnBatchDelete = document.getElementById('btn-batch-delete');
             const countSpan = document.getElementById('batch-delete-count');
             if (!btnBatchDelete || !countSpan) return;
-
             if (selectedPhotos.size > 0) {
                 btnBatchDelete.classList.remove('hidden');
                 countSpan.innerText = selectedPhotos.size;
@@ -2363,7 +2494,6 @@
         document.getElementById('btn-select-all')?.addEventListener('click', () => {
             const checkboxes = document.querySelectorAll('.photo-checkbox');
             const allCheckedOnPage = Array.from(checkboxes).every(cb => cb.checked);
-
             checkboxes.forEach(cb => {
                 const photoId = cb.dataset.id;
                 if (allCheckedOnPage) {
@@ -2423,9 +2553,9 @@
                 return;
             }
 
-            const currentUser = auth.currentUser;
+            const currentUser = auth?.currentUser;
             const currentUid = currentUser ? currentUser.uid : null;
-            const username = currentUser ? currentUser.email.split('@')[0] : '';
+            const username = currentUser?.email ? currentUser.email.split('@')[0] : '';
             const isAdmin = username === 'admin';
 
             localFrames.forEach(frame => {
@@ -2495,12 +2625,12 @@
                 submitBtn.innerText = "上傳中...";
                 try {
                     const framesRef = collection(db, 'artifacts', appId, 'public', 'data', 'frames');
-                    const uploaderName = auth.currentUser ? auth.currentUser.email.split('@')[0] : 'unknown';
+                    const uploaderName = auth?.currentUser?.email ? auth.currentUser.email.split('@')[0] : 'unknown';
                     await addDoc(framesRef, {
                         name: name,
                         url: url,
                         timestamp: Date.now(),
-                        uploaderUid: auth.currentUser ? auth.currentUser.uid : null,
+                        uploaderUid: auth?.currentUser ? auth.currentUser.uid : null,
                         uploaderName: uploaderName
                     });
                     nameInput.value = '';
@@ -2550,7 +2680,7 @@
             btn.innerText = "更新中...";
 
             try {
-                if (!auth.currentUser || auth.currentUser.isAnonymous) throw new Error("無效身分。");
+                if (!auth?.currentUser || auth.currentUser.isAnonymous) throw new Error("無效身分。");
                 await updatePassword(auth.currentUser, newPwd);
                 msgEl.innerText = "✅ 更新成功！";
                 msgEl.className = "text-sm text-center mt-4 text-green-600 font-bold bg-green-50 py-2 rounded-lg";
@@ -2614,10 +2744,7 @@
             if (auth) await signInAnonymously(auth);
             setupBoothMode();
         });
-
-        document.getElementById('btn-admin-home').addEventListener('click', () => {
-            setupBoothMode();
-        });
+        document.getElementById('btn-admin-home').addEventListener('click', () => setupBoothMode());
 
         // ==========================================
         // 全螢幕切換與返回功能邏輯
@@ -2646,24 +2773,17 @@
             try {
                 if (!isFullscreenActive()) {
                     const el = document.documentElement;
-                    if (el.requestFullscreen) {
-                        await el.requestFullscreen();
-                    } else if (el.webkitRequestFullscreen) {
-                        await el.webkitRequestFullscreen();
-                    } else if (el.msRequestFullscreen) {
-                        await el.msRequestFullscreen();
-                    } else {
+                    if (el.requestFullscreen) await el.requestFullscreen();
+                    else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+                    else if (el.msRequestFullscreen) await el.msRequestFullscreen();
+                    else {
                         showToast("此裝置不支援網頁全螢幕，建議使用「加入主畫面」開啟");
                         return;
                     }
                 } else {
-                    if (document.exitFullscreen) {
-                        await document.exitFullscreen();
-                    } else if (document.webkitExitFullscreen) {
-                        await document.webkitExitFullscreen();
-                    } else if (document.msExitFullscreen) {
-                        await document.msExitFullscreen();
-                    }
+                    if (document.exitFullscreen) await document.exitFullscreen();
+                    else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+                    else if (document.msExitFullscreen) await document.msExitFullscreen();
                 }
             } catch (err) {
                 console.warn("全螢幕切換受限:", err);
@@ -2677,7 +2797,6 @@
         document.addEventListener('fullscreenchange', updateFullscreenUI);
         document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
 
-        // 返回按鈕事件
         document.getElementById('btn-booth-back')?.addEventListener('click', () => {
             if (isFullscreenActive()) {
                 toggleFullscreen();
@@ -2687,12 +2806,10 @@
                 showToast("目前已在拍貼機主畫面");
             }
         });
-
         document.getElementById('btn-result-back')?.addEventListener('click', () => {
             setupBoothMode();
             if (gestureRecognizer) document.getElementById('gesture-hint').classList.remove('hidden');
         });
-
         document.getElementById('btn-shared-back')?.addEventListener('click', () => {
             window.history.replaceState({}, document.title, window.location.pathname);
             setupBoothMode();
