@@ -10,17 +10,22 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- QRCode.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <!-- jsPDF 用於下載 PDF 檔 -->
+    <!-- jsPDF 用於下載 4x6 PDF 列印檔 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <!-- 匯入 Klee One (芫荽體雲端替代字型) -->
-    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+    <!-- 匯入 Klee One (標題字型) 與 Noto Serif TC (思源宋體，用於所有圖框標語) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; transition: background-image 0.3s ease; }
-        .font-cute { 
-            font-family: 'Iansui', 'Iansui-Regular', 'Klee One', cursive; 
+        .font-cute {
+            font-family: 'Iansui', 'Iansui-Regular', 'Klee One', cursive;
             letter-spacing: 1px;
             font-weight: 600;
+        }
+        .font-serif-tc {
+            font-family: 'Noto Serif TC', serif;
         }
         .glass-panel {
             background: rgba(255, 255, 255, 0.88);
@@ -53,23 +58,11 @@
         .animate-bg-float { animation: bgFloatSlow 6s ease-in-out infinite; }
         .animate-bg-float-alt { animation: bgFloatGentle 7.5s ease-in-out infinite; }
     </style>
-
-    <!-- 連線逾時保護：若 4 秒內未完成初始化，強制顯示拍貼機主畫面 -->
-    <script>
-        setTimeout(() => {
-            const loader = document.getElementById('global-loading');
-            if (loader && !loader.classList.contains('hidden')) {
-                loader.classList.add('hidden');
-                const booth = document.getElementById('view-booth');
-                if (booth) booth.classList.remove('hidden');
-                const innerLoader = document.getElementById('loading-state');
-                if (innerLoader) innerLoader.classList.add('hidden');
-                console.warn("連線逾時，強制啟動離線模式");
-            }
-        }, 4000);
-    </script>
 </head>
 <body class="min-h-screen text-gray-800 flex flex-col overflow-x-hidden bg-gradient-to-br from-[#cfe8ff] via-[#eef6ff] to-[#fef9c3] relative">
+
+    <!-- 隱藏字型預熱元素：強制瀏覽器預先下載思源宋體 -->
+    <div aria-hidden="true" class="font-serif-tc font-black opacity-0 pointer-events-none fixed -top-96 left-0 select-none">感動的教育  幸福的長安</div>
 
     <!-- 可愛動物風格 SVG 背景層 -->
     <div id="dynamic-svg-bg" class="fixed inset-0 z-0 overflow-hidden pointer-events-none transition-opacity duration-300">
@@ -180,16 +173,16 @@
             </div>
             <h1 class="dynamic-site-title font-cute text-base sm:text-lg md:text-xl lg:text-2xl font-black text-[#2c3e50] tracking-wide truncate">長安拍貼機</h1>
         </div>
-        
+
         <!-- 相機與畫布容器 (4×6 吋 3:2 橫式與 2:3 直式動態切換) -->
         <div id="camera-container" class="relative w-full max-w-[min(96vw,94vh)] aspect-[3/2] bg-white p-1.5 sm:p-2 rounded-3xl shadow-xl overflow-hidden ring-1 ring-gray-200 shrink-0 transition-all duration-300">
             <div class="w-full h-full relative rounded-2xl overflow-hidden bg-gray-900">
                 <video id="webcam" autoplay playsinline muted class="absolute w-px h-px opacity-0 pointer-events-none"></video>
                 <canvas id="output_canvas" class="w-full h-full object-cover"></canvas>
-                
+
                 <div id="flash-overlay" class="absolute inset-0 bg-white opacity-0 z-50"></div>
                 <div id="countdown-text" class="absolute inset-0 flex items-center justify-center text-white text-8xl md:text-9xl font-bold drop-shadow-lg opacity-0 z-40 transition-transform duration-300" style="text-shadow: 0 4px 10px rgba(0,0,0,0.5);"></div>
-                
+
                 <div id="loading-state" class="absolute inset-0 flex flex-col items-center justify-center bg-gray-900/85 text-white z-30 p-5 text-center">
                     <i id="loading-icon" class="fa-solid fa-spinner fa-spin text-4xl mb-3 text-pink-400"></i>
                     <p id="loading-text" class="text-sm md:text-base font-bold leading-relaxed">正在檢測並初始化相機...</p>
@@ -262,7 +255,7 @@
             <button id="btn-open-frame-select" type="button" class="flex items-center gap-2 bg-white px-5 py-2 rounded-full shadow-sm text-gray-700 text-sm font-bold border border-gray-200 hover:bg-blue-50 hover:border-blue-200 transition transform hover:scale-[1.02] active:scale-95 w-full justify-center">
                 <i class="fa-solid fa-layer-group text-[#0d3b8c]"></i>
                 <span>邊框與背景：</span>
-                <span id="current-frame-name" class="text-pink-600 truncate max-w-[140px]">載入中...</span>
+                <span id="current-frame-name" class="text-pink-600 truncate max-w-[160px]">載入中...</span>
                 <span id="greenscreen-badge" class="hidden text-[11px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-bold">AI背景開</span>
                 <i class="fa-solid fa-sliders text-gray-400 ml-1"></i>
             </button>
@@ -482,11 +475,11 @@
             <form id="form-login" class="flex flex-col gap-4">
                 <div>
                     <label class="block text-sm font-bold text-gray-600 mb-1">帳號</label>
-                    <input type="text" id="login-username" placeholder="" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
+                    <input type="text" id="login-username" placeholder="預設: admin" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-600 mb-1">密碼</label>
-                    <input type="password" id="login-password" placeholder="" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
+                    <input type="password" id="login-password" placeholder="預設: admin123" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
                 </div>
                 <button type="submit" id="btn-submit-login" class="w-full bg-gray-800 text-white py-3 rounded-xl font-bold hover:bg-gray-900 transition mt-2 shadow-md">
                     安全登入
@@ -577,7 +570,7 @@
                                 <i class="fa-solid fa-user-plus"></i> 新增協作者
                             </button>
                         </div>
-                        
+
                         <div id="admin-collab-section" class="mt-5 hidden flex-col border-t border-gray-100 pt-3">
                             <h3 class="text-sm font-bold text-gray-600 mb-2 flex justify-between items-center">
                                 協作者名單
@@ -633,17 +626,13 @@
         </div>
     </div>
 
-    <!-- Firebase 模組與核心邏輯 -->
+    <!-- 核心邏輯腳本（動態載入 Firebase，離線也能瞬間響應） -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, signInWithCustomToken, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { getFirestore, collection, addDoc, getDoc, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
         // =========================================================================
         // ⭐⭐⭐ 【資料庫與雲端硬碟設定區】請在這裡填入您的 Firebase 與 GAS 設定 ⭐⭐⭐
         // =========================================================================
         let firebaseConfig = {
-            apiKey: "AIzaSyC4xX1pgQECCv_0BPJ7c3evNJHDLPvZkmE",
+          apiKey: "AIzaSyC4xX1pgQECCv_0BPJ7c3evNJHDLPvZkmE",
   authDomain: "photobooth-92401.firebaseapp.com",
   projectId: "photobooth-92401",
   storageBucket: "photobooth-92401.firebasestorage.app",
@@ -652,7 +641,6 @@
 
         };
 
-        // 若在雲端預覽環境執行，自動套用環境變數的設定
         if (typeof __firebase_config !== 'undefined' && __firebase_config) {
             try { firebaseConfig = JSON.parse(__firebase_config); } catch (e) {}
         }
@@ -662,19 +650,35 @@
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxp0gkhMx2F_YeFzPG14d5HjZOT9gHnYhYZMNarRxXll1KraGFGwiGMVfAjx3bxngzn/exec";
         // =========================================================================
 
-        // 初始化 Firebase 連線
-        let db = null, auth = null, currentUserId = null;
-        try {
-            if (firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("請填入")) {
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-            } else {
-                console.info("尚未填入 Firebase 金鑰，目前以本機離線模式運行");
+        // Firebase 動態參考物件（只在有設定金鑰時才連線載入）
+        let db = null;
+        let auth = null;
+        let fbAuthMod = null;
+        let fbStoreMod = null;
+
+        async function initFirebaseIfConfigured() {
+            if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("請填入")) {
+                return false;
             }
-        } catch (e) {
-            console.warn("Firebase 初始化失敗，將以離線模式運行:", e);
+            try {
+                const fbAppMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+                fbAuthMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+                fbStoreMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+                const app = fbAppMod.initializeApp(firebaseConfig);
+                auth = fbAuthMod.getAuth(app);
+                db = fbStoreMod.getFirestore(app);
+                return true;
+            } catch (err) {
+                console.warn("Firebase 連線略過，改以離線模式運行:", err);
+                return false;
+            }
         }
+
+        // ==========================================
+        // 全圖框共用標語與思源宋體設定
+        // ==========================================
+        const FRAME_SLOGAN = "感動的教育  幸福的長安";
+        const SLOGAN_FONT_FAMILY = '"Noto Serif TC", "PMingLiU", serif';
 
         // ==========================================
         // 自訂通知與確認視窗工具
@@ -683,7 +687,7 @@
         function showToast(message, duration = 3000) {
             const toast = document.getElementById('custom-toast');
             if (!toast) return;
-            toast.innerText = message;
+            toast.textContent = message;
             toast.classList.remove('hidden');
             if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => toast.classList.add('hidden'), duration);
@@ -698,8 +702,8 @@
                 const btnCancel = document.getElementById('custom-dialog-cancel');
                 const btnOk = document.getElementById('custom-dialog-ok');
 
-                titleEl.innerText = title;
-                msgEl.innerText = message;
+                titleEl.textContent = title;
+                msgEl.textContent = message;
                 inputEl.classList.toggle('hidden', !showInput);
                 if (showInput) inputEl.value = defaultValue;
                 btnCancel.classList.toggle('hidden', !showCancel);
@@ -726,15 +730,13 @@
             });
         }
 
-        const uiAlert = (message, title = '貼心提醒') => openDialog({ title, message, showCancel: false, showInput: false });
         const uiConfirm = (message, title = '請確認') => openDialog({ title, message, showCancel: true, showInput: false });
 
         // ==========================================
-        // 系統與狀態變數
+        // 系統狀態與畫布變數
         // ==========================================
         let unsubscribePhotos = null;
         let unsubscribeFrames = null;
-        let unsubscribeCollabs = null;
         let currentMode = 'init';
         let isLocalAdminLoggedIn = false;
 
@@ -752,7 +754,6 @@
         const canvas = document.getElementById('output_canvas');
         const ctx = canvas.getContext('2d');
 
-        // 預覽畫布使用 3:2 / 2:3，最終輸出統一為標準 4×6 吋 (1800×1200 / 1200×1800 像素)
         const ORIENTATION_SIZES = {
             landscape: { width: 900, height: 600 },
             portrait: { width: 600, height: 900 }
@@ -765,33 +766,160 @@
         canvas.width = ORIENTATION_SIZES[orientation].width;
         canvas.height = ORIENTATION_SIZES[orientation].height;
 
-        // 邊框資料
-        const btoaUTF8 = (str) => btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (match, p1) => String.fromCharCode('0x' + p1)));
+        const btoaUTF8 = (str) => btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (m, p1) => String.fromCharCode('0x' + p1)));
+
+        // ==========================================
+        // 長安國小奔跑吉祥物高精細向量插畫元件 (SVG Group)
+        // ==========================================
+        function getMascotSVG(tx, ty, scale = 1, flipX = false) {
+            const sx = flipX ? -scale : scale;
+            return `
+            <g transform="translate(${tx},${ty}) scale(${sx},${scale})">
+                <!-- 速度線與奔跑煙塵 -->
+                <line x1="255" y1="88" x2="310" y2="80" stroke="#3e2723" stroke-width="5" stroke-linecap="round"/>
+                <line x1="262" y1="112" x2="322" y2="104" stroke="#3e2723" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="258" y1="134" x2="302" y2="128" stroke="#3e2723" stroke-width="4" stroke-linecap="round"/>
+                <path d="M235,198 Q268,184 276,162 Q284,148 302,154 Q314,160 308,176 Q322,182 314,196 Q300,206 286,198 Q268,208 235,198 Z" fill="#efe6d5" stroke="#3e2723" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M202,202 Q216,190 228,198 Q236,206 224,214 Q210,218 202,202 Z" fill="#efe6d5" stroke="#3e2723" stroke-width="4"/>
+
+                <!-- 腳部 -->
+                <path d="M242,148 Q266,154 268,176 Q266,190 250,186 L232,172 Z" fill="#f97316" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M188,166 Q198,196 184,202 Q170,204 166,184 L166,166 Z" fill="#f97316" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M116,168 Q132,196 116,204 Q100,208 92,186 L94,164 Z" fill="#e2eff5" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+                <ellipse cx="106" cy="196" rx="18" ry="11" transform="rotate(-18 106 196)" fill="#f97316" stroke="#3e2723" stroke-width="5"/>
+                <ellipse cx="104" cy="198" rx="10" ry="5" transform="rotate(-18 104 198)" fill="#3b9c8d"/>
+                <path d="M46,156 Q28,178 14,174 Q2,170 8,154 L34,138 Z" fill="#e2eff5" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+                <ellipse cx="16" cy="166" rx="18" ry="11" transform="rotate(28 16 166)" fill="#f97316" stroke="#3e2723" stroke-width="5"/>
+                <ellipse cx="14" cy="168" rx="10" ry="5" transform="rotate(28 14 168)" fill="#3b9c8d"/>
+
+                <!-- 綠色背刺 -->
+                <polygon points="102,42 118,12 134,38" fill="#3b9c8d" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+                <polygon points="140,34 156,8 172,34" fill="#3b9c8d" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+                <polygon points="178,40 194,16 206,44" fill="#3b9c8d" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+                <polygon points="212,56 226,38 234,66" fill="#3b9c8d" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+
+                <!-- 身體主體（白藍圓潤巴士造型） -->
+                <path d="M24,116 C22,64 62,38 134,36 C210,34 256,66 258,118 C260,164 224,180 150,180 C76,180 26,164 24,116 Z" fill="#e4eff4" stroke="#3e2723" stroke-width="6"/>
+
+                <!-- 橘色背甲與藍綠斑點 -->
+                <path d="M84,48 C122,28 186,30 228,62 C244,76 252,92 254,104 C230,96 218,84 198,86 C180,88 174,78 154,82 C136,86 124,78 106,86 C94,76 86,62 84,48 Z" fill="#f07e3b" stroke="#3e2723" stroke-width="5.5" stroke-linejoin="round"/>
+                <ellipse cx="118" cy="60" rx="13" ry="9" fill="#3b9c8d" stroke="#3e2723" stroke-width="3.5"/>
+                <ellipse cx="144" cy="72" rx="11" ry="8" fill="#3b9c8d" stroke="#3e2723" stroke-width="3.5"/>
+                <ellipse cx="176" cy="58" rx="12" ry="8" fill="#3b9c8d" stroke="#3e2723" stroke-width="3.5"/>
+                <ellipse cx="206" cy="70" rx="10" ry="7" fill="#3b9c8d" stroke="#3e2723" stroke-width="3.5"/>
+                <ellipse cx="232" cy="86" rx="8" ry="6" fill="#3b9c8d" stroke="#3e2723" stroke-width="3.5"/>
+
+                <!-- 身體側邊橘綠車窗 -->
+                <rect x="134" y="124" width="22" height="44" rx="11" fill="#f07e3b" stroke="#3e2723" stroke-width="4.5"/>
+                <rect x="140" y="131" width="10" height="30" rx="5" fill="#c7d85e" stroke="#3e2723" stroke-width="2.5"/>
+                <rect x="166" y="122" width="22" height="44" rx="11" fill="#f07e3b" stroke="#3e2723" stroke-width="4.5"/>
+                <rect x="172" y="129" width="10" height="30" rx="5" fill="#c7d85e" stroke="#3e2723" stroke-width="2.5"/>
+                <rect x="198" y="124" width="22" height="40" rx="11" fill="#f07e3b" stroke="#3e2723" stroke-width="4.5"/>
+                <rect x="204" y="130" width="10" height="28" rx="5" fill="#c7d85e" stroke="#3e2723" stroke-width="2.5"/>
+                <rect x="228" y="128" width="18" height="34" rx="9" fill="#f07e3b" stroke="#3e2723" stroke-width="4.5"/>
+                <rect x="233" y="134" width="8" height="22" rx="4" fill="#c7d85e" stroke="#3e2723" stroke-width="2.5"/>
+
+                <!-- 車身「長安國小」字樣 -->
+                <text x="190" y="114" font-family="sans-serif" font-size="23" font-weight="900" fill="#2d7a70" text-anchor="middle" letter-spacing="1">長安國小</text>
+
+                <!-- 白色臉龐與橘色額頭 -->
+                <path d="M24,116 C22,68 58,48 92,56 C122,64 128,96 126,128 C124,162 96,178 66,176 C36,174 25,152 24,116 Z" fill="#ffffff" stroke="#3e2723" stroke-width="5.5"/>
+                <path d="M38,76 C56,52 92,52 108,74 C92,98 54,98 38,76 Z" fill="#f07e3b" stroke="#3e2723" stroke-width="4.5"/>
+
+                <!-- 兩隻綠白條紋角 -->
+                <g transform="translate(46,24) rotate(-12)">
+                    <path d="M4,46 L10,6 Q15,-2 20,6 L26,46 Z" fill="#ffffff" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+                    <rect x="6" y="16" width="18" height="10" fill="#4f9153"/>
+                    <rect x="4" y="34" width="22" height="10" fill="#4f9153"/>
+                    <path d="M4,46 L10,6 Q15,-2 20,6 L26,46 Z" fill="none" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+                </g>
+                <g transform="translate(86,26) rotate(14)">
+                    <path d="M4,46 L10,6 Q15,-2 20,6 L26,46 Z" fill="#ffffff" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+                    <rect x="6" y="16" width="18" height="10" fill="#4f9153"/>
+                    <rect x="4" y="34" width="22" height="10" fill="#4f9153"/>
+                    <path d="M4,46 L10,6 Q15,-2 20,6 L26,46 Z" fill="none" stroke="#3e2723" stroke-width="5" stroke-linejoin="round"/>
+                </g>
+
+                <!-- 熱血眼睛、眉毛、腮紅與微笑 -->
+                <line x1="36" y1="100" x2="54" y2="108" stroke="#3e2723" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="100" y1="100" x2="82" y2="108" stroke="#3e2723" stroke-width="4.5" stroke-linecap="round"/>
+                <circle cx="46" cy="122" r="11" fill="#2d2424"/>
+                <circle cx="43" cy="118" r="4" fill="#ffffff"/>
+                <circle cx="50" cy="126" r="2" fill="#ffffff"/>
+                <circle cx="88" cy="124" r="12" fill="#2d2424"/>
+                <circle cx="84" cy="120" r="4.2" fill="#ffffff"/>
+                <circle cx="92" cy="128" r="2.2" fill="#ffffff"/>
+                <ellipse cx="36" cy="138" rx="8" ry="4.5" fill="#fca5a5" opacity="0.85"/>
+                <ellipse cx="98" cy="140" rx="9" ry="5" fill="#fca5a5" opacity="0.85"/>
+                <path d="M56,144 Q67,154 78,144" fill="none" stroke="#3e2723" stroke-width="4.5" stroke-linecap="round"/>
+
+                <!-- 活力汗珠 -->
+                <path d="M18,74 Q8,66 12,58 Q20,56 26,68 Z" fill="#bae6fd" stroke="#3e2723" stroke-width="3"/>
+                <path d="M114,72 Q122,86 114,94 Q106,86 114,72 Z" fill="#bae6fd" stroke="#3e2723" stroke-width="3"/>
+            </g>`;
+        }
+
+        // 5 款內建圖框底圖（文字標語由 Canvas 原生思源宋體動態繪製，確保 100% 呈現真正的思源宋體）
+        const frameDataMascot = `data:image/svg+xml;base64,` + btoaUTF8(`
+            <svg width="1800" height="1200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="warmSky" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="48%" stop-color="#fef08a"/>
+                        <stop offset="100%" stop-color="#fb923c"/>
+                    </linearGradient>
+                    <mask id="mascotHole">
+                        <rect width="1800" height="1200" fill="white"/>
+                        <rect x="66" y="76" width="1668" height="926" rx="44" fill="black"/>
+                    </mask>
+                </defs>
+                <g mask="url(#mascotHole)">
+                    <rect width="1800" height="1200" fill="url(#warmSky)"/>
+                    <rect x="20" y="20" width="1760" height="1160" rx="52" fill="none" stroke="#ffffff" stroke-width="24"/>
+                </g>
+                <rect x="66" y="76" width="1668" height="926" rx="44" fill="none" stroke="#ffffff" stroke-width="14"/>
+                <!-- 底部高對比深藍標語橫幅 -->
+                <rect x="400" y="1028" width="1000" height="122" rx="61" fill="#0d3b8c" stroke="#ffffff" stroke-width="10"/>
+                <rect x="414" y="1042" width="972" height="94" rx="47" fill="none" stroke="#facc15" stroke-width="4" stroke-dasharray="16,10"/>
+                <!-- 閃亮星星點綴 -->
+                <polygon points="104,104 114,126 138,130 120,146 124,170 104,158 84,170 88,146 70,130 94,126" fill="#facc15" stroke="#ffffff" stroke-width="5"/>
+                <polygon points="1696,104 1706,126 1730,130 1712,146 1716,170 1696,158 1676,170 1680,146 1662,130 1686,126" fill="#facc15" stroke="#ffffff" stroke-width="5"/>
+                <!-- 左下與右下長安國小奔跑吉祥物 -->
+                ${getMascotSVG(30, 922, 1.15, false)}
+                ${getMascotSVG(1770, 922, 1.15, true)}
+            </svg>
+        `);
 
         const frameData1 = `data:image/svg+xml;base64,` + btoaUTF8(`
             <svg width="1800" height="1200" xmlns="http://www.w3.org/2000/svg">
                 <rect x="28" y="28" width="1744" height="1144" fill="none" stroke="#ffffff" stroke-width="44" rx="28" />
-                <path d="M0,0 L220,0 L0,220 Z" fill="#ff69b4" opacity="0.85"/>
-                <path d="M1800,0 L1580,0 L1800,220 Z" fill="#38bdf8" opacity="0.85"/>
-                <path d="M0,1200 L220,1200 L0,980 Z" fill="#facc15" opacity="0.85"/>
-                <path d="M1800,1200 L1580,1200 L1800,980 Z" fill="#ff69b4" opacity="0.85"/>
-                <text x="900" y="1145" font-family="sans-serif" font-size="48" fill="#0d3b8c" text-anchor="middle" font-weight="900" letter-spacing="6">感動的教育 幸福的長安</text>
+                <path d="M0,0 L240,0 L0,240 Z" fill="#ff69b4" opacity="0.9"/>
+                <path d="M1800,0 L1560,0 L1800,240 Z" fill="#38bdf8" opacity="0.9"/>
+                <path d="M0,1200 L240,1200 L0,960 Z" fill="#facc15" opacity="0.9"/>
+                <path d="M1800,1200 L1560,1200 L1800,960 Z" fill="#ff69b4" opacity="0.9"/>
+                <rect x="430" y="1064" width="940" height="106" rx="53" fill="#0d3b8c" stroke="#ffffff" stroke-width="8"/>
+                ${getMascotSVG(1445, 970, 0.92, false)}
             </svg>
         `);
+
         const frameData2 = `data:image/svg+xml;base64,` + btoaUTF8(`
             <svg width="1800" height="1200" xmlns="http://www.w3.org/2000/svg">
-                <rect x="0" y="0" width="1800" height="1200" fill="none" stroke="#1e293b" stroke-width="76" />
-                <rect x="44" y="44" width="1712" height="1112" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="28,16" />
-                <text x="900" y="1182" font-family="monospace" font-size="40" fill="#ffffff" text-anchor="middle" font-weight="bold">///感動的教育 幸福的長安 ///</text>
+                <rect x="0" y="0" width="1800" height="1200" fill="none" stroke="#0f172a" stroke-width="110" />
+                <rect x="52" y="52" width="1696" height="1096" fill="none" stroke="#facc15" stroke-width="6" stroke-dasharray="28,16" />
+                <rect x="440" y="1084" width="920" height="96" rx="48" fill="#1e293b" stroke="#facc15" stroke-width="5"/>
+                ${getMascotSVG(1450, 985, 0.85, false)}
             </svg>
         `);
+
         const frameData3 = `data:image/svg+xml;base64,` + btoaUTF8(`
             <svg width="1800" height="1200" xmlns="http://www.w3.org/2000/svg">
-                <rect x="20" y="20" width="1760" height="1160" fill="none" stroke="#0d3b8c" stroke-width="34" rx="24" />
-                <rect x="46" y="46" width="1708" height="1108" fill="none" stroke="#facc15" stroke-width="10" rx="16" />
-                <text x="900" y="1140" font-family="sans-serif" font-size="44" fill="#0d3b8c" text-anchor="middle" font-weight="900">感動的教育 幸福的長安</text>
+                <rect x="20" y="20" width="1760" height="1160" fill="none" stroke="#0d3b8c" stroke-width="46" rx="28" />
+                <rect x="50" y="50" width="1700" height="1100" fill="none" stroke="#facc15" stroke-width="10" rx="18" />
+                <rect x="430" y="1064" width="940" height="106" rx="53" fill="#0d3b8c" stroke="#facc15" stroke-width="7"/>
+                ${getMascotSVG(52, 970, 0.9, false)}
             </svg>
         `);
+
         const frameData4 = `data:image/svg+xml;base64,` + btoaUTF8(`
             <svg width="1800" height="1200" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -803,7 +931,7 @@
                     </linearGradient>
                     <mask id="centerHole">
                         <rect width="1800" height="1200" fill="white"/>
-                        <rect x="64" y="180" width="1672" height="848" rx="42" fill="black"/>
+                        <rect x="64" y="176" width="1672" height="846" rx="42" fill="black"/>
                     </mask>
                 </defs>
                 <g mask="url(#centerHole)">
@@ -812,17 +940,17 @@
                     <path d="M0,990 Q900,1110 1800,990 L1800,1200 L0,1200 Z" fill="#0ea5e9" opacity="0.28"/>
                     <rect x="18" y="18" width="1764" height="1164" rx="44" fill="none" stroke="#ffffff" stroke-width="24"/>
                 </g>
-                <rect x="520" y="24" width="760" height="96" rx="48" fill="#ffffff" stroke="#0d3b8c" stroke-width="8"/>
-                <text x="900" y="88" font-family="sans-serif" font-size="50" fill="#0d3b8c" text-anchor="middle" font-weight="900" letter-spacing="4">數位共學・快樂同行</text>
-                <rect x="640" y="128" width="520" height="44" rx="22" fill="#10b981"/>
-                <text x="900" y="159" font-family="sans-serif" font-size="26" fill="#ffffff" text-anchor="middle" font-weight="900" letter-spacing="3">AI 智慧拍貼體驗</text>
-                <g transform="translate(86,42) rotate(-8)">
+                <!-- 頂部高對比白底藍框標語橫幅 -->
+                <rect x="410" y="24" width="980" height="126" rx="63" fill="#ffffff" stroke="#0d3b8c" stroke-width="9"/>
+                <!-- 左上筆電插畫 -->
+                <g transform="translate(86,32) rotate(-8)">
                     <rect x="0" y="0" width="146" height="96" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="7"/>
                     <rect x="12" y="12" width="122" height="72" rx="8" fill="#2563eb"/>
                     <polygon points="73,26 112,44 73,62 34,44" fill="#ffffff"/>
                     <rect x="-14" y="96" width="174" height="18" rx="9" fill="#93c5fd" stroke="#2563eb" stroke-width="5"/>
                 </g>
-                <g transform="translate(1545,38) rotate(8)">
+                <!-- 右上 AI 機器人 -->
+                <g transform="translate(1545,26) rotate(8)">
                     <line x1="75" y1="-16" x2="75" y2="10" stroke="#0d3b8c" stroke-width="8" stroke-linecap="round"/>
                     <circle cx="75" cy="-22" r="10" fill="#38bdf8"/>
                     <rect x="14" y="10" width="122" height="96" rx="34" fill="#ffffff" stroke="#0d3b8c" stroke-width="7"/>
@@ -831,24 +959,91 @@
                     <rect x="44" y="112" width="62" height="36" rx="14" fill="#0ea5e9" stroke="#ffffff" stroke-width="5"/>
                     <text x="75" y="138" font-family="sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="900">AI</text>
                 </g>
-                <rect x="520" y="1038" width="760" height="72" rx="36" fill="#0d3b8c" stroke="#ffffff" stroke-width="6"/>
-                <text x="900" y="1088" font-family="sans-serif" font-size="40" fill="#ffffff" text-anchor="middle" font-weight="900" letter-spacing="6">感動的教育 幸福的長安</text>
-                <rect x="690" y="1116" width="420" height="56" rx="28" fill="#facc15" stroke="#ffffff" stroke-width="6"/>
-                <text x="900" y="1156" font-family="sans-serif" font-size="34" fill="#0d3b8c" text-anchor="middle" font-weight="900" letter-spacing="4">2026.12.13</text>
+                <!-- 底部高對比深藍標語橫幅與吉祥物 -->
+                <rect x="410" y="1040" width="980" height="122" rx="61" fill="#0d3b8c" stroke="#ffffff" stroke-width="8"/>
+                ${getMascotSVG(36, 956, 0.96, false)}
+                ${getMascotSVG(1764, 956, 0.96, true)}
             </svg>
         `);
 
+        // 每個內建圖框的思源宋體標語繪製參數（比例座標，支援橫式與直式）
         const DEFAULT_FRAMES = [
-            { id: 'def1', url: frameData1, name: '活動邊框', isDefault: true },
-            { id: 'def2', url: frameData2, name: '經典底片', isDefault: true },
-            { id: 'def3', url: frameData3, name: '榮耀金藍', isDefault: true },
-            { id: 'def4', url: frameData4, name: '數位共學AI', isDefault: true }
+            {
+                id: 'def_mascot',
+                url: frameDataMascot,
+                name: '幸福長安吉祥物',
+                isDefault: true,
+                sloganConfig: { yRatio: 0.916, fontRatio: 0.056, fill: '#fef08a', stroke: '#082052', strokeRatio: 0.008 }
+            },
+            {
+                id: 'def1',
+                url: frameData1,
+                name: '活動邊框',
+                isDefault: true,
+                sloganConfig: { yRatio: 0.935, fontRatio: 0.052, fill: '#ffffff', stroke: '#082052', strokeRatio: 0.007 }
+            },
+            {
+                id: 'def2',
+                url: frameData2,
+                name: '經典底片',
+                isDefault: true,
+                sloganConfig: { yRatio: 0.948, fontRatio: 0.05, fill: '#fde047', stroke: '#0f172a', strokeRatio: 0.007 }
+            },
+            {
+                id: 'def3',
+                url: frameData3,
+                name: '榮耀金藍',
+                isDefault: true,
+                sloganConfig: { yRatio: 0.935, fontRatio: 0.052, fill: '#fef08a', stroke: '#082052', strokeRatio: 0.007 }
+            },
+            {
+                id: 'def4',
+                url: frameData4,
+                name: '數位共學AI',
+                isDefault: true,
+                sloganConfig: {
+                    yRatio: 0.924,
+                    fontRatio: 0.054,
+                    fill: '#ffffff',
+                    stroke: '#082052',
+                    strokeRatio: 0.007,
+                    topSlogan: { yRatio: 0.076, fontRatio: 0.052, fill: '#0d3b8c', stroke: '#ffffff', strokeRatio: 0.006 }
+                }
+            }
         ];
 
         let frames = [...DEFAULT_FRAMES];
         let currentFrameIndex = 0;
         let currentFrameImage = new Image();
         let currentFrameHoles = [];
+
+        // 在畫布上以「思源宋體」繪製高對比標語（確保預覽、下載照片、PDF 皆呈現真正思源宋體）
+        function drawFrameSloganOverlay(targetCtx, frameObj, w, h) {
+            if (!frameObj || !frameObj.sloganConfig) return;
+            const cfg = frameObj.sloganConfig;
+            const minSide = Math.min(w, h);
+
+            const drawOne = (item) => {
+                const fontSize = Math.max(16, Math.round(minSide * item.fontRatio));
+                targetCtx.save();
+                targetCtx.font = `900 ${fontSize}px ${SLOGAN_FONT_FAMILY}`;
+                targetCtx.textAlign = 'center';
+                targetCtx.textBaseline = 'middle';
+                targetCtx.lineJoin = 'round';
+                targetCtx.lineWidth = Math.max(3, Math.round(minSide * (item.strokeRatio || 0.007)));
+                targetCtx.strokeStyle = item.stroke || '#082052';
+                targetCtx.fillStyle = item.fill || '#ffffff';
+                const tx = w / 2;
+                const ty = h * item.yRatio;
+                const maxW = w * 0.56;
+                targetCtx.strokeText(FRAME_SLOGAN, tx, ty, maxW);
+                targetCtx.fillText(FRAME_SLOGAN, tx, ty, maxW);
+                targetCtx.restore();
+            };
+
+            drawOne(cfg);
+            if (cfg.topSlogan) drawOne(cfg.topSlogan);
+        }
 
         // 內建虛擬替換背景
         const bgSky = `data:image/svg+xml;base64,` + btoaUTF8(`
@@ -937,7 +1132,6 @@
 
         function updateFullscreenUI() {
             const active = isInFullscreen();
-            // 更新所有全螢幕切換鈕圖示與文字
             document.querySelectorAll('.btn-toggle-fullscreen').forEach(btn => {
                 const icon = btn.querySelector('.fullscreen-icon');
                 const label = btn.querySelector('.fullscreen-label');
@@ -946,11 +1140,11 @@
                     icon.classList.toggle('fa-compress', active);
                 }
                 if (label) {
-                    label.innerText = active ? '退出全螢幕' : '全螢幕';
+                    label.textContent = active ? '退出全螢幕' : '全螢幕';
                 }
             });
 
-            // 拍貼機主畫面左上角「返回」按鈕：僅於全螢幕時顯示，一般模式隱藏
+            // 拍貼機主畫面左上角「返回」按鈕：預設隱藏，僅於全螢幕時顯示
             const boothBackBtn = document.getElementById('btn-booth-back');
             if (boothBackBtn) {
                 boothBackBtn.classList.toggle('hidden', !active);
@@ -1000,7 +1194,7 @@
             if (!hintEl) return;
             const isPortraitOut = (orientation === 'portrait' || shootMode === '3-strip');
             const outSize = isPortraitOut ? OUTPUT_SIZES.portrait : OUTPUT_SIZES.landscape;
-            hintEl.innerText = `照片為 4×6 吋（${outSize.width}×${outSize.height} 像素）`;
+            hintEl.textContent = `照片為 4×6 吋（${outSize.width}×${outSize.height} 像素）`;
         }
 
         function updateCanvasOrientation() {
@@ -1095,7 +1289,7 @@
             isSegmenterLoading = true;
             const statusEl = document.getElementById('bg-replace-status');
             if (statusEl) {
-                statusEl.innerText = 'AI 模型載入中...';
+                statusEl.textContent = 'AI 模型載入中...';
                 statusEl.className = 'text-xs font-bold text-amber-600';
             }
             try {
@@ -1120,7 +1314,7 @@
                     });
                 }
                 if (statusEl && greenScreenEnabled) {
-                    statusEl.innerText = 'AI 去背中';
+                    statusEl.textContent = 'AI 去背中';
                     statusEl.className = 'text-xs font-bold text-emerald-600';
                 }
                 showToast("✨ AI 人像去背已就緒，背景已套用到相機畫面！");
@@ -1249,7 +1443,6 @@
                 keyCtx.restore();
                 keyCtx.globalCompositeOperation = 'source-over';
             } else {
-                // 綠幕色鍵去背
                 keyCtx.save();
                 if (shouldMirror) {
                     keyCtx.translate(procW, 0);
@@ -1281,7 +1474,7 @@
         }
 
         // ==========================================
-        // 邊框載入、選擇抽屜與虛擬背景 UI
+        // 邊框載入、選擇抽屜與虛擬背景 UI（全程使用標準 DOM 建圖，避免字串解析錯誤）
         // ==========================================
         function updateKeyModeUI() {
             const btnAi = document.getElementById('btn-keymode-ai');
@@ -1304,20 +1497,20 @@
 
             if (statusEl) {
                 if (!greenScreenEnabled) {
-                    statusEl.innerText = '未開啟';
+                    statusEl.textContent = '未開啟';
                     statusEl.className = 'text-xs font-bold text-slate-400';
                 } else if (bgKeyMode === 'ai') {
-                    statusEl.innerText = imageSegmenter ? 'AI 去背中' : 'AI 啟動中...';
+                    statusEl.textContent = imageSegmenter ? 'AI 去背中' : 'AI 啟動中...';
                     statusEl.className = 'text-xs font-bold text-emerald-600';
                 } else {
-                    statusEl.innerText = '綠幕去背中';
+                    statusEl.textContent = '綠幕去背中';
                     statusEl.className = 'text-xs font-bold text-emerald-600';
                 }
             }
 
             if (badge) {
                 badge.classList.toggle('hidden', !greenScreenEnabled);
-                badge.innerText = bgKeyMode === 'ai' ? 'AI背景開' : '綠幕開';
+                badge.textContent = bgKeyMode === 'ai' ? 'AI背景開' : '綠幕開';
             }
         }
 
@@ -1328,7 +1521,7 @@
 
             const activeFrame = frames[currentFrameIndex];
             const nameEl = document.getElementById('current-frame-name');
-            if (nameEl) nameEl.innerText = activeFrame.name || '未命名邊框';
+            if (nameEl) nameEl.textContent = activeFrame.name || '未命名邊框';
 
             const img = new Image();
             img.crossOrigin = "anonymous";
@@ -1338,7 +1531,7 @@
                 const holesEl = document.getElementById('frame-holes-status');
                 if (holesEl) {
                     if (currentFrameHoles.length >= 2) {
-                        holesEl.innerText = `✅ 已偵測到 ${currentFrameHoles.length} 個透明洞，拍攝多張時會自動放入對應洞位！`;
+                        holesEl.textContent = `✅ 已偵測到 ${currentFrameHoles.length} 個透明洞，拍攝多張時會自動放入對應洞位！`;
                         holesEl.classList.remove('hidden');
                     } else {
                         holesEl.classList.add('hidden');
@@ -1363,10 +1556,18 @@
                 const card = document.createElement('button');
                 card.type = 'button';
                 card.className = `relative rounded-2xl overflow-hidden border-2 transition aspect-[3/2] flex flex-col items-center justify-center checkerboard ${isSelected ? 'border-[#0d3b8c] ring-2 ring-amber-400 shadow-md scale-[1.02]' : 'border-blue-100 hover:border-blue-300'}`;
-                card.innerHTML = `
-                    <img src="${f.url}" alt="${f.name}" class="w-full h-full object-contain">
-                    <span class="absolute bottom-0 inset-x-0 bg-white/90 text-[#0d3b8c] text-[11px] font-black py-0.5 px-1 truncate text-center">${f.name}</span>
-                `;
+
+                const img = document.createElement('img');
+                img.src = f.url;
+                img.alt = f.name || '邊框';
+                img.className = 'w-full h-full object-contain';
+
+                const label = document.createElement('span');
+                label.className = 'absolute bottom-0 inset-x-0 bg-white/90 text-[#0d3b8c] text-[11px] font-black py-0.5 px-1 truncate text-center';
+                label.textContent = f.name || '未命名';
+
+                card.appendChild(img);
+                card.appendChild(label);
                 card.onclick = () => {
                     currentFrameIndex = idx;
                     updateFrameImage();
@@ -1377,7 +1578,13 @@
             const uploadBtn = document.createElement('button');
             uploadBtn.type = 'button';
             uploadBtn.className = 'rounded-2xl border-2 border-dashed border-blue-200 bg-[#f4f8ff] hover:bg-blue-50 text-[#0d3b8c] aspect-[3/2] flex flex-col items-center justify-center gap-1 transition';
-            uploadBtn.innerHTML = `<i class="fa-solid fa-plus text-lg"></i><span class="text-xs font-black">＋上傳邊框</span>`;
+            const plusIcon = document.createElement('i');
+            plusIcon.className = 'fa-solid fa-plus text-lg';
+            const plusText = document.createElement('span');
+            plusText.className = 'text-xs font-black';
+            plusText.textContent = '＋上傳邊框';
+            uploadBtn.appendChild(plusIcon);
+            uploadBtn.appendChild(plusText);
             uploadBtn.onclick = () => document.getElementById('input-upload-frame').click();
             grid.appendChild(uploadBtn);
         }
@@ -1392,10 +1599,18 @@
                 const card = document.createElement('button');
                 card.type = 'button';
                 card.className = `relative rounded-2xl overflow-hidden border-2 transition aspect-[3/2] ${isSelected ? 'border-[#0d3b8c] ring-2 ring-amber-400 shadow-md scale-[1.02]' : 'border-blue-100 hover:border-blue-300'}`;
-                card.innerHTML = `
-                    <img src="${bg.url}" alt="${bg.name}" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0 inset-x-0 bg-white/90 text-[#0d3b8c] text-[11px] font-black py-0.5 px-1 truncate text-center">${bg.name}</span>
-                `;
+
+                const img = document.createElement('img');
+                img.src = bg.url;
+                img.alt = bg.name || '背景';
+                img.className = 'w-full h-full object-cover';
+
+                const label = document.createElement('span');
+                label.className = 'absolute bottom-0 inset-x-0 bg-white/90 text-[#0d3b8c] text-[11px] font-black py-0.5 px-1 truncate text-center';
+                label.textContent = bg.name || '虛擬背景';
+
+                card.appendChild(img);
+                card.appendChild(label);
                 card.onclick = () => {
                     currentBgIndex = idx;
                     currentBgImage = new Image();
@@ -1416,7 +1631,13 @@
             const uploadBtn = document.createElement('button');
             uploadBtn.type = 'button';
             uploadBtn.className = 'rounded-2xl border-2 border-dashed border-blue-200 bg-[#f4f8ff] hover:bg-blue-50 text-[#0d3b8c] aspect-[3/2] flex flex-col items-center justify-center gap-1 transition';
-            uploadBtn.innerHTML = `<i class="fa-solid fa-plus text-lg"></i><span class="text-xs font-black">＋上傳背景</span>`;
+            const plusIcon = document.createElement('i');
+            plusIcon.className = 'fa-solid fa-plus text-lg';
+            const plusText = document.createElement('span');
+            plusText.className = 'text-xs font-black';
+            plusText.textContent = '＋上傳背景';
+            uploadBtn.appendChild(plusIcon);
+            uploadBtn.appendChild(plusText);
             uploadBtn.onclick = () => document.getElementById('input-upload-bg').click();
             grid.appendChild(uploadBtn);
         }
@@ -1433,9 +1654,9 @@
 
             if (loadingState) loadingState.classList.remove('hidden');
             if (loadingIcon) loadingIcon.className = 'fa-solid fa-triangle-exclamation text-4xl mb-3 text-amber-400';
-            if (loadingText) loadingText.innerText = title;
+            if (loadingText) loadingText.textContent = title;
             if (detailEl) {
-                detailEl.innerText = detail;
+                detailEl.textContent = detail;
                 detailEl.classList.toggle('hidden', !detail);
             }
             if (retryBtn) retryBtn.classList.remove('hidden');
@@ -1448,7 +1669,6 @@
             const detailEl = document.getElementById('camera-status-detail');
             const retryBtn = document.getElementById('btn-retry-camera');
 
-            // 檢查既有串流是否仍存活（修復第二次拍照返回變黑畫面問題）
             const hasLiveStream = currentStream && currentStream.getVideoTracks().some(t => t.readyState === 'live');
             if (!forceRestart && hasLiveStream && video.srcObject) {
                 try {
@@ -1463,7 +1683,7 @@
 
             if (loadingState) loadingState.classList.remove('hidden');
             if (loadingIcon) loadingIcon.className = 'fa-solid fa-spinner fa-spin text-4xl mb-3 text-pink-400';
-            if (loadingText) loadingText.innerText = '正在檢測並啟動相機...';
+            if (loadingText) loadingText.textContent = '正在檢測並啟動相機...';
             if (detailEl) detailEl.classList.add('hidden');
             if (retryBtn) retryBtn.classList.add('hidden');
 
@@ -1501,7 +1721,6 @@
                 isWebcamRunning = true;
                 if (loadingState) loadingState.classList.add('hidden');
 
-                // 檢查是否有多顆鏡頭可切換
                 try {
                     const devices = await navigator.mediaDevices.enumerateDevices();
                     const cams = devices.filter(d => d.kind === 'videoinput');
@@ -1531,8 +1750,8 @@
 
         function getLive4CellRects(w, h) {
             const padX = Math.round(w * 0.036);
-            const topY = Math.round(h * 0.15);
-            const botY = Math.round(h * 0.142);
+            const topY = Math.round(h * 0.148);
+            const botY = Math.round(h * 0.148);
             const gap = Math.round(w * 0.012);
             const innerW = w - padX * 2;
             const innerH = h - topY - botY;
@@ -1552,7 +1771,6 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             if (shootMode === '4-live') {
-                // 4格同框模式：即時於 2×2 格位預覽與定格
                 ctx.fillStyle = '#edf5ff';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 const rects = getLive4CellRects(canvas.width, canvas.height);
@@ -1580,9 +1798,10 @@
                 drawCameraFrameToContext(ctx, canvas.width, canvas.height, true, 0, 0);
             }
 
-            // 疊加邊框預覽
+            // 疊加邊框圖層與思源宋體標語
             if (currentFrameImage && currentFrameImage.complete && currentFrameImage.naturalWidth > 0) {
                 ctx.drawImage(currentFrameImage, 0, 0, canvas.width, canvas.height);
+                drawFrameSloganOverlay(ctx, frames[currentFrameIndex], canvas.width, canvas.height);
             }
 
             // 手勢偵測 (比 5 自動開始自拍)
@@ -1653,7 +1872,7 @@
                 const tick = () => {
                     if (count <= 0) {
                         el.style.opacity = '0';
-                        el.innerText = '';
+                        el.textContent = '';
                         isCountingDown = false;
                         resolve();
                         return;
@@ -1721,11 +1940,15 @@
             octx.fillStyle = '#ffffff';
             octx.fillRect(0, 0, outW, outH);
 
+            const activeFrameObj = frames[currentFrameIndex];
             const hasFrame = currentFrameImage && currentFrameImage.complete && currentFrameImage.naturalWidth > 0;
 
             if (shootMode === '1') {
                 drawImageCover(octx, shots[0], 0, 0, outW, outH);
-                if (hasFrame) octx.drawImage(currentFrameImage, 0, 0, outW, outH);
+                if (hasFrame) {
+                    octx.drawImage(currentFrameImage, 0, 0, outW, outH);
+                    drawFrameSloganOverlay(octx, activeFrameObj, outW, outH);
+                }
             } else if (shootMode === '4-live') {
                 octx.fillStyle = '#edf5ff';
                 octx.fillRect(0, 0, outW, outH);
@@ -1736,40 +1959,47 @@
                     octx.lineWidth = 8;
                     octx.strokeRect(r.x, r.y, r.w, r.h);
                 });
-                if (hasFrame) octx.drawImage(currentFrameImage, 0, 0, outW, outH);
+                if (hasFrame) {
+                    octx.drawImage(currentFrameImage, 0, 0, outW, outH);
+                    drawFrameSloganOverlay(octx, activeFrameObj, outW, outH);
+                }
             } else if (shootMode === '3-strip') {
-                // 4×6 吋直式 3 連拍 (左右雙聯方便裁剪或單張珍藏)
                 const pad = 54;
                 const gap = 36;
-                const footerH = 150;
+                const footerH = 170;
                 const cellW = outW - pad * 2;
                 const cellH = Math.floor((outH - pad * 2 - footerH - gap * 2) / 3);
-                octx.fillStyle = '#f8fafc';
+                octx.fillStyle = '#f0f7ff';
                 octx.fillRect(0, 0, outW, outH);
 
                 shots.forEach((s, idx) => {
                     const y = pad + idx * (cellH + gap);
                     drawImageCover(octx, s, pad, y, cellW, cellH);
-                    octx.strokeStyle = '#e2e8f0';
-                    octx.lineWidth = 4;
+                    octx.strokeStyle = '#0d3b8c';
+                    octx.lineWidth = 6;
                     octx.strokeRect(pad, y, cellW, cellH);
                 });
 
+                // 底部思源宋體高對比橫幅
                 octx.fillStyle = '#0d3b8c';
-                octx.font = 'bold 54px "Klee One", sans-serif';
+                octx.fillRect(pad, outH - footerH + 14, cellW, 112);
+                octx.font = `900 56px ${SLOGAN_FONT_FAMILY}`;
                 octx.textAlign = 'center';
-                octx.fillText(currentConfig.siteTitle || '長安拍貼機', outW / 2, outH - 84);
-                octx.fillStyle = '#64748b';
-                octx.font = '600 28px sans-serif';
-                octx.fillText(new Date().toLocaleDateString('zh-TW'), outW / 2, outH - 36);
+                octx.textBaseline = 'middle';
+                octx.lineJoin = 'round';
+                octx.lineWidth = 7;
+                octx.strokeStyle = '#082052';
+                octx.fillStyle = '#fef08a';
+                octx.strokeText(FRAME_SLOGAN, outW / 2, outH - footerH + 70, cellW - 40);
+                octx.fillText(FRAME_SLOGAN, outW / 2, outH - footerH + 70, cellW - 40);
             } else {
-                // 2張或4張模式：優先偵測透明洞數量，符合則精準填洞；否則自動分格
                 const total = shots.length;
                 if (hasFrame && currentFrameHoles.length === total) {
                     currentFrameHoles.forEach((h, idx) => {
                         drawImageCover(octx, shots[idx], h.x * outW, h.y * outH, h.w * outW, h.h * outH);
                     });
                     octx.drawImage(currentFrameImage, 0, 0, outW, outH);
+                    drawFrameSloganOverlay(octx, activeFrameObj, outW, outH);
                 } else {
                     const pad = 28;
                     const gap = 22;
@@ -1798,7 +2028,10 @@
                             if (pos[idx]) drawImageCover(octx, s, pos[idx][0], pos[idx][1], cw, ch);
                         });
                     }
-                    if (hasFrame) octx.drawImage(currentFrameImage, 0, 0, outW, outH);
+                    if (hasFrame) {
+                        octx.drawImage(currentFrameImage, 0, 0, outW, outH);
+                        drawFrameSloganOverlay(octx, activeFrameObj, outW, outH);
+                    }
                 }
             }
 
@@ -1845,7 +2078,6 @@
 
             showResultView(dataUrl);
 
-            // 本機暫存紀錄（讓離線模式也可在後台檢視與刪除）
             const localId = 'local_' + Date.now();
             localSessionPhotos.unshift({
                 id: localId,
@@ -1855,15 +2087,18 @@
             });
             lastUploadedPhotoId = localId;
 
-            if (db) {
+            if (db && fbStoreMod) {
                 try {
                     const driveId = await uploadToGoogleDrive(dataUrl);
-                    const docRef = await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'photos'), {
-                        imageUrl: dataUrl,
-                        driveFileId: driveId || '',
-                        createdAt: Date.now(),
-                        orientation
-                    });
+                    const docRef = await fbStoreMod.addDoc(
+                        fbStoreMod.collection(db, 'artifacts', appId, 'public', 'data', 'photos'),
+                        {
+                            imageUrl: dataUrl,
+                            driveFileId: driveId || '',
+                            createdAt: Date.now(),
+                            orientation
+                        }
+                    );
                     lastUploadedPhotoId = docRef.id;
                     lastUploadedDriveId = driveId || null;
 
@@ -1933,8 +2168,8 @@
         }
 
         async function deleteSinglePhoto(photoId, driveId = null) {
-            if (photoId && !photoId.startsWith('local_') && db) {
-                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'photos', photoId));
+            if (photoId && !photoId.startsWith('local_') && db && fbStoreMod) {
+                await fbStoreMod.deleteDoc(fbStoreMod.doc(db, 'artifacts', appId, 'public', 'data', 'photos', photoId));
                 if (driveId) await deleteFromGoogleDrive(driveId);
             }
             localSessionPhotos = localSessionPhotos.filter(p => p.id !== photoId);
@@ -1975,7 +2210,7 @@
             const bg = currentConfig.bgUrl || '';
 
             document.title = title;
-            document.querySelectorAll('.dynamic-site-title').forEach(el => el.innerText = title);
+            document.querySelectorAll('.dynamic-site-title').forEach(el => { el.textContent = title; });
             document.querySelectorAll('.dynamic-site-logo').forEach(img => { img.src = logo; });
 
             const svgBg = document.getElementById('dynamic-svg-bg');
@@ -1998,13 +2233,13 @@
         }
 
         // ==========================================
-        // 後台照片庫、邊框管理與帳號設定
+        // 後台照片庫、邊框管理與帳號設定（標準 DOM 建圖）
         // ==========================================
         function updateBatchDeleteUI() {
             const btn = document.getElementById('btn-batch-delete');
             const countEl = document.getElementById('batch-delete-count');
             if (!btn || !countEl) return;
-            countEl.innerText = String(selectedPhotos.size);
+            countEl.textContent = String(selectedPhotos.size);
             btn.classList.toggle('hidden', selectedPhotos.size === 0);
         }
 
@@ -2015,7 +2250,11 @@
 
             const combined = db ? allAdminPhotos : localSessionPhotos;
             if (!combined.length) {
-                grid.innerHTML = `<div class="col-span-full text-center text-gray-400 py-12 font-bold">目前尚無照片紀錄</div>`;
+                grid.innerHTML = '';
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'col-span-full text-center text-gray-400 py-12 font-bold';
+                emptyDiv.textContent = '目前尚無照片紀錄';
+                grid.appendChild(emptyDiv);
                 if (pag) pag.innerHTML = '';
                 updateBatchDeleteUI();
                 return;
@@ -2031,29 +2270,38 @@
                 const isChecked = selectedPhotos.has(item.id);
                 const card = document.createElement('div');
                 card.className = `relative group rounded-2xl overflow-hidden border-2 bg-gray-50 shadow-sm transition ${isChecked ? 'border-pink-500 ring-2 ring-pink-200' : 'border-gray-100'}`;
-                card.innerHTML = `
-                    <img src="${item.imageUrl}" alt="Photo" class="w-full aspect-[3/2] object-cover cursor-pointer">
-                    <label class="absolute top-2 left-2 bg-white/90 rounded-lg p-1 shadow cursor-pointer flex items-center justify-center">
-                        <input type="checkbox" class="photo-select-cb w-4 h-4 accent-pink-500 cursor-pointer" ${isChecked ? 'checked' : ''}>
-                    </label>
-                    <button type="button" class="btn-del-one absolute top-2 right-2 w-8 h-8 rounded-full bg-red-500 hover:bg-red-600 text-white shadow-md flex items-center justify-center transition" title="刪除此照片">
-                        <i class="fa-solid fa-trash text-xs"></i>
-                    </button>
-                `;
 
-                card.querySelector('img').onclick = () => {
+                const img = document.createElement('img');
+                img.src = item.imageUrl;
+                img.alt = 'Photo';
+                img.className = 'w-full aspect-[3/2] object-cover cursor-pointer';
+                img.onclick = () => {
                     currentPreviewPhoto = item;
                     document.getElementById('preview-modal-img').src = item.imageUrl;
                     document.getElementById('modal-photo-preview').classList.remove('hidden');
                 };
 
-                card.querySelector('.photo-select-cb').onchange = (e) => {
+                const cbLabel = document.createElement('label');
+                cbLabel.className = 'absolute top-2 left-2 bg-white/90 rounded-lg p-1 shadow cursor-pointer flex items-center justify-center';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.className = 'photo-select-cb w-4 h-4 accent-pink-500 cursor-pointer';
+                cb.checked = isChecked;
+                cb.onchange = (e) => {
                     if (e.target.checked) selectedPhotos.add(item.id);
                     else selectedPhotos.delete(item.id);
                     renderAdminPhotos();
                 };
+                cbLabel.appendChild(cb);
 
-                card.querySelector('.btn-del-one').onclick = async (e) => {
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'btn-del-one absolute top-2 right-2 w-8 h-8 rounded-full bg-red-500 hover:bg-red-600 text-white shadow-md flex items-center justify-center transition';
+                delBtn.title = '刪除此照片';
+                const trashIcon = document.createElement('i');
+                trashIcon.className = 'fa-solid fa-trash text-xs';
+                delBtn.appendChild(trashIcon);
+                delBtn.onclick = async (e) => {
                     e.stopPropagation();
                     const ok = await uiConfirm('確定要永久刪除這張照片嗎？', '刪除照片');
                     if (!ok) return;
@@ -2061,21 +2309,40 @@
                     showToast('已刪除照片');
                 };
 
+                card.appendChild(img);
+                card.appendChild(cbLabel);
+                card.appendChild(delBtn);
                 grid.appendChild(card);
             });
 
             if (pag) {
-                pag.innerHTML = totalPages > 1 ? `
-                    <div class="flex items-center justify-center gap-3">
-                        <button id="btn-prev-page" type="button" class="px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm font-bold disabled:opacity-40" ${currentPhotoPage <= 1 ? 'disabled' : ''}>上一頁</button>
-                        <span class="text-sm font-bold text-gray-600">${currentPhotoPage} / ${totalPages}</span>
-                        <button id="btn-next-page" type="button" class="px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm font-bold disabled:opacity-40" ${currentPhotoPage >= totalPages ? 'disabled' : ''}>下一頁</button>
-                    </div>
-                ` : '';
-                const prevBtn = document.getElementById('btn-prev-page');
-                const nextBtn = document.getElementById('btn-next-page');
-                if (prevBtn) prevBtn.onclick = () => { currentPhotoPage--; renderAdminPhotos(); };
-                if (nextBtn) nextBtn.onclick = () => { currentPhotoPage++; renderAdminPhotos(); };
+                pag.innerHTML = '';
+                if (totalPages > 1) {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'flex items-center justify-center gap-3';
+                    const prevBtn = document.createElement('button');
+                    prevBtn.type = 'button';
+                    prevBtn.className = 'px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm font-bold disabled:opacity-40';
+                    prevBtn.textContent = '上一頁';
+                    prevBtn.disabled = currentPhotoPage <= 1;
+                    prevBtn.onclick = () => { currentPhotoPage--; renderAdminPhotos(); };
+
+                    const pageInfo = document.createElement('span');
+                    pageInfo.className = 'text-sm font-bold text-gray-600';
+                    pageInfo.textContent = `${currentPhotoPage} / ${totalPages}`;
+
+                    const nextBtn = document.createElement('button');
+                    nextBtn.type = 'button';
+                    nextBtn.className = 'px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm font-bold disabled:opacity-40';
+                    nextBtn.textContent = '下一頁';
+                    nextBtn.disabled = currentPhotoPage >= totalPages;
+                    nextBtn.onclick = () => { currentPhotoPage++; renderAdminPhotos(); };
+
+                    wrap.appendChild(prevBtn);
+                    wrap.appendChild(pageInfo);
+                    wrap.appendChild(nextBtn);
+                    pag.appendChild(wrap);
+                }
             }
             updateBatchDeleteUI();
         }
@@ -2084,23 +2351,41 @@
             const list = document.getElementById('admin-frames-list');
             if (!list) return;
             list.innerHTML = '';
+
             frames.forEach(f => {
                 const li = document.createElement('li');
                 li.className = 'flex items-center justify-between gap-2 bg-gray-50 p-2 rounded-xl border border-gray-100';
-                li.innerHTML = `
-                    <div class="flex items-center gap-2 min-w-0">
-                        <img src="${f.url}" class="w-12 h-8 object-contain rounded bg-white border checkerboard shrink-0">
-                        <span class="text-sm font-bold text-gray-700 truncate">${f.name}</span>
-                    </div>
-                    ${f.isDefault ? '<span class="text-[11px] text-gray-400 font-bold px-2">內建</span>' : `<button type="button" class="btn-del-frame text-red-500 hover:bg-red-50 px-2.5 py-1 rounded-lg text-xs font-bold"><i class="fa-solid fa-trash"></i></button>`}
-                `;
-                const delBtn = li.querySelector('.btn-del-frame');
-                if (delBtn) {
+
+                const left = document.createElement('div');
+                left.className = 'flex items-center gap-2 min-w-0';
+                const img = document.createElement('img');
+                img.src = f.url;
+                img.alt = f.name || '邊框';
+                img.className = 'w-12 h-8 object-contain rounded bg-white border checkerboard shrink-0';
+                const span = document.createElement('span');
+                span.className = 'text-sm font-bold text-gray-700 truncate';
+                span.textContent = f.name || '未命名';
+                left.appendChild(img);
+                left.appendChild(span);
+                li.appendChild(left);
+
+                if (f.isDefault) {
+                    const tag = document.createElement('span');
+                    tag.className = 'text-[11px] text-gray-400 font-bold px-2 shrink-0';
+                    tag.textContent = '內建';
+                    li.appendChild(tag);
+                } else {
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'btn-del-frame text-red-500 hover:bg-red-50 px-2.5 py-1 rounded-lg text-xs font-bold shrink-0';
+                    const trashIcon = document.createElement('i');
+                    trashIcon.className = 'fa-solid fa-trash';
+                    delBtn.appendChild(trashIcon);
                     delBtn.onclick = async () => {
                         const ok = await uiConfirm(`確定要刪除邊框「${f.name}」嗎？`, '刪除邊框');
                         if (!ok) return;
-                        if (db && !f.isLocal) {
-                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'frames', f.id));
+                        if (db && fbStoreMod && !f.isLocal) {
+                            await fbStoreMod.deleteDoc(fbStoreMod.doc(db, 'artifacts', appId, 'public', 'data', 'frames', f.id));
                         } else {
                             frames = frames.filter(x => x.id !== f.id);
                             updateFrameImage();
@@ -2108,25 +2393,30 @@
                         }
                         showToast('已刪除邊框');
                     };
+                    li.appendChild(delBtn);
                 }
+
                 list.appendChild(li);
             });
         }
 
         function loadAdminData() {
             renderAdminFrames();
-            if (!db) {
+            if (!db || !fbStoreMod) {
                 renderAdminPhotos();
                 return;
             }
             if (unsubscribePhotos) unsubscribePhotos();
-            unsubscribePhotos = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'photos'), (snap) => {
-                const list = [];
-                snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                allAdminPhotos = list;
-                renderAdminPhotos();
-            });
+            unsubscribePhotos = fbStoreMod.onSnapshot(
+                fbStoreMod.collection(db, 'artifacts', appId, 'public', 'data', 'photos'),
+                (snap) => {
+                    const list = [];
+                    snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    allAdminPhotos = list;
+                    renderAdminPhotos();
+                }
+            );
         }
 
         // ==========================================
@@ -2139,12 +2429,12 @@
             const dlBtn = document.getElementById('btn-shared-download');
             const hint = document.getElementById('shared-mobile-hint');
 
-            if (!db) {
-                loading.innerText = '目前為離線模式，無法讀取雲端分享照片。';
+            if (!db || !fbStoreMod) {
+                loading.textContent = '目前為離線模式，無法讀取雲端分享照片。';
                 return;
             }
             try {
-                const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'photos', photoId));
+                const snap = await fbStoreMod.getDoc(fbStoreMod.doc(db, 'artifacts', appId, 'public', 'data', 'photos', photoId));
                 if (snap.exists()) {
                     const data = snap.data();
                     img.src = data.imageUrl;
@@ -2154,10 +2444,10 @@
                     loading.classList.add('hidden');
                     dlBtn.onclick = () => downloadImage(data.imageUrl);
                 } else {
-                    loading.innerText = '找不到此照片，可能已被刪除。';
+                    loading.textContent = '找不到此照片，可能已被刪除。';
                 }
             } catch (e) {
-                loading.innerText = '讀取照片失敗，請稍後再試。';
+                loading.textContent = '讀取照片失敗，請稍後再試。';
             }
         }
 
@@ -2165,26 +2455,20 @@
         // 互動按鈕事件綁定
         // ==========================================
         function bindAllEvents() {
-            // 全螢幕按鈕
             document.querySelectorAll('.btn-toggle-fullscreen').forEach(btn => {
                 btn.onclick = toggleFullscreen;
             });
 
-            // 拍貼機主畫面左上角「返回」按鈕（全螢幕時才顯示，點擊退出全螢幕）
             document.getElementById('btn-booth-back').onclick = () => {
-                if (isInFullscreen()) {
-                    exitFullscreen();
-                }
+                if (isInFullscreen()) exitFullscreen();
             };
 
-            // 結果頁 & 分享頁返回按鈕
             document.getElementById('btn-result-back').onclick = () => switchView('booth');
             document.getElementById('btn-shared-back').onclick = () => {
                 window.history.replaceState({}, '', window.location.pathname);
                 switchView('booth');
             };
 
-            // 橫式 / 直式切換
             const btnLand = document.getElementById('btn-orient-landscape');
             const btnPort = document.getElementById('btn-orient-portrait');
             const activeCls = 'bg-[#0d3b8c] text-white shadow-sm';
@@ -2199,7 +2483,6 @@
             btnLand.onclick = () => setOrientationUI('landscape');
             btnPort.onclick = () => setOrientationUI('portrait');
 
-            // 拍攝模式切換 (單張 / 2張 / 4張 / 4格同框 / 直式3連拍)
             const modeButtons = [
                 { id: 'btn-mode-1', mode: '1' },
                 { id: 'btn-mode-2', mode: '2' },
@@ -2217,7 +2500,10 @@
                 if (mode === '4-live') {
                     setOrientationUI('landscape');
                     const aiIdx = frames.findIndex(f => f.id === 'def4');
-                    if (aiIdx >= 0) { currentFrameIndex = aiIdx; updateFrameImage(); }
+                    if (aiIdx >= 0) {
+                        currentFrameIndex = aiIdx;
+                        updateFrameImage();
+                    }
                 }
                 updateSizeHint();
             }
@@ -2226,19 +2512,16 @@
                 if (el) el.onclick = () => setShootModeUI(item.mode);
             });
 
-            // 邊框左右切換與快門
             document.getElementById('btn-prev-frame').onclick = () => { currentFrameIndex--; updateFrameImage(); };
             document.getElementById('btn-next-frame').onclick = () => { currentFrameIndex++; updateFrameImage(); };
             document.getElementById('btn-take-photo').onclick = triggerPhotoSequence;
 
-            // 相機重試與前後鏡頭切換
             document.getElementById('btn-retry-camera').onclick = () => startWebcam(true);
             document.getElementById('btn-switch-camera').onclick = () => {
                 currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
                 startWebcam(true);
             };
 
-            // 邊框與背景側邊抽屜
             const drawer = document.getElementById('modal-frame-select');
             document.getElementById('btn-open-frame-select').onclick = () => {
                 renderFrameSelectorGrid();
@@ -2248,7 +2531,6 @@
             document.getElementById('btn-close-frame-select').onclick = () => drawer.classList.add('hidden');
             drawer.onclick = (e) => { if (e.target === drawer) drawer.classList.add('hidden'); };
 
-            // 本機上傳邊框
             document.getElementById('input-upload-frame').onchange = (e) => {
                 const file = e.target.files[0];
                 if (!file) return;
@@ -2269,7 +2551,6 @@
                 e.target.value = '';
             };
 
-            // 去背開關、模式切換與強度滑桿
             document.getElementById('toggle-greenscreen').onchange = (e) => {
                 greenScreenEnabled = e.target.checked;
                 if (greenScreenEnabled && bgKeyMode === 'ai' && !imageSegmenter) {
@@ -2289,10 +2570,9 @@
             };
             document.getElementById('slider-chroma-strength').oninput = (e) => {
                 chromaStrength = Number(e.target.value);
-                document.getElementById('chroma-strength-val').innerText = `${chromaStrength}%`;
+                document.getElementById('chroma-strength-val').textContent = `${chromaStrength}%`;
             };
 
-            // 本機上傳背景
             document.getElementById('input-upload-bg').onchange = (e) => {
                 const file = e.target.files[0];
                 if (!file) return;
@@ -2318,7 +2598,6 @@
                 e.target.value = '';
             };
 
-            // 結果頁操作按鈕
             document.getElementById('btn-retake').onclick = () => switchView('booth');
             document.getElementById('btn-download').onclick = () => {
                 const src = document.getElementById('result-image').src;
@@ -2338,7 +2617,6 @@
                 switchView('booth');
             };
 
-            // 管理後台登入與導覽
             const loginModal = document.getElementById('modal-admin-login');
             document.getElementById('btn-go-admin').onclick = () => {
                 if (isLocalAdminLoggedIn || (auth && auth.currentUser && !auth.currentUser.isAnonymous)) {
@@ -2351,7 +2629,7 @@
             document.getElementById('btn-admin-home').onclick = () => switchView('booth');
             document.getElementById('btn-logout').onclick = async () => {
                 isLocalAdminLoggedIn = false;
-                if (auth) { try { await signOut(auth); } catch (e) {} }
+                if (auth && fbAuthMod) { try { await fbAuthMod.signOut(auth); } catch (e) {} }
                 switchView('booth');
                 showToast('已登出管理後台');
             };
@@ -2363,14 +2641,14 @@
                 const errEl = document.getElementById('login-error');
                 errEl.classList.add('hidden');
 
-                if (!auth) {
+                if (!auth || !fbAuthMod) {
                     if (user === 'admin' && pass === 'admin123') {
                         isLocalAdminLoggedIn = true;
-                        document.getElementById('admin-user-display').innerText = 'admin (離線)';
+                        document.getElementById('admin-user-display').textContent = 'admin (離線)';
                         loginModal.classList.add('hidden');
                         switchView('admin');
                     } else {
-                        errEl.innerText = '帳號或密碼錯誤（離線預設：admin / admin123）';
+                        errEl.textContent = '帳號或密碼錯誤（離線預設：admin / admin123）';
                         errEl.classList.remove('hidden');
                     }
                     return;
@@ -2378,17 +2656,16 @@
 
                 try {
                     const email = user.includes('@') ? user : `${user}@photobooth.local`;
-                    await signInWithEmailAndPassword(auth, email, pass);
-                    document.getElementById('admin-user-display').innerText = user;
+                    await fbAuthMod.signInWithEmailAndPassword(auth, email, pass);
+                    document.getElementById('admin-user-display').textContent = user;
                     loginModal.classList.add('hidden');
                     switchView('admin');
                 } catch (err) {
-                    errEl.innerText = '登入失敗，請檢查帳號與密碼。';
+                    errEl.textContent = '登入失敗，請檢查帳號與密碼。';
                     errEl.classList.remove('hidden');
                 }
             };
 
-            // 後台照片批次操作與預覽視窗
             document.getElementById('btn-select-all').onclick = () => {
                 const combined = db ? allAdminPhotos : localSessionPhotos;
                 const start = (currentPhotoPage - 1) * PHOTOS_PER_PAGE;
@@ -2433,7 +2710,6 @@
                 showToast('已刪除照片');
             };
 
-            // 後台外觀設定儲存
             document.getElementById('btn-save-config').onclick = async () => {
                 const newCfg = {
                     siteTitle: document.getElementById('admin-input-title').value.trim() || '長安拍貼機',
@@ -2441,25 +2717,29 @@
                     bgUrl: document.getElementById('admin-input-bg').value.trim()
                 };
                 applySiteConfig(newCfg);
-                if (db) {
+                if (db && fbStoreMod) {
                     try {
-                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'siteConfig'), newCfg, { merge: true });
+                        await fbStoreMod.setDoc(
+                            fbStoreMod.doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'siteConfig'),
+                            newCfg,
+                            { merge: true }
+                        );
                     } catch (e) {}
                 }
                 showToast('外觀設定已儲存！');
             };
 
-            // 後台新增邊框
             document.getElementById('form-add-frame').onsubmit = async (e) => {
                 e.preventDefault();
                 const name = document.getElementById('new-frame-name').value.trim() || '自訂邊框';
                 const url = document.getElementById('new-frame-url').value.trim();
                 if (!url) return;
-                if (db) {
+                if (db && fbStoreMod) {
                     try {
-                        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'frames'), {
-                            name, url, createdAt: Date.now()
-                        });
+                        await fbStoreMod.addDoc(
+                            fbStoreMod.collection(db, 'artifacts', appId, 'public', 'data', 'frames'),
+                            { name, url, createdAt: Date.now() }
+                        );
                     } catch (err) {
                         frames.push({ id: 'local_' + Date.now(), name, url, isLocal: true });
                         renderAdminFrames();
@@ -2473,7 +2753,6 @@
                 showToast('已新增邊框');
             };
 
-            // 密碼與協作者 Modal
             const pwdModal = document.getElementById('modal-change-password');
             const collabModal = document.getElementById('modal-add-collaborator');
             document.getElementById('btn-open-password-modal').onclick = () => pwdModal.classList.remove('hidden');
@@ -2485,19 +2764,19 @@
                 e.preventDefault();
                 const newPwd = document.getElementById('new-password').value;
                 const msg = document.getElementById('change-pwd-msg');
-                if (!auth || !auth.currentUser) {
-                    msg.innerText = '離線模式無法變更雲端密碼';
+                if (!auth || !fbAuthMod || !auth.currentUser) {
+                    msg.textContent = '離線模式無法變更雲端密碼';
                     msg.className = 'text-sm text-center mt-4 text-amber-600';
                     msg.classList.remove('hidden');
                     return;
                 }
                 try {
-                    await updatePassword(auth.currentUser, newPwd);
-                    msg.innerText = '密碼已更新成功！';
+                    await fbAuthMod.updatePassword(auth.currentUser, newPwd);
+                    msg.textContent = '密碼已更新成功！';
                     msg.className = 'text-sm text-center mt-4 text-emerald-600 font-bold';
                     msg.classList.remove('hidden');
                 } catch (err) {
-                    msg.innerText = '更新失敗，請重新登入後再試。';
+                    msg.textContent = '更新失敗，請重新登入後再試。';
                     msg.className = 'text-sm text-center mt-4 text-red-500';
                     msg.classList.remove('hidden');
                 }
@@ -2505,7 +2784,7 @@
         }
 
         // ==========================================
-        // 系統啟動入口
+        // 系統啟動入口（立即初始化，不會卡住或錯過 load 事件）
         // ==========================================
         async function initApp() {
             bindAllEvents();
@@ -2516,42 +2795,55 @@
             updateKeyModeUI();
             updateFullscreenUI();
 
-            // 讀取雲端外觀設定與自訂邊框
-            if (db) {
+            // 立即顯示拍貼機或分享頁，不讓畫面卡在載入中
+            const params = new URLSearchParams(window.location.search);
+            const sharedId = params.get('photoId');
+            if (!sharedId) {
+                switchView('booth');
+                initMediaPipe();
+            }
+
+            // 背景動態連線 Firebase（若有設定金鑰）
+            const hasCloud = await initFirebaseIfConfigured();
+            if (hasCloud && db && fbStoreMod) {
                 try {
-                    if (auth && !auth.currentUser) {
+                    if (auth && fbAuthMod && !auth.currentUser) {
                         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                            await signInWithCustomToken(auth, __initial_auth_token);
+                            await fbAuthMod.signInWithCustomToken(auth, __initial_auth_token);
                         } else {
-                            await signInAnonymously(auth);
+                            await fbAuthMod.signInAnonymously(auth);
                         }
                     }
-                    const cfgSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'siteConfig'));
+                    const cfgSnap = await fbStoreMod.getDoc(
+                        fbStoreMod.doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'siteConfig')
+                    );
                     if (cfgSnap.exists()) applySiteConfig(cfgSnap.data());
 
-                    unsubscribeFrames = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'frames'), (snap) => {
-                        const cloudFrames = [];
-                        snap.forEach(d => cloudFrames.push({ id: d.id, ...d.data() }));
-                        frames = [...DEFAULT_FRAMES, ...cloudFrames];
-                        updateFrameImage();
-                        renderAdminFrames();
-                    });
+                    unsubscribeFrames = fbStoreMod.onSnapshot(
+                        fbStoreMod.collection(db, 'artifacts', appId, 'public', 'data', 'frames'),
+                        (snap) => {
+                            const cloudFrames = [];
+                            snap.forEach(d => cloudFrames.push({ id: d.id, ...d.data() }));
+                            frames = [...DEFAULT_FRAMES, ...cloudFrames];
+                            updateFrameImage();
+                            renderAdminFrames();
+                        }
+                    );
                 } catch (e) {
                     console.warn("讀取雲端初始資料略過:", e);
                 }
             }
 
-            const params = new URLSearchParams(window.location.search);
-            const sharedId = params.get('photoId');
             if (sharedId) {
                 await setupSharedView(sharedId);
-            } else {
-                switchView('booth');
-                initMediaPipe();
             }
         }
 
-        window.addEventListener('load', initApp);
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
