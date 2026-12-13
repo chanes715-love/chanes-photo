@@ -224,6 +224,8 @@
                     <button id="btn-orient-portrait" type="button" class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-bold transition-all text-[#0d3b8c] hover:bg-blue-50">
                         <span class="inline-block w-2.5 h-3.5 border-[1.5px] border-current rounded-[2px]"></span>
                         直式
+                    </button>
+                </div>
                 <div class="inline-flex flex-wrap justify-center items-center bg-white/95 p-1 rounded-full shadow-sm border border-blue-100">
                     <button id="btn-mode-1" type="button" class="px-3.5 py-1.5 rounded-full text-sm font-bold transition-all bg-[#0d3b8c] text-white shadow-sm whitespace-nowrap">
                         單張
@@ -271,10 +273,10 @@
             </p>
         </div>
 
-        <!-- 左上角：返回按鈕 -->
-        <button id="btn-booth-back" type="button" class="absolute top-4 left-4 bg-white/90 backdrop-blur shadow-md px-3.5 py-2 rounded-full text-gray-700 hover:text-[#0d3b8c] hover:bg-blue-50 transition text-xs sm:text-sm font-bold z-40 border border-gray-100 flex items-center gap-1.5" title="返回上一頁">
+        <!-- 左上角：返回按鈕（預設隱藏，僅在進入全螢幕時顯示） -->
+        <button id="btn-booth-back" type="button" class="hidden absolute top-4 left-4 bg-white/90 backdrop-blur shadow-md px-3.5 py-2 rounded-full text-gray-700 hover:text-[#0d3b8c] hover:bg-blue-50 transition text-xs sm:text-sm font-bold z-40 border border-gray-100 flex items-center gap-1.5" title="退出全螢幕並返回">
             <i class="fa-solid fa-arrow-left text-[#0d3b8c]"></i>
-            <span class="hidden sm:inline">返回</span>
+            <span>返回</span>
         </button>
 
         <!-- 右上角：全螢幕切換 & 管理員入口 -->
@@ -322,7 +324,7 @@
                     <button id="btn-retake" type="button" class="px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 rounded-full font-bold hover:bg-gray-50 transition shadow-sm">
                         <i class="fa-solid fa-arrow-rotate-left mr-1"></i> 保留並重拍
                     </button>
-                    <button id="btn-delete-result" type="button" class="px-5 py-2.5 bg-red-500 border-2 border-red-500 text-white rounded-full font-bold hover:bg-red-600 transition shadow-md hidden">
+                    <button id="btn-delete-result" type="button" class="px-5 py-2.5 bg-red-500 border-2 border-red-500 text-white rounded-full font-bold hover:bg-red-600 transition shadow-md">
                         <i class="fa-solid fa-trash mr-1"></i> 刪除雲端檔案
                     </button>
                     <button id="btn-download" type="button" class="px-5 py-2.5 bg-pink-500 border-2 border-pink-500 text-white rounded-full font-bold hover:bg-pink-600 transition shadow-md">
@@ -465,6 +467,9 @@
                 <button id="btn-preview-download-pdf" type="button" class="px-6 py-3 bg-blue-500 text-white rounded-full font-bold hover:bg-blue-600 transition shadow-md">
                     <i class="fa-solid fa-file-pdf mr-2"></i> 下載 PDF 列印
                 </button>
+                <button id="btn-preview-delete-photo" type="button" class="px-6 py-3 bg-red-500 text-white rounded-full font-bold hover:bg-red-600 transition shadow-md">
+                    <i class="fa-solid fa-trash mr-2"></i> 刪除此照片
+                </button>
             </div>
         </div>
     </div>
@@ -515,7 +520,7 @@
                         <h2 class="text-xl font-black text-gray-800"><i class="fa-solid fa-images text-pink-500 mr-2"></i>雲端照片庫</h2>
                         <div class="flex gap-2">
                             <button id="btn-select-all" type="button" class="text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg font-bold transition">本頁全選</button>
-                            <button id="btn-batch-delete" type="button" class="text-sm bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg font-bold transition hidden border border-red-200"><i class="fa-solid fa-trash mr-1"></i>刪除 (<span id="batch-delete-count">0</span>)</button>
+                            <button id="btn-batch-delete" type="button" class="text-sm bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg font-bold transition hidden border border-red-200"><i class="fa-solid fa-trash mr-1"></i>批次刪除 (<span id="batch-delete-count">0</span>)</button>
                         </div>
                     </div>
                     <div id="admin-photos-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 content-start p-1 mb-2 w-full h-auto">
@@ -638,7 +643,7 @@
         // ⭐⭐⭐ 【資料庫與雲端硬碟設定區】請在這裡填入您的 Firebase 與 GAS 設定 ⭐⭐⭐
         // =========================================================================
         let firebaseConfig = {
-        apiKey: "AIzaSyC4xX1pgQECCv_0BPJ7c3evNJHDLPvZkmE",
+            apiKey: "AIzaSyC4xX1pgQECCv_0BPJ7c3evNJHDLPvZkmE",
   authDomain: "photobooth-92401.firebaseapp.com",
   projectId: "photobooth-92401",
   storageBucket: "photobooth-92401.firebasestorage.app",
@@ -723,19 +728,22 @@
 
         const uiAlert = (message, title = '貼心提醒') => openDialog({ title, message, showCancel: false, showInput: false });
         const uiConfirm = (message, title = '請確認') => openDialog({ title, message, showCancel: true, showInput: false });
-        const uiPrompt = (message, defaultValue = '', title = '請輸入內容') => openDialog({ title, message, showCancel: true, showInput: true, defaultValue });
 
         // ==========================================
         // 系統與狀態變數
         // ==========================================
         let unsubscribePhotos = null;
         let unsubscribeFrames = null;
+        let unsubscribeCollabs = null;
         let currentMode = 'init';
+        let isLocalAdminLoggedIn = false;
 
         let lastUploadedPhotoId = null;
         let lastUploadedDriveId = null;
+        let currentPreviewPhoto = null;
 
         let allAdminPhotos = [];
+        let localSessionPhotos = [];
         let currentPhotoPage = 1;
         const PHOTOS_PER_PAGE = 6;
         let selectedPhotos = new Set();
@@ -757,7 +765,7 @@
         canvas.width = ORIENTATION_SIZES[orientation].width;
         canvas.height = ORIENTATION_SIZES[orientation].height;
 
-        // 邊框狀態
+        // 邊框資料
         const btoaUTF8 = (str) => btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (match, p1) => String.fromCharCode('0x' + p1)));
 
         const frameData1 = `data:image/svg+xml;base64,` + btoaUTF8(`
@@ -798,26 +806,22 @@
                         <rect x="64" y="180" width="1672" height="848" rx="42" fill="black"/>
                     </mask>
                 </defs>
-                <!-- 外圍漸層彩框 (中間留空透明) -->
                 <g mask="url(#centerHole)">
                     <rect width="1800" height="1200" fill="url(#rainbowTop)"/>
                     <path d="M0,210 Q900,80 1800,210 L1800,0 L0,0 Z" fill="#0ea5e9" opacity="0.28"/>
                     <path d="M0,990 Q900,1110 1800,990 L1800,1200 L0,1200 Z" fill="#0ea5e9" opacity="0.28"/>
                     <rect x="18" y="18" width="1764" height="1164" rx="44" fill="none" stroke="#ffffff" stroke-width="24"/>
                 </g>
-                <!-- 頂部主題標語 -->
                 <rect x="520" y="24" width="760" height="96" rx="48" fill="#ffffff" stroke="#0d3b8c" stroke-width="8"/>
                 <text x="900" y="88" font-family="sans-serif" font-size="50" fill="#0d3b8c" text-anchor="middle" font-weight="900" letter-spacing="4">數位共學・快樂同行</text>
                 <rect x="640" y="128" width="520" height="44" rx="22" fill="#10b981"/>
                 <text x="900" y="159" font-family="sans-serif" font-size="26" fill="#ffffff" text-anchor="middle" font-weight="900" letter-spacing="3">AI 智慧拍貼體驗</text>
-                <!-- 左上筆電圖示 -->
                 <g transform="translate(86,42) rotate(-8)">
                     <rect x="0" y="0" width="146" height="96" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="7"/>
                     <rect x="12" y="12" width="122" height="72" rx="8" fill="#2563eb"/>
                     <polygon points="73,26 112,44 73,62 34,44" fill="#ffffff"/>
                     <rect x="-14" y="96" width="174" height="18" rx="9" fill="#93c5fd" stroke="#2563eb" stroke-width="5"/>
                 </g>
-                <!-- 右上 AI 機器人 -->
                 <g transform="translate(1545,38) rotate(8)">
                     <line x1="75" y1="-16" x2="75" y2="10" stroke="#0d3b8c" stroke-width="8" stroke-linecap="round"/>
                     <circle cx="75" cy="-22" r="10" fill="#38bdf8"/>
@@ -827,7 +831,6 @@
                     <rect x="44" y="112" width="62" height="36" rx="14" fill="#0ea5e9" stroke="#ffffff" stroke-width="5"/>
                     <text x="75" y="138" font-family="sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="900">AI</text>
                 </g>
-                <!-- 底部校名與日期緞帶 -->
                 <rect x="520" y="1038" width="760" height="72" rx="36" fill="#0d3b8c" stroke="#ffffff" stroke-width="6"/>
                 <text x="900" y="1088" font-family="sans-serif" font-size="40" fill="#ffffff" text-anchor="middle" font-weight="900" letter-spacing="6">長安拍貼機</text>
                 <rect x="690" y="1116" width="420" height="56" rx="28" fill="#facc15" stroke="#ffffff" stroke-width="6"/>
@@ -847,7 +850,7 @@
         let currentFrameImage = new Image();
         let currentFrameHoles = [];
 
-        // 內建虛擬替換背景 (藍天白雲、夢幻粉彩、星空派對、純白棚拍)
+        // 內建虛擬替換背景
         const bgSky = `data:image/svg+xml;base64,` + btoaUTF8(`
             <svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
                 <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="75%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs>
@@ -894,7 +897,7 @@
 
         // 去背狀態
         let greenScreenEnabled = false;
-        let bgKeyMode = 'ai'; // 'ai' (免綠布 AI 人像去背) | 'chroma' (綠幕去背)
+        let bgKeyMode = 'ai';
         let chromaStrength = 60;
         const keyCanvas = document.createElement('canvas');
         const keyCtx = keyCanvas.getContext('2d', { willReadFrequently: true });
@@ -915,7 +918,7 @@
 
         let shootMode = '1'; // '1' | '2' | '4' | '4-live' | '3-strip'
         let capturedShots = [];
-        let capturedLiveImages = []; // 「4格同框」模式即時顯示已拍格位
+        let capturedLiveImages = [];
         let isShootingSequence = false;
 
         const DEFAULT_LOGO = "https://placehold.co/200x200/0d3b8c/ffffff?text=EDU";
@@ -926,6 +929,63 @@
         };
 
         // ==========================================
+        // 全螢幕控制與「返回」按鈕動態顯示
+        // ==========================================
+        function isInFullscreen() {
+            return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+        }
+
+        function updateFullscreenUI() {
+            const active = isInFullscreen();
+            // 更新所有全螢幕切換鈕圖示與文字
+            document.querySelectorAll('.btn-toggle-fullscreen').forEach(btn => {
+                const icon = btn.querySelector('.fullscreen-icon');
+                const label = btn.querySelector('.fullscreen-label');
+                if (icon) {
+                    icon.classList.toggle('fa-expand', !active);
+                    icon.classList.toggle('fa-compress', active);
+                }
+                if (label) {
+                    label.innerText = active ? '退出全螢幕' : '全螢幕';
+                }
+            });
+
+            // 拍貼機主畫面左上角「返回」按鈕：僅於全螢幕時顯示，一般模式隱藏
+            const boothBackBtn = document.getElementById('btn-booth-back');
+            if (boothBackBtn) {
+                boothBackBtn.classList.toggle('hidden', !active);
+            }
+        }
+
+        async function enterFullscreen() {
+            const elem = document.documentElement;
+            try {
+                if (elem.requestFullscreen) await elem.requestFullscreen();
+                else if (elem.webkitRequestFullscreen) await elem.webkitRequestFullscreen();
+                else if (elem.msRequestFullscreen) await elem.msRequestFullscreen();
+                else showToast("此裝置或瀏覽器不支援全螢幕模式");
+            } catch (e) {
+                showToast("目前預覽環境或裝置限制全螢幕切換");
+            }
+        }
+
+        async function exitFullscreen() {
+            try {
+                if (document.exitFullscreen) await document.exitFullscreen();
+                else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+                else if (document.msExitFullscreen) await document.msExitFullscreen();
+            } catch (e) {}
+        }
+
+        function toggleFullscreen() {
+            if (isInFullscreen()) exitFullscreen();
+            else enterFullscreen();
+        }
+
+        document.addEventListener('fullscreenchange', updateFullscreenUI);
+        document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+
+        // ==========================================
         // 比例、拍攝張數與 PNG 透明洞自動偵測
         // ==========================================
         function getTotalShots() {
@@ -934,88 +994,13 @@
             if (shootMode === '3-strip') return 3;
             return 1;
         }
-        function drawCameraFrameToContext(targetCtx, targetW, targetH, isPreview = false, dx = 0, dy = 0) {
-            if (!(video.videoWidth > 0 && video.videoHeight > 0)) return;
 
-            if (!greenScreenEnabled) {
-                targetCtx.save();
-                if (currentFacingMode === 'user') {
-                    targetCtx.translate(dx + targetW, dy);
-                    targetCtx.scale(-1, 1);
-                    drawImageCover(targetCtx, video, 0, 0, targetW, targetH);
-                } else {
-                    drawImageCover(targetCtx, video, dx, dy, targetW, targetH);
-                }
-                targetCtx.restore();
-                return;
-            }
-
-            if (currentBgImage.complete && currentBgImage.naturalWidth > 0) {
-                drawImageCover(targetCtx, currentBgImage, dx, dy, targetW, targetH);
-            } else {
-                targetCtx.fillStyle = '#e0f2fe';
-                targetCtx.fillRect(dx, dy, targetW, targetH);
-            }
-
-            const procW = Math.max(16, isPreview ? Math.round(targetW * 0.55) : targetW);
-            const procH = Math.max(16, isPreview ? Math.round(targetH * 0.55) : targetH);
-            if (keyCanvas.width !== procW || keyCanvas.height !== procH) {
-                keyCanvas.width = procW;
-                keyCanvas.height = procH;
-            }
-
-            keyCtx.save();
-            keyCtx.globalCompositeOperation = 'source-over';
-            keyCtx.clearRect(0, 0, procW, procH);
-            if (currentFacingMode === 'user') {
-                keyCtx.translate(procW, 0);
-                keyCtx.scale(-1, 1);
-            }
-            drawImageCover(keyCtx, video, 0, 0, procW, procH);
-
-            if (bgKeyMode === 'ai') {
-                if (!imageSegmenter && !isSegmenterLoading) {
-                    initImageSegmenter();
-                }
-                if (updateAISegmentMask()) {
-                    keyCtx.globalCompositeOperation = 'destination-in';
-                    drawImageCover(keyCtx, maskCanvas, 0, 0, procW, procH);
-                }
-                keyCtx.restore();
-                targetCtx.drawImage(keyCanvas, dx, dy, targetW, targetH);
-                return;
-            }
-
-            keyCtx.restore();
-
-            const frame = keyCtx.getImageData(0, 0, procW, procH);
-            const data = frame.data;
-
-            const s = chromaStrength / 100;
-            const minGreen = 125 - s * 75;
-            const diffThreshold = 68 - s * 54;
-            const feather = 26;
-
-            for (let i = 0; i < data.length; i += 4) {
-                const r = data[i];
-                const g = data[i + 1];
-                const b = data[i + 2];
-                const maxRB = r > b ? r : b;
-                const greenness = g - maxRB;
-
-                if (g > minGreen && greenness > diffThreshold) {
-                    const excess = greenness - diffThreshold;
-                    if (excess >= feather) {
-                        data[i + 3] = 0;
-                    } else {
-                        data[i + 3] = Math.round(255 * (1 - excess / feather));
-                        data[i + 1] = Math.min(g, maxRB + diffThreshold * 0.6);
-                    }
-                }
-            }
-
-            keyCtx.putImageData(frame, 0, 0);
-            targetCtx.drawImage(keyCanvas, dx, dy, targetW, targetH);
+        function updateSizeHint() {
+            const hintEl = document.getElementById('photo-size-hint');
+            if (!hintEl) return;
+            const isPortraitOut = (orientation === 'portrait' || shootMode === '3-strip');
+            const outSize = isPortraitOut ? OUTPUT_SIZES.portrait : OUTPUT_SIZES.landscape;
+            hintEl.innerText = `照片為 4×6 吋（${outSize.width}×${outSize.height} 像素）`;
         }
 
         function updateCanvasOrientation() {
@@ -1036,7 +1021,6 @@
             updateSizeHint();
         }
 
-        // 自動偵測 PNG 邊框內的透明洞 (若挖了 2 或 4 個洞，多張拍攝將自動放入對應洞位)
         function detectFrameHoles(img) {
             try {
                 const sw = 180;
@@ -1096,7 +1080,6 @@
                     }
                 }
 
-                // 依照由上到下、由左到右排序
                 holes.sort((a, b) => (Math.abs(a.y - b.y) > 0.12 ? a.y - b.y : a.x - b.x));
                 return holes;
             } catch (e) {
@@ -1199,1049 +1182,178 @@
             return hasValidMask;
         }
 
-        function drawCameraFrameToContext(targetCtx, targetW, targetH, isPreview = false) {
-            if (!(video.videoWidth > 0 && video.videoHeight > 0)) return;
-
-            if (!greenScreenEnabled) {
-                targetCtx.save();
-                if (currentFacingMode === 'user') {
-                    targetCtx.translate(targetW, 0);
-                    targetCtx.scale(-1, 1);
-                }
-                drawImageCover(targetCtx, video, 0, 0, targetW, targetH);
-                targetCtx.restore();
-                return;
-            }
-
-            if (currentBgImage.complete && currentBgImage.naturalWidth > 0) {
-                drawImageCover(targetCtx, currentBgImage, 0, 0, targetW, targetH);
-            } else {
-                targetCtx.fillStyle = '#e0f2fe';
-                targetCtx.fillRect(0, 0, targetW, targetH);
-            }
-
-            const procW = isPreview ? Math.round(targetW * 0.55) : targetW;
-            const procH = isPreview ? Math.round(targetH * 0.55) : targetH;
-            if (keyCanvas.width !== procW || keyCanvas.height !== procH) {
-                keyCanvas.width = procW;
-                keyCanvas.height = procH;
-            }
-
-            keyCtx.save();
-            keyCtx.globalCompositeOperation = 'source-over';
-            keyCtx.clearRect(0, 0, procW, procH);
-            if (currentFacingMode === 'user') {
-                keyCtx.translate(procW, 0);
-                keyCtx.scale(-1, 1);
-            }
-            drawImageCover(keyCtx, video, 0, 0, procW, procH);
-
-            if (bgKeyMode === 'ai') {
-                if (!imageSegmenter && !isSegmenterLoading) {
-                    initImageSegmenter();
-                }
-                if (updateAISegmentMask()) {
-                    keyCtx.globalCompositeOperation = 'destination-in';
-                    drawImageCover(keyCtx, maskCanvas, 0, 0, procW, procH);
-                }
-                keyCtx.restore();
-                targetCtx.drawImage(keyCanvas, 0, 0, targetW, targetH);
-                return;
-            }
-
-            keyCtx.restore();
-
-            const frame = keyCtx.getImageData(0, 0, procW, procH);
-            const data = frame.data;
-
-            const s = chromaStrength / 100;
-            const minGreen = 125 - s * 75;
-            const diffThreshold = 68 - s * 54;
-            const feather = 26;
-
-            for (let i = 0; i < data.length; i += 4) {
-                const r = data[i];
-                const g = data[i + 1];
-                const b = data[i + 2];
-                const maxRB = r > b ? r : b;
-                const greenness = g - maxRB;
-
-                if (g > minGreen && greenness > diffThreshold) {
-                    const excess = greenness - diffThreshold;
-                    if (excess >= feather) {
-                        data[i + 3] = 0;
-                    } else {
-                        data[i + 3] = Math.round(255 * (1 - excess / feather));
-                        data[i + 1] = Math.min(g, maxRB + diffThreshold * 0.6);
-                    }
-                }
-            }
-
-            keyCtx.putImageData(frame, 0, 0);
-            targetCtx.drawImage(keyCanvas, 0, 0, targetW, targetH);
-        }
-
-        // ==========================================
-        // 下載與 PDF 等比例輸出輔助函式
-        // ==========================================
-        async function handleImageDownload(imgUrl, defaultFilename) {
-            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-            const a = document.createElement('a');
-            a.href = imgUrl;
-            a.download = defaultFilename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-
-            if (isMobile) {
-                await uiAlert("系統受限於手機瀏覽器或 APP 安全機制，若照片沒有自動下載，請直接「長按螢幕上的照片」，選擇「儲存圖片」即可！", "手機版貼心提醒");
-            } else {
-                showToast("✅ 照片已開始下載");
-            }
-        }
-
-        async function downloadAsPDF(imgSource) {
-            try {
-                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-                if (isMobile) {
-                    showToast("⏳ 正在產生 4×6 吋 PDF，完成後將開啟預覽供儲存...");
-                }
-
-                const { jsPDF } = window.jspdf;
-
-                let base64Data = imgSource;
-                if (!imgSource.startsWith('data:')) {
-                    const response = await fetch(imgSource);
-                    const blob = await response.blob();
-                    base64Data = await new Promise((resolve) => {
-                        const reader = new FileReader();
-                        reader.onloadend = () => resolve(reader.result);
-                        reader.readAsDataURL(blob);
-                    });
-                }
-
-                const imgObj = new Image();
-                imgObj.src = base64Data;
-                await new Promise((resolve, reject) => {
-                    imgObj.onload = resolve;
-                    imgObj.onerror = reject;
-                });
-
-                const isLandscape = imgObj.naturalWidth >= imgObj.naturalHeight;
-                const pdf = new jsPDF({
-                    orientation: isLandscape ? "landscape" : "portrait",
-                    unit: "mm",
-                    format: [101.6, 152.4]
-                });
-
-                const pdfWidth = pdf.internal.pageSize.getWidth();
-                const pdfHeight = pdf.internal.pageSize.getHeight();
-                pdf.addImage(base64Data, 'JPEG', 0, 0, pdfWidth, pdfHeight);
-
-                if (isMobile) {
-                    const blob = pdf.output('blob');
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `photobooth_4x6_${Date.now()}.pdf`;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    setTimeout(() => { window.open(url, '_blank'); }, 400);
-                } else {
-                    pdf.save(`photobooth_4x6_${Date.now()}.pdf`);
-                    showToast("✅ 4×6 吋 PDF 已開始下載");
-                }
-            } catch (err) {
-                console.error("PDF 產生失敗:", err);
-                await uiAlert("無法產生 PDF，可能是圖片跨域權限受限。", "產生失敗");
-            }
-        }
-
-        // ==========================================
-        // 初始化系統與動態外觀綁定
-        // ==========================================
-        async function initApp() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const viewDocId = urlParams.get('view');
-
-            if (auth) {
-                try {
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-                } catch (err) {
-                    console.warn("匿名登入略過:", err.message);
-                }
-
-                onAuthStateChanged(auth, (user) => {
-                    currentUserId = user ? user.uid : null;
-                    if (viewDocId) {
-                        setupSharedView(viewDocId);
-                    } else if (currentMode === 'init' || currentMode === 'booth') {
-                        setupBoothMode();
-                    } else if (currentMode === 'admin') {
-                        setupAdminDashboard();
-                    }
-                });
-
-                if (db) {
-                    try {
-                        const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config');
-                        onSnapshot(configRef, (docSnap) => {
-                            if (docSnap.exists()) {
-                                const data = docSnap.data();
-                                currentConfig.siteTitle = data.siteTitle || "長安拍貼機";
-                                currentConfig.logoUrl = data.logoUrl || DEFAULT_LOGO;
-                                currentConfig.bgUrl = data.bgUrl || "";
-                            } else {
-                                currentConfig = { siteTitle: "長安拍貼機", logoUrl: DEFAULT_LOGO, bgUrl: "" };
-                            }
-                            applyConfigToUI();
-                        }, () => {
-                            applyConfigToUI();
-                        });
-                    } catch (e) {
-                        applyConfigToUI();
-                    }
-                }
-            } else {
-                if (viewDocId) setupSharedView(viewDocId);
-                else setupBoothMode();
-            }
-
-            setTimeout(() => {
-                if (currentMode === 'init') {
-                    if (viewDocId) setupSharedView(viewDocId);
-                    else setupBoothMode();
-                }
-            }, 2500);
-        }
-
-        function applyConfigToUI() {
-            document.title = currentConfig.siteTitle;
-            document.querySelectorAll('.dynamic-site-title').forEach(el => el.innerText = currentConfig.siteTitle);
-            document.querySelectorAll('.dynamic-site-logo').forEach(el => {
-                el.src = currentConfig.logoUrl;
-                el.onerror = () => { el.src = DEFAULT_LOGO; };
-            });
-
-            const svgBg = document.getElementById('dynamic-svg-bg');
-            if (currentConfig.bgUrl) {
-                if (svgBg) svgBg.classList.add('hidden');
-                document.body.style.backgroundImage = `url('${currentConfig.bgUrl}')`;
-                document.body.style.backgroundSize = 'cover';
-                document.body.style.backgroundPosition = 'center';
-                document.body.style.backgroundAttachment = 'fixed';
-            } else {
-                if (svgBg) svgBg.classList.remove('hidden');
-                document.body.style.backgroundImage = '';
-            }
-
-            const inputTitle = document.getElementById('admin-input-title');
-            const inputLogo = document.getElementById('admin-input-logo');
-            const inputBg = document.getElementById('admin-input-bg');
-
-            if (inputTitle && document.activeElement !== inputTitle) inputTitle.value = currentConfig.siteTitle;
-            if (inputLogo && document.activeElement !== inputLogo) inputLogo.value = currentConfig.logoUrl === DEFAULT_LOGO ? "" : currentConfig.logoUrl;
-            if (inputBg && document.activeElement !== inputBg) inputBg.value = currentConfig.bgUrl;
-        }
-
-        document.getElementById('btn-save-config')?.addEventListener('click', async () => {
-            if (!db) return uiAlert("目前未連接 Firebase 資料庫", "無法儲存");
-            const newTitle = document.getElementById('admin-input-title').value.trim();
-            const newLogo = document.getElementById('admin-input-logo').value.trim();
-            const newBg = document.getElementById('admin-input-bg').value.trim();
-
-            const btn = document.getElementById('btn-save-config');
-            btn.disabled = true; btn.innerText = "儲存中...";
-            try {
-                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config'), {
-                    siteTitle: newTitle || "長安拍貼機",
-                    logoUrl: newLogo || DEFAULT_LOGO,
-                    bgUrl: newBg || ""
-                }, { merge: true });
-                btn.innerText = "✅ 已儲存";
-                showToast("✅ 外觀設定已更新");
-                setTimeout(() => { btn.innerText = "儲存外觀設定"; btn.disabled = false; }, 1500);
-            } catch (err) {
-                await uiAlert('儲存失敗：' + err.message, "錯誤");
-                btn.innerText = "儲存外觀設定"; btn.disabled = false;
-            }
-        });
-
-        function switchView(viewId) {
-            const globalLoading = document.getElementById('global-loading');
-            if (globalLoading) globalLoading.classList.add('hidden');
-
-            ['view-booth', 'view-result', 'view-shared', 'view-admin-dashboard', 'modal-admin-login'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            if (viewId) document.getElementById(viewId).classList.remove('hidden');
-        }
-
-        async function setupSharedView(docId) {
-            currentMode = 'shared';
-            switchView('view-shared');
-            try {
-                if (!db) throw new Error("尚未連接資料庫");
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'photos', docId);
-                const docSnap = await getDoc(docRef);
-
-                document.getElementById('shared-loading').classList.add('hidden');
-                const imgEl = document.getElementById('shared-image');
-                const btnDl = document.getElementById('btn-shared-download');
-                const mobileHint = document.getElementById('shared-mobile-hint');
-
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    const imgUrl = data.imageUrl || data.imageData;
-                    imgEl.src = imgUrl;
-                    imgEl.classList.remove('hidden');
-                    if (mobileHint) mobileHint.classList.remove('hidden');
-                    btnDl.classList.remove('hidden');
-                    btnDl.onclick = () => {
-                        handleImageDownload(imgUrl, `photo-${Date.now()}.jpg`);
-                    };
-                } else {
-                    document.getElementById('shared-loading').innerHTML = "找不到該照片 😢<br><span class='text-sm mt-2 block'>可能已被刪除</span>";
-                    document.getElementById('shared-loading').classList.remove('hidden');
-                }
-            } catch (err) {
-                console.error("讀取分享照片失敗:", err);
-                document.getElementById('shared-loading').innerHTML = "讀取照片時發生錯誤 😢";
-                document.getElementById('shared-loading').classList.remove('hidden');
-            }
-        }
-
-        async function setupBoothMode() {
-            currentMode = 'booth';
-            switchView('view-booth');
-            updateCanvasOrientation();
-
-            if (db && !unsubscribeFrames) {
-                try {
-                    const framesRef = collection(db, 'artifacts', appId, 'public', 'data', 'frames');
-                    unsubscribeFrames = onSnapshot(framesRef, (snapshot) => {
-                        frames = [...DEFAULT_FRAMES];
-                        snapshot.forEach(docSnap => frames.push({ id: docSnap.id, ...docSnap.data(), isDefault: false }));
-                        if (currentFrameIndex >= frames.length) currentFrameIndex = 0;
-                        updateFrameImage();
-                    }, () => {
-                        frames = [...DEFAULT_FRAMES];
-                        updateFrameImage();
-                    });
-                } catch (e) {
-                    frames = [...DEFAULT_FRAMES];
-                    updateFrameImage();
-                }
-            } else if (!db || frames.length === 0) {
-                frames = [...DEFAULT_FRAMES];
-                updateFrameImage();
-            }
-
-            startWebcam();
-            initMediaPipe();
-        }
-
-        function updateFrameImage() {
-            const statusEl = document.getElementById('frame-holes-status');
-            if (frames.length > 0) {
-                const frameUrl = frames[currentFrameIndex].url;
-                currentFrameHoles = [];
-                if (!frameUrl.startsWith('data:')) {
-                    currentFrameImage.crossOrigin = "anonymous";
-                } else {
-                    currentFrameImage.removeAttribute('crossOrigin');
-                }
-                currentFrameImage.onload = () => {
-                    currentFrameHoles = detectFrameHoles(currentFrameImage);
-                    if (statusEl) {
-                        if (currentFrameHoles.length > 1) {
-                            statusEl.innerText = `✨ 已偵測到此邊框有 ${currentFrameHoles.length} 個透明拍照洞，多張拍攝將自動填入對應洞位！`;
-                            statusEl.classList.remove('hidden');
-                        } else {
-                            statusEl.classList.add('hidden');
-                        }
-                    }
-                };
-                currentFrameImage.src = frameUrl;
-                const nameEl = document.getElementById('current-frame-name');
-                if (nameEl) nameEl.innerText = frames[currentFrameIndex].name || `自訂邊框 ${currentFrameIndex + 1}`;
-            } else {
-                currentFrameImage.src = "";
-                currentFrameHoles = [];
-                if (statusEl) statusEl.classList.add('hidden');
-                const nameEl = document.getElementById('current-frame-name');
-                if (nameEl) nameEl.innerText = "無邊框";
-            }
-        }
-
-        async function initMediaPipe() {
-            if (gestureRecognizer) return;
-            try {
-                const { GestureRecognizer, FilesetResolver } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.mjs");
-                const vision = await FilesetResolver.forVisionTasks(
-                    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm"
-                );
-                gestureRecognizer = await GestureRecognizer.createFromOptions(vision, {
-                    baseOptions: {
-                        modelAssetPath: "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task",
-                        delegate: "GPU"
-                    },
-                    runningMode: "VIDEO"
-                });
-                document.getElementById('gesture-hint').classList.remove('hidden');
-            } catch (err) {
-                console.warn("手勢辨識載入失敗，將改以快門按鈕拍照:", err);
-            }
-        }
-
-        async function startWebcam(forceRestart = false) {
-            const loadingState = document.getElementById('loading-state');
-            const loadingIcon = document.getElementById('loading-icon');
-            const loadingText = document.getElementById('loading-text');
-            const statusDetail = document.getElementById('camera-status-detail');
-            const retryBtn = document.getElementById('btn-retry-camera');
-            const switchBtn = document.getElementById('btn-switch-camera');
-
-            // 修復第二次拍照返回黑畫面：若串流仍存活，直接恢復播放與繪製迴圈
-            if (isWebcamRunning && !forceRestart && currentStream) {
-                const hasLiveTrack = currentStream.getTracks().some(t => t.readyState === 'live');
-                if (hasLiveTrack) {
-                    if (loadingState) loadingState.classList.add('hidden');
-                    if (video.paused) video.play().catch(() => {});
-                    if (animationFrameId) cancelAnimationFrame(animationFrameId);
-                    animationFrameId = requestAnimationFrame(renderLoop);
-                    return;
-                }
-                isWebcamRunning = false;
-            }
-        // 計算「4格同框」模式的 2×2 格位座標（保留四邊安全距離以貼合邊框）
-        function getLiveGridCells(totalW, totalH) {
-            const padX = Math.round(totalW * 0.036);
-            const padTop = Math.round(totalH * 0.148);
-            const padBottom = Math.round(totalH * 0.142);
-            const gap = Math.round(Math.min(totalW, totalH) * 0.012);
-            const cellW = (totalW - padX * 2 - gap) / 2;
-            const cellH = (totalH - padTop - padBottom - gap) / 2;
-            return [0, 1, 2, 3].map((i) => ({
-                x: padX + (i % 2) * (cellW + gap),
-                y: padTop + Math.floor(i / 2) * (cellH + gap),
-                w: cellW,
-                h: cellH
-            }));
-        }
-
-        function renderLoop() {
-            if (!isWebcamRunning || currentMode !== 'booth') return;
-
-            if (video.videoWidth > 0 && video.videoHeight > 0) {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                if (shootMode === '4-live') {
-                    // 全新「4格同框」呈現：即時顯示 2×2 格位與編號 2、3、4，已拍格立即固定
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                    const cells = getLiveGridCells(canvas.width, canvas.height);
-                    const activeIdx = Math.min(capturedLiveImages.length, 3);
-
-                    cells.forEach((cell, idx) => {
-                        if (capturedLiveImages[idx]) {
-                            drawImageCover(ctx, capturedLiveImages[idx], cell.x, cell.y, cell.w, cell.h);
-                        } else if (idx === activeIdx) {
-                            ctx.save();
-                            ctx.beginPath();
-                            ctx.rect(cell.x, cell.y, cell.w, cell.h);
-                            ctx.clip();
-                            drawCameraFrameToContext(ctx, cell.w, cell.h, true, cell.x, cell.y);
-                            ctx.restore();
-                        } else {
-                            ctx.fillStyle = '#eaf3fb';
-                            ctx.fillRect(cell.x, cell.y, cell.w, cell.h);
-                            ctx.fillStyle = '#9bb0c9';
-                            ctx.font = `900 ${Math.round(cell.h * 0.42)}px sans-serif`;
-                            ctx.textAlign = 'center';
-                            ctx.textBaseline = 'middle';
-                            ctx.fillText(String(idx + 1), cell.x + cell.w / 2, cell.y + cell.h / 2);
-                        }
-                    });
-                } else {
-                    drawCameraFrameToContext(ctx, canvas.width, canvas.height, true);
-                }
-
-                if (currentFrameImage.complete && currentFrameImage.naturalWidth > 0) {
-                    try {
-                        ctx.drawImage(currentFrameImage, 0, 0, canvas.width, canvas.height);
-                    } catch (e) {}
-                }
-            }
-
-            const nowInMs = Date.now();
-            if (video.currentTime !== lastVideoTime && gestureRecognizer && !isCountingDown && !isShootingSequence) {
-                lastVideoTime = video.currentTime;
-                try {
-                    const results = gestureRecognizer.recognizeForVideo(video, nowInMs);
-                    if (results.gestures.length > 0 && results.gestures[0][0].categoryName === "Open_Palm") {
-                        startCountdown();
-                    }
-                } catch (e) {}
-            }
-
-            animationFrameId = requestAnimationFrame(renderLoop);
-        }
-
-        async function startCountdown(currentShotIndex = 1) {
-            if (isCountingDown) return;
-            isCountingDown = true;
-
-            if (currentShotIndex === 1) {
-                isShootingSequence = true;
-                capturedShots = [];
-                capturedLiveImages = [];
-            }
-            }
-
-            const showCameraError = (title, detail) => {
-                isWebcamRunning = false;
-                if (loadingState) loadingState.classList.remove('hidden');
-                if (loadingIcon) loadingIcon.className = "fa-solid fa-video-slash text-4xl mb-3 text-red-400";
-                if (loadingText) loadingText.innerText = title;
-                if (statusDetail) {
-                    statusDetail.innerText = detail;
-                    statusDetail.classList.remove('hidden');
-                }
-                if (retryBtn) retryBtn.classList.remove('hidden');
-            };
-
-            if (loadingState) loadingState.classList.remove('hidden');
-            if (loadingIcon) loadingIcon.className = "fa-solid fa-spinner fa-spin text-4xl mb-3 text-pink-400";
-            if (loadingText) loadingText.innerText = "正在檢測並啟動相機...";
-            if (statusDetail) statusDetail.classList.add('hidden');
-            if (retryBtn) retryBtn.classList.add('hidden');
-
-            if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-                showCameraError("需要 HTTPS 安全連線才能使用相機", "請改用 https:// 網址開啟此網頁。");
-                return;
-            }
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                showCameraError("此瀏覽器不支援相機存取", "建議改用 Chrome 或 Safari 開啟，避免使用 LINE/FB 內建瀏覽器。");
-                return;
-            }
-
-            if (currentStream) {
-                currentStream.getTracks().forEach(track => track.stop());
-                currentStream = null;
-                isWebcamRunning = false;
-            }
-
-            try {
-                let stream;
-                try {
-                    stream = await navigator.mediaDevices.getUserMedia({
-                        video: { facingMode: currentFacingMode, width: { ideal: 1280 }, height: { ideal: 720 } },
-                        audio: false
-                    });
-                } catch (firstErr) {
-                    if (firstErr.name === 'OverconstrainedError' || firstErr.name === 'NotFoundError') {
-                        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-                    } else {
-                        throw firstErr;
-                    }
-                }
-
-                currentStream = stream;
-                video.srcObject = stream;
-
-                await new Promise((resolve, reject) => {
-                    const onReady = () => {
-        function drawMultiSlotPreview(targetCtx, targetW, targetH) {
-            const isTwo = shootMode === '2';
-            const cols = isTwo ? (orientation === 'landscape' ? 2 : 1) : 2;
-            const rows = isTwo ? (orientation === 'landscape' ? 1 : 2) : 2;
-            const total = cols * rows;
-            const gap = 8;
-            const cellW = (targetW - gap * (cols - 1)) / cols;
-            const cellH = (targetH - gap * (rows - 1)) / rows;
-            const activeSlot = Math.min(capturedShots.length, total - 1);
-
-            targetCtx.fillStyle = '#ffffff';
-            targetCtx.fillRect(0, 0, targetW, targetH);
-
-            for (let i = 0; i < total; i++) {
-                const col = i % cols;
-                const row = Math.floor(i / cols);
-                const x = col * (cellW + gap);
-                const y = row * (cellH + gap);
-
-                if (i < capturedShotImages.length && capturedShotImages[i]) {
-                    drawImageCover(targetCtx, capturedShotImages[i], x, y, cellW, cellH);
-                } else if (i === activeSlot) {
-                    targetCtx.save();
-                    targetCtx.beginPath();
-                    targetCtx.rect(x, y, cellW, cellH);
-                    targetCtx.clip();
-                    targetCtx.translate(x, y);
-                    drawCameraFrameToContext(targetCtx, cellW, cellH, true);
-                    targetCtx.restore();
-                } else {
-                    targetCtx.fillStyle = '#e8f1fa';
-                    targetCtx.fillRect(x, y, cellW, cellH);
-                    targetCtx.fillStyle = '#94a3b8';
-                    targetCtx.font = `900 ${Math.round(Math.min(cellW, cellH) * 0.28)}px sans-serif`;
-                    targetCtx.textAlign = 'center';
-                    targetCtx.textBaseline = 'middle';
-                    targetCtx.fillText(String(i + 1), x + cellW / 2, y + cellH / 2);
-                }
-            }
-        }
-
-        function renderLoop() {
-            if (!isWebcamRunning || currentMode !== 'booth') return;
-
-            if (video.videoWidth > 0 && video.videoHeight > 0) {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                if ((shootMode === '2' || shootMode === '4') && currentFrameHoles.length <= 1) {
-                    drawMultiSlotPreview(ctx, canvas.width, canvas.height);
-                } else {
-                    drawCameraFrameToContext(ctx, canvas.width, canvas.height, true);
-                }
-
-                if (currentFrameImage.complete && currentFrameImage.naturalWidth > 0) {
-                    try {
-                        ctx.drawImage(currentFrameImage, 0, 0, canvas.width, canvas.height);
-                    } catch (e) {}
-                }
-            }
-
-            const nowInMs = Date.now();
-            if (video.currentTime !== lastVideoTime && gestureRecognizer && !isCountingDown && !isShootingSequence) {
-                lastVideoTime = video.currentTime;
-                try {
-                    const results = gestureRecognizer.recognizeForVideo(video, nowInMs);
-                    if (results.gestures.length > 0 && results.gestures[0][0].categoryName === "Open_Palm") {
-                        startCountdown();
-                    }
-                } catch (e) {}
-            }
-
-            animationFrameId = requestAnimationFrame(renderLoop);
-        }
-
-        async function startCountdown(currentShotIndex = 1) {
-            if (isCountingDown) return;
-            isCountingDown = true;
-
-            if (currentShotIndex === 1) {
-                isShootingSequence = true;
-                capturedShots = [];
-                capturedShotImages = [];
-            }
-
-            document.getElementById('gesture-hint').classList.add('hidden');
-            const cdText = document.getElementById('countdown-text');
-            cdText.classList.remove('opacity-0');
-
-            const totalShots = getTotalShots();
-            const indicatorHtml = totalShots > 1
-                ? `<div class="text-2xl md:text-4xl mt-4 bg-black/55 px-5 py-2 rounded-full drop-shadow-md">第 ${currentShotIndex} / ${totalShots} 張</div>`
-                : '';
-
-            for (let i = 3; i > 0; i--) {
-                cdText.innerHTML = `<div class="flex flex-col items-center justify-center">${i}${indicatorHtml}</div>`;
-                cdText.style.transform = 'scale(0.5)';
-                setTimeout(() => { cdText.style.transform = 'scale(1.25)'; }, 50);
-                await new Promise(r => setTimeout(r, 1000));
-            }
-
-            cdText.innerHTML = "";
-            cdText.classList.add('opacity-0');
-            takePhoto(currentShotIndex);
-        }
-
         function drawImageCover(targetCtx, img, x, y, w, h) {
             const imgW = img.videoWidth || img.naturalWidth || img.width;
             const imgH = img.videoHeight || img.naturalHeight || img.height;
             if (!imgW || !imgH) return;
-
-            const targetRatio = w / h;
-            const imgRatio = imgW / imgH;
-            let sx, sy, sw, sh;
-
-            if (imgRatio > targetRatio) {
-                sh = imgH;
-                sw = sh * targetRatio;
+            const srcRatio = imgW / imgH;
+            const dstRatio = w / h;
+            let sx = 0, sy = 0, sw = imgW, sh = imgH;
+            if (srcRatio > dstRatio) {
+                sw = imgH * dstRatio;
                 sx = (imgW - sw) / 2;
-                sy = 0;
             } else {
-                sw = imgW;
-                sh = sw / targetRatio;
-                sx = 0;
+                sh = imgW / dstRatio;
                 sy = (imgH - sh) / 2;
             }
             targetCtx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
         }
 
-        function captureHighResShot(includeFrame = true) {
-            const outSize = OUTPUT_SIZES[orientation];
-            const shotCanvas = document.createElement('canvas');
-            shotCanvas.width = outSize.width;
-            shotCanvas.height = outSize.height;
-            const shotCtx = shotCanvas.getContext('2d');
+        function drawCameraFrameToContext(targetCtx, targetW, targetH, isPreview = false, dx = 0, dy = 0) {
+            if (!video || video.readyState < 2 || !video.videoWidth) return;
+            const shouldMirror = currentFacingMode === 'user';
 
-            shotCtx.fillStyle = '#000000';
-            shotCtx.fillRect(0, 0, shotCanvas.width, shotCanvas.height);
+            targetCtx.save();
+            targetCtx.beginPath();
+            targetCtx.rect(dx, dy, targetW, targetH);
+            targetCtx.clip();
 
-            if (video.videoWidth > 0 && video.videoHeight > 0) {
-                drawCameraFrameToContext(shotCtx, shotCanvas.width, shotCanvas.height, false);
-            } else {
-                shotCtx.drawImage(canvas, 0, 0, shotCanvas.width, shotCanvas.height);
-            }
-
-            if (includeFrame && currentFrameImage.complete && currentFrameImage.naturalWidth > 0) {
-                try {
-                    shotCtx.drawImage(currentFrameImage, 0, 0, shotCanvas.width, shotCanvas.height);
-                } catch (e) {}
-            }
-
-            return shotCanvas.toDataURL('image/jpeg', 0.85);
-        }
-
-        async function takePhoto(currentShotIndex) {
-            const flash = document.getElementById('flash-overlay');
-            flash.style.opacity = '1';
-            setTimeout(() => flash.style.opacity = '0', 150);
-
-            const totalShots = getTotalShots();
-            const is4LiveMode = (shootMode === '4-live');
-            const useMultiHoleFrame = (!is4LiveMode && totalShots > 1 && currentFrameHoles.length >= totalShots);
-            const imageData = captureHighResShot(!useMultiHoleFrame && !is4LiveMode);
-            capturedShots.push(imageData);
-
-            if (is4LiveMode) {
-                const previewImg = new Image();
-                previewImg.src = imageData;
-                await new Promise(r => { previewImg.onload = r; previewImg.onerror = r; });
-                capturedLiveImages.push(previewImg);
-            }
-
-            isCountingDown = false;
-
-            if (capturedShots.length >= totalShots) {
-                processFinalPhoto(useMultiHoleFrame);
-            } else {
-                await new Promise(r => setTimeout(r, 900));
-                startCountdown(currentShotIndex + 1);
-            }
-        }
-
-        async function processFinalPhoto(useMultiHoleFrame = false) {
-            let finalImageData = capturedShots[0];
-            const totalShots = getTotalShots();
-
-            if (totalShots > 1) {
-                document.getElementById('loading-state').classList.remove('hidden');
-                const modeLabels = { '2': '雙格拼圖處理中...', '4': '四格拼圖處理中...', '4-live': '4格同框合成中...', '3-strip': '直式 3 連拍合成中...' };
-                document.getElementById('loading-text').innerText = modeLabels[shootMode] || "拼圖處理中...";
-                await new Promise(r => setTimeout(r, 50));
-
-                const outSize = (shootMode === '3-strip') ? OUTPUT_SIZES.portrait : OUTPUT_SIZES[orientation];
-                const compCanvas = document.createElement('canvas');
-                compCanvas.width = outSize.width;
-                compCanvas.height = outSize.height;
-                const compCtx = compCanvas.getContext('2d');
-
-                compCtx.fillStyle = '#ffffff';
-                compCtx.fillRect(0, 0, compCanvas.width, compCanvas.height);
-
-                const loadedImgs = await Promise.all(capturedShots.map(src => new Promise(resolve => {
-                    const img = new Image();
-                    img.onload = () => resolve(img);
-                    img.src = src;
-                })));
-
-                if (shootMode === '4-live') {
-                    // 「4格同框」輸出：4張照片放入 2×2 格位後，再將邊框整張套於最上層
-                    const cells = getLiveGridCells(compCanvas.width, compCanvas.height);
-                    loadedImgs.forEach((img, i) => {
-                        const cell = cells[i];
-                        drawImageCover(compCtx, img, cell.x, cell.y, cell.w, cell.h);
-                    });
-                    if (currentFrameImage.complete && currentFrameImage.naturalWidth > 0) {
-                        try {
-                            compCtx.drawImage(currentFrameImage, 0, 0, compCanvas.width, compCanvas.height);
-                        } catch (e) {}
-                    }
-                } else if (useMultiHoleFrame && currentFrameHoles.length >= totalShots) {
-                    const pad = useWholeGridOverlay ? 0 : 40;
-                    const gap = useWholeGridOverlay ? 16 : 30;
-                    const isLandscapeOut = (orientation === 'landscape');
-                    const cols = isLandscapeOut ? 2 : 1;
-                    const rows = isLandscapeOut ? 1 : 2;
-                    const cellW = (compCanvas.width - pad * 2 - gap * (cols - 1)) / cols;
-                    const cellH = (compCanvas.height - pad * 2 - gap * (rows - 1)) / rows;
-
-                    loadedImgs.forEach((img, i) => {
-                        const col = i % cols;
-                        const row = Math.floor(i / cols);
-                        drawImageCover(compCtx, img, pad + col * (cellW + gap), pad + row * (cellH + gap), cellW, cellH);
-                    });
-                    if (useWholeGridOverlay && currentFrameImage.complete && currentFrameImage.naturalWidth > 0) {
-                        try {
-                            compCtx.drawImage(currentFrameImage, 0, 0, compCanvas.width, compCanvas.height);
-                        } catch (e) {}
-                    }
-                } else if (shootMode === '4') {
-                    const pad = useWholeGridOverlay ? 0 : 36;
-                    const gap = useWholeGridOverlay ? 16 : 24;
-                    const cellW = (compCanvas.width - pad * 2 - gap) / 2;
-                    const cellH = (compCanvas.height - pad * 2 - gap) / 2;
-
-                    loadedImgs.forEach((img, i) => {
-                        const col = i % 2;
-                        const row = Math.floor(i / 2);
-                        drawImageCover(compCtx, img, pad + col * (cellW + gap), pad + row * (cellH + gap), cellW, cellH);
-                    });
-                    if (useWholeGridOverlay && currentFrameImage.complete && currentFrameImage.naturalWidth > 0) {
-                        try {
-                            compCtx.drawImage(currentFrameImage, 0, 0, compCanvas.width, compCanvas.height);
-                        } catch (e) {}
-                    }
-                } else if (shootMode === '3-strip') {
-                    const padTop = 48, padX = 160, gap = 28, footerH = 148;
-                    const cellW = compCanvas.width - padX * 2;
-                    const cellH = (compCanvas.height - padTop - footerH - gap * 2) / 3;
-
-                    loadedImgs.forEach((img, i) => {
-                        drawImageCover(compCtx, img, padX, padTop + i * (cellH + gap), cellW, cellH);
-                    });
-
-                    compCtx.fillStyle = '#0d3b8c';
-                    compCtx.font = 'bold 40px "Klee One", sans-serif';
-                    compCtx.textAlign = 'center';
-                    compCtx.fillText(currentConfig.siteTitle || '長安拍貼機', compCanvas.width / 2, compCanvas.height - 76);
-                    compCtx.fillStyle = '#64748b';
-                    compCtx.font = '600 24px sans-serif';
-                    compCtx.fillText(new Date().toLocaleDateString('zh-TW'), compCanvas.width / 2, compCanvas.height - 32);
+            if (!greenScreenEnabled) {
+                if (shouldMirror) {
+                    targetCtx.translate(dx + targetW, dy);
+                    targetCtx.scale(-1, 1);
+                    drawImageCover(targetCtx, video, 0, 0, targetW, targetH);
+                } else {
+                    drawImageCover(targetCtx, video, dx, dy, targetW, targetH);
                 }
-
-                finalImageData = compCanvas.toDataURL('image/jpeg', 0.82);
-
-                document.getElementById('loading-state').classList.add('hidden');
-                document.getElementById('loading-text').innerText = "正在初始化相機與 AI...";
+                targetCtx.restore();
+                return;
             }
 
-            isShootingSequence = false;
-            capturedShots = [];
-            capturedLiveImages = [];
-            showResultView(finalImageData);
-            uploadAndSavePhoto(finalImageData);
-        }
+            // 1. 繪製替換虛擬背景
+            if (currentBgImage && currentBgImage.complete && currentBgImage.naturalWidth > 0) {
+                drawImageCover(targetCtx, currentBgImage, dx, dy, targetW, targetH);
+            } else {
+                targetCtx.fillStyle = '#e0f2fe';
+                targetCtx.fillRect(dx, dy, targetW, targetH);
+            }
 
-        async function uploadAndSavePhoto(imageData) {
-            lastUploadedPhotoId = null;
-            lastUploadedDriveId = null;
-            document.getElementById('btn-delete-result').classList.add('hidden');
+            // 2. 準備工作畫布進行去背
+            const procW = isPreview ? Math.min(targetW, 480) : Math.min(targetW, 960);
+            const procH = Math.max(1, Math.round(procW * (targetH / targetW)));
+            if (keyCanvas.width !== procW || keyCanvas.height !== procH) {
+                keyCanvas.width = procW;
+                keyCanvas.height = procH;
+            }
+            keyCtx.clearRect(0, 0, procW, procH);
 
-            if (db && auth && currentUserId) {
-                try {
-                    let finalImageUrl = imageData;
-                    let driveFileId = "";
+            if (bgKeyMode === 'ai' && updateAISegmentMask()) {
+                keyCtx.save();
+                if (shouldMirror) {
+                    keyCtx.translate(procW, 0);
+                    keyCtx.scale(-1, 1);
+                }
+                drawImageCover(keyCtx, video, 0, 0, procW, procH);
+                keyCtx.globalCompositeOperation = 'destination-in';
+                drawImageCover(keyCtx, maskCanvas, 0, 0, procW, procH);
+                keyCtx.restore();
+                keyCtx.globalCompositeOperation = 'source-over';
+            } else {
+                // 綠幕色鍵去背
+                keyCtx.save();
+                if (shouldMirror) {
+                    keyCtx.translate(procW, 0);
+                    keyCtx.scale(-1, 1);
+                }
+                drawImageCover(keyCtx, video, 0, 0, procW, procH);
+                keyCtx.restore();
 
-                    if (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
-                        const res = await fetch(GOOGLE_SCRIPT_URL, {
-                            method: 'POST',
-                            redirect: 'follow',
-                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: JSON.stringify({
-                                action: 'upload',
-                                filename: `photobooth_${Date.now()}.jpg`,
-                                image: imageData
-                            })
-                        });
-                        const result = await res.json();
-                        if (result.success) {
-                            finalImageUrl = result.url;
-                            driveFileId = result.fileId;
+                if (bgKeyMode === 'chroma') {
+                    const frame = keyCtx.getImageData(0, 0, procW, procH);
+                    const d = frame.data;
+                    const minGreen = 120 - chromaStrength * 0.65;
+                    const dominance = 48 - chromaStrength * 0.35;
+                    for (let i = 0; i < d.length; i += 4) {
+                        const r = d[i], g = d[i + 1], b = d[i + 2];
+                        const maxRB = r > b ? r : b;
+                        const diff = g - maxRB;
+                        if (g > minGreen && diff > dominance) {
+                            const fade = Math.min(1, (diff - dominance) / 35);
+                            d[i + 3] = Math.round(d[i + 3] * (1 - fade));
                         }
                     }
-
-                    const photosRef = collection(db, 'artifacts', appId, 'public', 'data', 'photos');
-                    const docRef = await addDoc(photosRef, {
-                        imageUrl: finalImageUrl,
-                        driveFileId: driveFileId,
-                        timestamp: Date.now(),
-                        userId: currentUserId
-                    });
-
-                    lastUploadedPhotoId = docRef.id;
-                    lastUploadedDriveId = driveFileId;
-                    document.getElementById('btn-delete-result').classList.remove('hidden');
-
-                    const shareUrl = window.location.origin + window.location.pathname + '?view=' + docRef.id;
-                    generateQRCode(shareUrl);
-                } catch (err) {
-                    console.error("儲存至資料庫發生錯誤:", err);
-                    generateQRCode(window.location.href);
+                    keyCtx.putImageData(frame, 0, 0);
                 }
-            } else {
-                generateQRCode(window.location.href);
+            }
+
+            targetCtx.drawImage(keyCanvas, dx, dy, targetW, targetH);
+            targetCtx.restore();
+        }
+
+        // ==========================================
+        // 邊框載入、選擇抽屜與虛擬背景 UI
+        // ==========================================
+        function updateKeyModeUI() {
+            const btnAi = document.getElementById('btn-keymode-ai');
+            const btnChroma = document.getElementById('btn-keymode-chroma');
+            const hint = document.getElementById('keymode-hint');
+            const statusEl = document.getElementById('bg-replace-status');
+            const badge = document.getElementById('greenscreen-badge');
+
+            if (btnAi && btnChroma) {
+                if (bgKeyMode === 'ai') {
+                    btnAi.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black border-2 transition bg-[#0d3b8c] text-white border-[#0d3b8c] shadow-sm";
+                    btnChroma.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black border-2 transition bg-white text-[#0d3b8c] border-blue-100 hover:bg-blue-50";
+                    if (hint) hint.innerHTML = '💡 選擇下方背景後，會即時套用在<strong>相機拍攝畫面的人物背後</strong>（免綠布，任何空間皆可使用）。';
+                } else {
+                    btnChroma.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black border-2 transition bg-[#0d3b8c] text-white border-[#0d3b8c] shadow-sm";
+                    btnAi.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black border-2 transition bg-white text-[#0d3b8c] border-blue-100 hover:bg-blue-50";
+                    if (hint) hint.innerHTML = '💡 綠幕去背模式會自動移除畫面中的<strong>綠色背景布</strong>，替換成下方所選背景。';
+                }
+            }
+
+            if (statusEl) {
+                if (!greenScreenEnabled) {
+                    statusEl.innerText = '未開啟';
+                    statusEl.className = 'text-xs font-bold text-slate-400';
+                } else if (bgKeyMode === 'ai') {
+                    statusEl.innerText = imageSegmenter ? 'AI 去背中' : 'AI 啟動中...';
+                    statusEl.className = 'text-xs font-bold text-emerald-600';
+                } else {
+                    statusEl.innerText = '綠幕去背中';
+                    statusEl.className = 'text-xs font-bold text-emerald-600';
+                }
+            }
+
+            if (badge) {
+                badge.classList.toggle('hidden', !greenScreenEnabled);
+                badge.innerText = bgKeyMode === 'ai' ? 'AI背景開' : '綠幕開';
             }
         }
 
-        function showResultView(imageData) {
-            currentMode = 'result';
-            switchView('view-result');
-            document.getElementById('result-image').src = imageData;
-            document.getElementById('qrcode').innerHTML = "";
+        function updateFrameImage() {
+            if (!frames.length) frames = [...DEFAULT_FRAMES];
+            if (currentFrameIndex >= frames.length) currentFrameIndex = 0;
+            if (currentFrameIndex < 0) currentFrameIndex = frames.length - 1;
 
-            document.getElementById('btn-download').onclick = () => {
-                handleImageDownload(imageData, `photobooth_${Date.now()}.jpg`);
+            const activeFrame = frames[currentFrameIndex];
+            const nameEl = document.getElementById('current-frame-name');
+            if (nameEl) nameEl.innerText = activeFrame.name || '未命名邊框';
+
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => {
+                currentFrameImage = img;
+                currentFrameHoles = detectFrameHoles(img);
+                const holesEl = document.getElementById('frame-holes-status');
+                if (holesEl) {
+                    if (currentFrameHoles.length >= 2) {
+                        holesEl.innerText = `✅ 已偵測到 ${currentFrameHoles.length} 個透明洞，拍攝多張時會自動放入對應洞位！`;
+                        holesEl.classList.remove('hidden');
+                    } else {
+                        holesEl.classList.add('hidden');
+                    }
+                }
             };
+            img.onerror = () => {
+                currentFrameImage = new Image();
+                currentFrameHoles = [];
+            };
+            img.src = activeFrame.url;
+            renderFrameSelectorGrid();
         }
 
-        function generateQRCode(url) {
-            const qrContainer = document.getElementById('qrcode');
-            if (!qrContainer) return;
-            qrContainer.innerHTML = "";
-            new QRCode(qrContainer, {
-                text: url,
-                width: 150,
-                height: 150,
-                colorDark: "#000000",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.L
-            });
-        }
-
-        // ==========================================
-        // 拍貼機方向、模式、快門與相機控制事件
-        // ==========================================
-        const classOrientActive = "flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-bold transition-all bg-[#0d3b8c] text-white shadow-sm";
-        const classOrientInactive = "flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-bold transition-all text-[#0d3b8c] hover:bg-blue-50";
-        const classModeActive = "px-3.5 py-1.5 rounded-full text-sm font-bold transition-all bg-[#0d3b8c] text-white shadow-sm whitespace-nowrap";
-        const classModeInactive = "px-3.5 py-1.5 rounded-full text-sm font-bold transition-all text-[#0d3b8c] hover:bg-blue-50 whitespace-nowrap";
-
-        function updateOrientationUI() {
-            const btnL = document.getElementById('btn-orient-landscape');
-            const btnP = document.getElementById('btn-orient-portrait');
-            if (btnL) btnL.className = orientation === 'landscape' ? classOrientActive : classOrientInactive;
-            if (btnP) btnP.className = orientation === 'portrait' ? classOrientActive : classOrientInactive;
-            updateCanvasOrientation();
-        }
-
-        function updateShootModeUI() {
-            const map = { '1': 'btn-mode-1', '2': 'btn-mode-2', '4': 'btn-mode-4', '4-live': 'btn-mode-4live', '3-strip': 'btn-mode-3strip' };
-            Object.entries(map).forEach(([modeKey, btnId]) => {
-                const el = document.getElementById(btnId);
-                if (el) el.className = shootMode === modeKey ? classModeActive : classModeInactive;
-            });
-            capturedLiveImages = [];
-            updateSizeHint();
-        }
-
-        document.getElementById('btn-orient-landscape')?.addEventListener('click', () => {
-            if (isShootingSequence) return;
-            orientation = 'landscape';
-            updateOrientationUI();
-        });
-        document.getElementById('btn-orient-portrait')?.addEventListener('click', () => {
-            if (isShootingSequence) return;
-            orientation = 'portrait';
-            updateOrientationUI();
-        });
-        document.getElementById('btn-mode-1')?.addEventListener('click', () => {
-            if (isShootingSequence) return;
-            shootMode = '1';
-            updateShootModeUI();
-        });
-        document.getElementById('btn-mode-2')?.addEventListener('click', () => {
-            if (isShootingSequence) return;
-            shootMode = '2';
-            updateShootModeUI();
-        });
-        document.getElementById('btn-mode-4')?.addEventListener('click', () => {
-            if (isShootingSequence) return;
-            shootMode = '4';
-            updateShootModeUI();
-        });
-        document.getElementById('btn-mode-4live')?.addEventListener('click', () => {
-            if (isShootingSequence) return;
-            shootMode = '4-live';
-            updateShootModeUI();
-        });
-        document.getElementById('btn-mode-3strip')?.addEventListener('click', () => {
-            if (isShootingSequence) return;
-            shootMode = '3-strip';
-            orientation = 'portrait';
-            updateOrientationUI();
-            updateShootModeUI();
-        });
-
-        document.getElementById('btn-prev-frame')?.addEventListener('click', () => {
-            if (frames.length === 0) return;
-            currentFrameIndex = (currentFrameIndex - 1 + frames.length) % frames.length;
-            updateFrameImage();
-        });
-        document.getElementById('btn-next-frame')?.addEventListener('click', () => {
-            if (frames.length === 0) return;
-            currentFrameIndex = (currentFrameIndex + 1) % frames.length;
-            updateFrameImage();
-        });
-        document.getElementById('btn-take-photo')?.addEventListener('click', () => {
-            if (!isCountingDown && !isShootingSequence) startCountdown();
-        });
-        document.getElementById('btn-retry-camera')?.addEventListener('click', () => startWebcam(true));
-        document.getElementById('btn-switch-camera')?.addEventListener('click', () => {
-            if (isShootingSequence) return;
-            currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
-            startWebcam(true);
-        });
-        document.getElementById('btn-retake')?.addEventListener('click', () => {
-            setupBoothMode();
-            if (gestureRecognizer) document.getElementById('gesture-hint').classList.remove('hidden');
-        });
-
-        document.getElementById('btn-delete-result')?.addEventListener('click', async () => {
-            const ok = await uiConfirm("確定要刪除這張照片嗎？（將從雲端徹底移除）", "刪除雲端照片");
-            if (!ok) return;
-            const btn = document.getElementById('btn-delete-result');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> 刪除中...';
-
-            try {
-                if (lastUploadedDriveId && typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
-                    fetch(GOOGLE_SCRIPT_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'delete', fileId: lastUploadedDriveId })
-                    }).catch(() => {});
-                }
-                if (lastUploadedPhotoId && db) {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'photos', lastUploadedPhotoId));
-                }
-                showToast("🗑️ 已刪除雲端照片");
-                setupBoothMode();
-                if (gestureRecognizer) document.getElementById('gesture-hint').classList.remove('hidden');
-            } catch (err) {
-                await uiAlert("刪除時發生錯誤，請稍後再試。", "錯誤");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-trash mr-1"></i> 刪除雲端檔案';
-            }
-        });
-
-        document.getElementById('btn-download-pdf')?.addEventListener('click', () => {
-            const imgSrc = document.getElementById('result-image').src;
-            downloadAsPDF(imgSrc);
-        });
-
-        function renderFrameSelectGrid() {
+        function renderFrameSelectorGrid() {
             const grid = document.getElementById('frame-select-grid');
             if (!grid) return;
             grid.innerHTML = '';
@@ -2250,817 +1362,1194 @@
                 const isSelected = idx === currentFrameIndex;
                 const card = document.createElement('button');
                 card.type = 'button';
-                card.className = `group cursor-pointer rounded-2xl overflow-hidden border-[3px] relative aspect-[3/2] transition flex flex-col items-center justify-center bg-slate-50 ${
-                    isSelected
-                        ? 'border-[#f59e0b] ring-2 ring-[#0d3b8c] shadow-md scale-[1.02]'
-                        : 'border-blue-100 hover:border-[#0d3b8c]/50'
-                }`;
+                card.className = `relative rounded-2xl overflow-hidden border-2 transition aspect-[3/2] flex flex-col items-center justify-center checkerboard ${isSelected ? 'border-[#0d3b8c] ring-2 ring-amber-400 shadow-md scale-[1.02]' : 'border-blue-100 hover:border-blue-300'}`;
                 card.innerHTML = `
-                    <div class="w-full h-full checkerboard relative">
-                        <img class="popup-frame-img w-full h-full object-contain absolute inset-0 z-10 p-0.5">
-                        <div class="error-overlay hidden absolute inset-0 bg-white/90 z-20 flex flex-col items-center justify-center text-red-500 text-[10px] font-bold">
-                            <i class="fa-solid fa-triangle-exclamation mb-0.5 text-sm"></i>失效
-                        </div>
-                        <div class="absolute inset-x-0 bottom-0 bg-white/85 backdrop-blur-[2px] px-1 py-0.5 z-20 text-[11px] font-black text-[#0d3b8c] truncate text-center">
-                            ${f.name || `邊框 ${idx + 1}`}
-                        </div>
-                    </div>
+                    <img src="${f.url}" alt="${f.name}" class="w-full h-full object-contain">
+                    <span class="absolute bottom-0 inset-x-0 bg-white/90 text-[#0d3b8c] text-[11px] font-black py-0.5 px-1 truncate text-center">${f.name}</span>
                 `;
-
-                const imgEl = card.querySelector('.popup-frame-img');
-                const errOverlay = card.querySelector('.error-overlay');
-                if (!f.url.startsWith('data:')) imgEl.crossOrigin = "anonymous";
-                imgEl.referrerPolicy = "no-referrer";
-                imgEl.onerror = () => { imgEl.style.display = 'none'; errOverlay.classList.remove('hidden'); };
-                imgEl.src = f.url;
-
                 card.onclick = () => {
-                    if (!errOverlay.classList.contains('hidden')) return;
                     currentFrameIndex = idx;
                     updateFrameImage();
-                    renderFrameSelectGrid();
-                    showToast(`🖼️ 已切換邊框：${f.name || `邊框 ${idx + 1}`}`);
                 };
                 grid.appendChild(card);
             });
 
-            const uploadCard = document.createElement('button');
-            uploadCard.type = 'button';
-            uploadCard.className = "cursor-pointer rounded-2xl border-2 border-dashed border-blue-200 bg-[#f0f6ff] hover:bg-blue-100/70 hover:border-[#0d3b8c] aspect-[3/2] flex flex-col items-center justify-center gap-1 text-[#0d3b8c] font-black text-xs transition";
-            uploadCard.innerHTML = `<i class="fa-solid fa-plus text-base"></i><span>＋上傳邊框</span>`;
-            uploadCard.onclick = () => document.getElementById('input-upload-frame')?.click();
-            grid.appendChild(uploadCard);
+            const uploadBtn = document.createElement('button');
+            uploadBtn.type = 'button';
+            uploadBtn.className = 'rounded-2xl border-2 border-dashed border-blue-200 bg-[#f4f8ff] hover:bg-blue-50 text-[#0d3b8c] aspect-[3/2] flex flex-col items-center justify-center gap-1 transition';
+            uploadBtn.innerHTML = `<i class="fa-solid fa-plus text-lg"></i><span class="text-xs font-black">＋上傳邊框</span>`;
+            uploadBtn.onclick = () => document.getElementById('input-upload-frame').click();
+            grid.appendChild(uploadBtn);
         }
 
-        function renderBgSelectGrid() {
+        function renderBgSelectorGrid() {
             const grid = document.getElementById('bg-select-grid');
             if (!grid) return;
             grid.innerHTML = '';
 
             virtualBackgrounds.forEach((bg, idx) => {
-                const isSelected = idx === currentBgIndex;
+                const isSelected = idx === currentBgIndex && greenScreenEnabled;
                 const card = document.createElement('button');
                 card.type = 'button';
-                card.className = `cursor-pointer rounded-2xl overflow-hidden border-[3px] relative aspect-[3/2] transition ${
-                    isSelected
-                        ? 'border-[#f59e0b] ring-2 ring-[#0d3b8c] shadow-md scale-[1.02]'
-                        : 'border-blue-100 hover:border-[#0d3b8c]/50'
-                }`;
+                card.className = `relative rounded-2xl overflow-hidden border-2 transition aspect-[3/2] ${isSelected ? 'border-[#0d3b8c] ring-2 ring-amber-400 shadow-md scale-[1.02]' : 'border-blue-100 hover:border-blue-300'}`;
                 card.innerHTML = `
                     <img src="${bg.url}" alt="${bg.name}" class="w-full h-full object-cover">
-                    <div class="absolute inset-x-0 bottom-0 bg-white/85 backdrop-blur-[2px] px-1 py-0.5 text-[11px] font-black text-[#0d3b8c] truncate text-center">
-                        ${bg.name}
-                    </div>
+                    <span class="absolute bottom-0 inset-x-0 bg-white/90 text-[#0d3b8c] text-[11px] font-black py-0.5 px-1 truncate text-center">${bg.name}</span>
                 `;
                 card.onclick = () => {
                     currentBgIndex = idx;
+                    currentBgImage = new Image();
                     currentBgImage.src = bg.url;
                     if (!greenScreenEnabled) {
                         greenScreenEnabled = true;
-                        const chk = document.getElementById('toggle-greenscreen');
-                        if (chk) chk.checked = true;
-                    }
-                    if (bgKeyMode === 'ai' && !imageSegmenter) {
-                        initImageSegmenter();
+                        const toggle = document.getElementById('toggle-greenscreen');
+                        if (toggle) toggle.checked = true;
+                        if (bgKeyMode === 'ai' && !imageSegmenter) initImageSegmenter();
                     }
                     updateKeyModeUI();
-                    renderBgSelectGrid();
-                    showToast(`🏞️ 已套用相機背景：${bg.name}（關閉右側選單即可完整查看）`);
+                    renderBgSelectorGrid();
+                    showToast(`已套用「${bg.name}」虛擬背景`);
                 };
                 grid.appendChild(card);
             });
 
-            const uploadBgCard = document.createElement('button');
-            uploadBgCard.type = 'button';
-            uploadBgCard.className = "cursor-pointer rounded-2xl border-2 border-dashed border-blue-200 bg-[#f0f6ff] hover:bg-blue-100/70 hover:border-[#0d3b8c] aspect-[3/2] flex flex-col items-center justify-center gap-1 text-[#0d3b8c] font-black text-xs transition";
-            uploadBgCard.innerHTML = `<i class="fa-solid fa-plus text-base"></i><span>＋上傳背景</span>`;
-            uploadBgCard.onclick = () => document.getElementById('input-upload-bg')?.click();
-            grid.appendChild(uploadBgCard);
+            const uploadBtn = document.createElement('button');
+            uploadBtn.type = 'button';
+            uploadBtn.className = 'rounded-2xl border-2 border-dashed border-blue-200 bg-[#f4f8ff] hover:bg-blue-50 text-[#0d3b8c] aspect-[3/2] flex flex-col items-center justify-center gap-1 transition';
+            uploadBtn.innerHTML = `<i class="fa-solid fa-plus text-lg"></i><span class="text-xs font-black">＋上傳背景</span>`;
+            uploadBtn.onclick = () => document.getElementById('input-upload-bg').click();
+            grid.appendChild(uploadBtn);
         }
 
-        document.getElementById('btn-open-frame-select').addEventListener('click', () => {
-            renderFrameSelectGrid();
-            renderBgSelectGrid();
-            document.getElementById('modal-frame-select').classList.remove('hidden');
-        });
-        document.getElementById('btn-close-frame-select').addEventListener('click', () => {
-            document.getElementById('modal-frame-select').classList.add('hidden');
-        });
-        document.getElementById('modal-frame-select').addEventListener('click', (e) => {
-            if (e.target.id === 'modal-frame-select') {
-                document.getElementById('modal-frame-select').classList.add('hidden');
+        // ==========================================
+        // 相機初始化、鏡頭切換與即時繪製迴圈
+        // ==========================================
+        function showCameraError(title, detail = '') {
+            const loadingState = document.getElementById('loading-state');
+            const loadingIcon = document.getElementById('loading-icon');
+            const loadingText = document.getElementById('loading-text');
+            const detailEl = document.getElementById('camera-status-detail');
+            const retryBtn = document.getElementById('btn-retry-camera');
+
+            if (loadingState) loadingState.classList.remove('hidden');
+            if (loadingIcon) loadingIcon.className = 'fa-solid fa-triangle-exclamation text-4xl mb-3 text-amber-400';
+            if (loadingText) loadingText.innerText = title;
+            if (detailEl) {
+                detailEl.innerText = detail;
+                detailEl.classList.toggle('hidden', !detail);
             }
-        });
-
-        document.getElementById('input-upload-frame')?.addEventListener('change', (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                const customName = file.name.replace(/\.[^/.]+$/, '').slice(0, 12) || '自訂邊框';
-                frames.push({ id: 'local_' + Date.now(), url: reader.result, name: customName, isDefault: false, isLocal: true });
-                currentFrameIndex = frames.length - 1;
-                updateFrameImage();
-                renderFrameSelectGrid();
-                showToast(`✅ 已載入自訂邊框：${customName}`);
-            };
-            reader.readAsDataURL(file);
-            e.target.value = '';
-        });
-
-        document.getElementById('input-upload-bg')?.addEventListener('change', (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                const bgName = file.name.replace(/\.[^/.]+$/, '').slice(0, 12) || '自訂背景';
-                virtualBackgrounds.push({ id: 'local_bg_' + Date.now(), url: reader.result, name: bgName });
-                currentBgIndex = virtualBackgrounds.length - 1;
-                currentBgImage.src = reader.result;
-                greenScreenEnabled = true;
-                const chk = document.getElementById('toggle-greenscreen');
-                if (chk) chk.checked = true;
-                if (bgKeyMode === 'ai' && !imageSegmenter) initImageSegmenter();
-                updateKeyModeUI();
-                renderBgSelectGrid();
-                showToast(`✅ 已套用自訂相機背景：${bgName}`);
-            };
-            reader.readAsDataURL(file);
-            e.target.value = '';
-        });
-
-        function updateKeyModeUI() {
-            const btnAi = document.getElementById('btn-keymode-ai');
-            const btnChroma = document.getElementById('btn-keymode-chroma');
-            const hintEl = document.getElementById('keymode-hint');
-            const badge = document.getElementById('greenscreen-badge');
-            const statusEl = document.getElementById('bg-replace-status');
-
-            const activeCls = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black border-2 transition bg-[#0d3b8c] text-white border-[#0d3b8c] shadow-sm";
-            const inactiveCls = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black border-2 transition bg-white text-[#0d3b8c] border-blue-100 hover:bg-blue-50";
-
-            if (btnAi) btnAi.className = bgKeyMode === 'ai' ? activeCls : inactiveCls;
-            if (btnChroma) btnChroma.className = bgKeyMode === 'chroma' ? activeCls : inactiveCls;
-
-            if (hintEl) {
-                hintEl.innerHTML = bgKeyMode === 'ai'
-                    ? '💡 選擇下方背景後，會即時套用在<strong>相機拍攝畫面的人物背後</strong>（免綠布，任何空間皆可使用）。'
-                    : '💡 綠幕模式會自動挖空相機畫面中的<strong>綠色背景布</strong>，並透出下方選擇的替換背景。';
-            }
-
-            if (badge) {
-                badge.classList.toggle('hidden', !greenScreenEnabled);
-                badge.innerText = bgKeyMode === 'ai' ? 'AI背景開' : '綠幕開';
-            }
-
-            if (statusEl) {
-                if (!greenScreenEnabled) {
-                    statusEl.innerText = '未開啟';
-                    statusEl.className = 'text-xs font-bold text-slate-400';
-                } else if (bgKeyMode === 'ai' && isSegmenterLoading) {
-                    statusEl.innerText = 'AI 模型載入中...';
-                    statusEl.className = 'text-xs font-bold text-amber-600';
-                } else {
-                    statusEl.innerText = bgKeyMode === 'ai' ? 'AI 去背中' : '綠幕去背中';
-                    statusEl.className = 'text-xs font-bold text-emerald-600';
-                }
-            }
+            if (retryBtn) retryBtn.classList.remove('hidden');
         }
 
-        document.getElementById('btn-keymode-ai')?.addEventListener('click', () => {
-            bgKeyMode = 'ai';
-            if (greenScreenEnabled && !imageSegmenter) initImageSegmenter();
-            updateKeyModeUI();
-            showToast("✨ 已切換為 AI 人像去背（免綠布）");
-        });
-        document.getElementById('btn-keymode-chroma')?.addEventListener('click', () => {
-            bgKeyMode = 'chroma';
-            updateKeyModeUI();
-            showToast("🟩 已切換為綠幕去背（需綠布）");
-        });
-        document.getElementById('toggle-greenscreen')?.addEventListener('change', (e) => {
-            greenScreenEnabled = e.target.checked;
-            if (greenScreenEnabled && bgKeyMode === 'ai' && !imageSegmenter) initImageSegmenter();
-            updateKeyModeUI();
-            showToast(greenScreenEnabled ? "✨ 已開啟去背換背景" : "已關閉去背換背景");
-        });
-        document.getElementById('slider-chroma-strength')?.addEventListener('input', (e) => {
-            chromaStrength = Number(e.target.value);
-            const valEl = document.getElementById('chroma-strength-val');
-            if (valEl) valEl.innerText = `${chromaStrength}%`;
-        });
+        async function startWebcam(forceRestart = false) {
+            const loadingState = document.getElementById('loading-state');
+            const loadingIcon = document.getElementById('loading-icon');
+            const loadingText = document.getElementById('loading-text');
+            const detailEl = document.getElementById('camera-status-detail');
+            const retryBtn = document.getElementById('btn-retry-camera');
 
-        // ==========================================
-        // 管理員登入與後台管理邏輯
-        // ==========================================
-        const getFakeEmail = (username) => `${username.trim().toLowerCase()}@photobooth.local`;
-
-        document.getElementById('btn-go-admin').addEventListener('click', () => {
-            if (auth && auth.currentUser && auth.currentUser.email) {
-                setupAdminDashboard();
-            } else {
-                document.getElementById('modal-admin-login').classList.remove('hidden');
-                document.getElementById('view-booth').classList.add('hidden');
+            // 檢查既有串流是否仍存活（修復第二次拍照返回變黑畫面問題）
+            const hasLiveStream = currentStream && currentStream.getVideoTracks().some(t => t.readyState === 'live');
+            if (!forceRestart && hasLiveStream && video.srcObject) {
+                try {
+                    if (video.paused) await video.play();
+                    isWebcamRunning = true;
+                    if (loadingState) loadingState.classList.add('hidden');
+                    if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                    renderLoop();
+                    return;
+                } catch (e) {}
             }
-        });
-        document.getElementById('btn-close-login').addEventListener('click', () => {
-            document.getElementById('modal-admin-login').classList.add('hidden');
-            setupBoothMode();
-        });
 
-        document.getElementById('form-login').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const username = document.getElementById('login-username').value;
-            const pwd = document.getElementById('login-password').value;
-            const email = getFakeEmail(username);
-            const errorEl = document.getElementById('login-error');
-            errorEl.classList.add('hidden');
+            if (loadingState) loadingState.classList.remove('hidden');
+            if (loadingIcon) loadingIcon.className = 'fa-solid fa-spinner fa-spin text-4xl mb-3 text-pink-400';
+            if (loadingText) loadingText.innerText = '正在檢測並啟動相機...';
+            if (detailEl) detailEl.classList.add('hidden');
+            if (retryBtn) retryBtn.classList.add('hidden');
 
-            if (!auth) {
-                errorEl.innerText = "尚未設定 Firebase 連線，請先在程式碼中填入 firebaseConfig。";
-                errorEl.classList.remove('hidden');
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showCameraError('瀏覽器不支援相機存取', '請確認使用 HTTPS 安全連線，並改用 Chrome / Safari / Edge 開啟。');
                 return;
             }
 
             try {
-                await signInWithEmailAndPassword(auth, email, pwd);
-                setupAdminDashboard();
+                if (currentStream) {
+                    currentStream.getTracks().forEach(t => t.stop());
+                    currentStream = null;
+                }
+
+                const constraints = {
+                    video: {
+                        facingMode: { ideal: currentFacingMode },
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    },
+                    audio: false
+                };
+
+                try {
+                    currentStream = await navigator.mediaDevices.getUserMedia(constraints);
+                } catch (firstErr) {
+                    currentStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                }
+
+                video.srcObject = currentStream;
+                video.setAttribute('playsinline', true);
+                video.muted = true;
+                await video.play();
+
+                isWebcamRunning = true;
+                if (loadingState) loadingState.classList.add('hidden');
+
+                // 檢查是否有多顆鏡頭可切換
+                try {
+                    const devices = await navigator.mediaDevices.enumerateDevices();
+                    const cams = devices.filter(d => d.kind === 'videoinput');
+                    const switchBtn = document.getElementById('btn-switch-camera');
+                    if (switchBtn) switchBtn.classList.toggle('hidden', cams.length < 2);
+                } catch (e) {}
+
+                if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                renderLoop();
             } catch (err) {
-                if (username === 'admin' && pwd === 'admin123') {
+                console.error("相機啟動失敗:", err);
+                let msg = '無法啟動相機';
+                let detail = err.message || '';
+                if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+                    msg = '尚未允許相機權限';
+                    detail = '請點擊瀏覽器網址列的相機圖示允許存取；若在預覽框架中受限，請部署至 HTTPS 網址開啟。';
+                } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+                    msg = '找不到可用的攝影機';
+                    detail = '請確認電腦或手機已連接鏡頭，再點擊下方按鈕重新檢測。';
+                } else if (err.name === 'NotReadableError') {
+                    msg = '相機正被其他應用程式佔用';
+                    detail = '請先關閉視訊軟體或其他使用鏡頭的網頁後再重試。';
+                }
+                showCameraError(msg, detail);
+            }
+        }
+
+        function getLive4CellRects(w, h) {
+            const padX = Math.round(w * 0.036);
+            const topY = Math.round(h * 0.15);
+            const botY = Math.round(h * 0.142);
+            const gap = Math.round(w * 0.012);
+            const innerW = w - padX * 2;
+            const innerH = h - topY - botY;
+            const cw = (innerW - gap) / 2;
+            const ch = (innerH - gap) / 2;
+            return [
+                { x: padX, y: topY, w: cw, h: ch },
+                { x: padX + cw + gap, y: topY, w: cw, h: ch },
+                { x: padX, y: topY + ch + gap, w: cw, h: ch },
+                { x: padX + cw + gap, y: topY + ch + gap, w: cw, h: ch }
+            ];
+        }
+
+        function renderLoop() {
+            if (!isWebcamRunning || currentMode !== 'booth') return;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (shootMode === '4-live') {
+                // 4格同框模式：即時於 2×2 格位預覽與定格
+                ctx.fillStyle = '#edf5ff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                const rects = getLive4CellRects(canvas.width, canvas.height);
+                const activeIdx = Math.min(capturedLiveImages.length, 3);
+
+                rects.forEach((r, i) => {
+                    if (i < capturedLiveImages.length) {
+                        drawImageCover(ctx, capturedLiveImages[i], r.x, r.y, r.w, r.h);
+                    } else if (i === activeIdx) {
+                        drawCameraFrameToContext(ctx, r.w, r.h, true, r.x, r.y);
+                    } else {
+                        ctx.fillStyle = '#e8f1fb';
+                        ctx.fillRect(r.x, r.y, r.w, r.h);
+                        ctx.fillStyle = '#94a3b8';
+                        ctx.font = `900 ${Math.round(r.h * 0.36)}px sans-serif`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(String(i + 1), r.x + r.w / 2, r.y + r.h / 2);
+                    }
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 4;
+                    ctx.strokeRect(r.x, r.y, r.w, r.h);
+                });
+            } else {
+                drawCameraFrameToContext(ctx, canvas.width, canvas.height, true, 0, 0);
+            }
+
+            // 疊加邊框預覽
+            if (currentFrameImage && currentFrameImage.complete && currentFrameImage.naturalWidth > 0) {
+                ctx.drawImage(currentFrameImage, 0, 0, canvas.width, canvas.height);
+            }
+
+            // 手勢偵測 (比 5 自動開始自拍)
+            if (gestureRecognizer && !isCountingDown && !isShootingSequence && video.readyState >= 2) {
+                const nowMs = performance.now();
+                if (video.currentTime !== lastVideoTime) {
+                    lastVideoTime = video.currentTime;
                     try {
-                        await createUserWithEmailAndPassword(auth, email, pwd);
-                        setupAdminDashboard();
-                        return;
-                    } catch (createErr) {
-                        if (createErr.code === 'auth/operation-not-allowed') {
-                            errorEl.innerHTML = "系統設定未完成：<br>請至 Firebase 後台啟用「電子郵件/密碼」登入方式！";
-                        } else if (createErr.code === 'auth/email-already-in-use') {
-                            errorEl.innerHTML = "密碼錯誤！此帳號已存在。<br><span class='text-gray-500 font-normal'>請使用您修改後的新密碼登入。</span>";
-                        } else {
-                            errorEl.innerText = "帳號建立失敗：" + createErr.message;
+                        const res = gestureRecognizer.recognizeForVideo(video, nowMs);
+                        if (res.gestures && res.gestures.length > 0) {
+                            const top = res.gestures[0][0];
+                            if (top && top.categoryName === 'Open_Palm' && top.score > 0.65) {
+                                triggerPhotoSequence();
+                            }
                         }
-                        errorEl.classList.remove('hidden');
+                    } catch (e) {}
+                }
+            }
+
+            animationFrameId = requestAnimationFrame(renderLoop);
+        }
+
+        async function initMediaPipe() {
+            try {
+                const { GestureRecognizer, FilesetResolver } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.mjs");
+                const vision = await FilesetResolver.forVisionTasks(
+                    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm"
+                );
+                gestureRecognizer = await GestureRecognizer.createFromOptions(vision, {
+                    baseOptions: {
+                        modelAssetPath: "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task",
+                        delegate: "CPU"
+                    },
+                    runningMode: "VIDEO"
+                });
+                const hint = document.getElementById('gesture-hint');
+                if (hint) hint.classList.remove('hidden');
+            } catch (e) {
+                console.info("手勢辨識未啟用:", e);
+            }
+        }
+
+        // ==========================================
+        // 倒數拍照與 4×6 吋高解析合成
+        // ==========================================
+        function triggerFlash() {
+            const flash = document.getElementById('flash-overlay');
+            if (!flash) return;
+            flash.style.opacity = '0.95';
+            setTimeout(() => { flash.style.opacity = '0'; }, 120);
+        }
+
+        function captureSingleFrameCanvas(w, h) {
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const cctx = c.getContext('2d');
+            drawCameraFrameToContext(cctx, w, h, false, 0, 0);
+            return c;
+        }
+
+        function runCountdown(seconds, shotLabel = '') {
+            return new Promise((resolve) => {
+                isCountingDown = true;
+                const el = document.getElementById('countdown-text');
+                let count = seconds;
+
+                const tick = () => {
+                    if (count <= 0) {
+                        el.style.opacity = '0';
+                        el.innerText = '';
+                        isCountingDown = false;
+                        resolve();
                         return;
                     }
+                    el.innerHTML = shotLabel
+                        ? `<div class="flex flex-col items-center"><span class="text-2xl md:text-3xl mb-2 bg-black/50 px-4 py-1 rounded-full">${shotLabel}</span><span>${count}</span></div>`
+                        : String(count);
+                    el.style.opacity = '1';
+                    el.style.transform = 'scale(1.12)';
+                    setTimeout(() => { el.style.transform = 'scale(1)'; }, 180);
+                    count--;
+                    setTimeout(tick, 900);
+                };
+                tick();
+            });
+        }
+
+        async function triggerPhotoSequence() {
+            if (isShootingSequence || isCountingDown) return;
+            if (!isWebcamRunning || video.readyState < 2) {
+                showToast("相機尚未就緒，請先檢測相機權限");
+                return;
+            }
+
+            isShootingSequence = true;
+            capturedShots = [];
+            capturedLiveImages = [];
+
+            const total = getTotalShots();
+            const shotW = orientation === 'portrait' ? 1200 : 1800;
+            const shotH = orientation === 'portrait' ? 1800 : 1200;
+
+            try {
+                for (let i = 0; i < total; i++) {
+                    const label = total > 1 ? `第 ${i + 1} / ${total} 張` : '';
+                    await runCountdown(3, label);
+                    triggerFlash();
+                    const shotCanvas = captureSingleFrameCanvas(shotW, shotH);
+                    capturedShots.push(shotCanvas);
+                    if (shootMode === '4-live') {
+                        capturedLiveImages.push(shotCanvas);
+                    }
+                    if (i < total - 1) {
+                        await new Promise(r => setTimeout(r, 450));
+                    }
                 }
-                errorEl.innerText = "登入失敗：帳號或密碼錯誤。";
-                errorEl.classList.remove('hidden');
+
+                const finalDataUrl = composeFinalPhoto(capturedShots);
+                capturedLiveImages = [];
+                await handlePhotoCaptured(finalDataUrl);
+            } finally {
+                isShootingSequence = false;
             }
-        });
+        }
 
-        async function setupAdminDashboard() {
-            currentMode = 'admin';
-            switchView('view-admin-dashboard');
+        function composeFinalPhoto(shots) {
+            const isPortraitOut = (orientation === 'portrait' || shootMode === '3-strip');
+            const outW = isPortraitOut ? OUTPUT_SIZES.portrait.width : OUTPUT_SIZES.landscape.width;
+            const outH = isPortraitOut ? OUTPUT_SIZES.portrait.height : OUTPUT_SIZES.landscape.height;
 
-            if (!currentUserId || !auth?.currentUser) return;
+            const out = document.createElement('canvas');
+            out.width = outW;
+            out.height = outH;
+            const octx = out.getContext('2d');
+            octx.fillStyle = '#ffffff';
+            octx.fillRect(0, 0, outW, outH);
 
-            const email = auth.currentUser.email || '';
-            const username = email.split('@')[0];
-            const isAdmin = username === 'admin';
+            const hasFrame = currentFrameImage && currentFrameImage.complete && currentFrameImage.naturalWidth > 0;
 
-            const userDisplay = document.getElementById('admin-user-display');
-            if (userDisplay) userDisplay.innerText = `${isAdmin ? '👑 管理者' : '👤 協作者'}：${username}`;
+            if (shootMode === '1') {
+                drawImageCover(octx, shots[0], 0, 0, outW, outH);
+                if (hasFrame) octx.drawImage(currentFrameImage, 0, 0, outW, outH);
+            } else if (shootMode === '4-live') {
+                octx.fillStyle = '#edf5ff';
+                octx.fillRect(0, 0, outW, outH);
+                const rects = getLive4CellRects(outW, outH);
+                rects.forEach((r, idx) => {
+                    if (shots[idx]) drawImageCover(octx, shots[idx], r.x, r.y, r.w, r.h);
+                    octx.strokeStyle = '#ffffff';
+                    octx.lineWidth = 8;
+                    octx.strokeRect(r.x, r.y, r.w, r.h);
+                });
+                if (hasFrame) octx.drawImage(currentFrameImage, 0, 0, outW, outH);
+            } else if (shootMode === '3-strip') {
+                // 4×6 吋直式 3 連拍 (左右雙聯方便裁剪或單張珍藏)
+                const pad = 54;
+                const gap = 36;
+                const footerH = 150;
+                const cellW = outW - pad * 2;
+                const cellH = Math.floor((outH - pad * 2 - footerH - gap * 2) / 3);
+                octx.fillStyle = '#f8fafc';
+                octx.fillRect(0, 0, outW, outH);
 
-            const btnCollabModal = document.getElementById('btn-open-collab-modal');
-            const adminCollabSection = document.getElementById('admin-collab-section');
-            if (isAdmin) {
-                if (btnCollabModal) { btnCollabModal.classList.remove('hidden'); btnCollabModal.classList.add('flex'); }
-                if (adminCollabSection) { adminCollabSection.classList.remove('hidden'); adminCollabSection.classList.add('flex'); }
+                shots.forEach((s, idx) => {
+                    const y = pad + idx * (cellH + gap);
+                    drawImageCover(octx, s, pad, y, cellW, cellH);
+                    octx.strokeStyle = '#e2e8f0';
+                    octx.lineWidth = 4;
+                    octx.strokeRect(pad, y, cellW, cellH);
+                });
+
+                octx.fillStyle = '#0d3b8c';
+                octx.font = 'bold 54px "Klee One", sans-serif';
+                octx.textAlign = 'center';
+                octx.fillText(currentConfig.siteTitle || '長安拍貼機', outW / 2, outH - 84);
+                octx.fillStyle = '#64748b';
+                octx.font = '600 28px sans-serif';
+                octx.fillText(new Date().toLocaleDateString('zh-TW'), outW / 2, outH - 36);
             } else {
-                if (btnCollabModal) { btnCollabModal.classList.add('hidden'); btnCollabModal.classList.remove('flex'); }
-                if (adminCollabSection) { adminCollabSection.classList.add('hidden'); adminCollabSection.classList.remove('flex'); }
+                // 2張或4張模式：優先偵測透明洞數量，符合則精準填洞；否則自動分格
+                const total = shots.length;
+                if (hasFrame && currentFrameHoles.length === total) {
+                    currentFrameHoles.forEach((h, idx) => {
+                        drawImageCover(octx, shots[idx], h.x * outW, h.y * outH, h.w * outW, h.h * outH);
+                    });
+                    octx.drawImage(currentFrameImage, 0, 0, outW, outH);
+                } else {
+                    const pad = 28;
+                    const gap = 22;
+                    if (total === 2) {
+                        if (isPortraitOut) {
+                            const cw = outW - pad * 2;
+                            const ch = (outH - pad * 2 - gap) / 2;
+                            drawImageCover(octx, shots[0], pad, pad, cw, ch);
+                            drawImageCover(octx, shots[1], pad, pad + ch + gap, cw, ch);
+                        } else {
+                            const cw = (outW - pad * 2 - gap) / 2;
+                            const ch = outH - pad * 2;
+                            drawImageCover(octx, shots[0], pad, pad, cw, ch);
+                            drawImageCover(octx, shots[1], pad + cw + gap, pad, cw, ch);
+                        }
+                    } else {
+                        const cw = (outW - pad * 2 - gap) / 2;
+                        const ch = (outH - pad * 2 - gap) / 2;
+                        const pos = [
+                            [pad, pad],
+                            [pad + cw + gap, pad],
+                            [pad, pad + ch + gap],
+                            [pad + cw + gap, pad + ch + gap]
+                        ];
+                        shots.forEach((s, idx) => {
+                            if (pos[idx]) drawImageCover(octx, s, pos[idx][0], pos[idx][1], cw, ch);
+                        });
+                    }
+                    if (hasFrame) octx.drawImage(currentFrameImage, 0, 0, outW, outH);
+                }
             }
+
+            return out.toDataURL('image/jpeg', 0.92);
+        }
+
+        // ==========================================
+        // 雲端上傳、QRCode 產生與檔案刪除
+        // ==========================================
+        async function uploadToGoogleDrive(dataUrl) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.startsWith("請填入")) return null;
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'upload',
+                        image: dataUrl.split(',')[1],
+                        filename: `photo_${Date.now()}.jpg`
+                    })
+                });
+                const json = await res.json();
+                return json.fileId || json.id || null;
+            } catch (e) {
+                console.warn("Google Drive 上傳失敗:", e);
+                return null;
+            }
+        }
+
+        async function deleteFromGoogleDrive(driveId) {
+            if (!driveId || !GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.startsWith("請填入")) return;
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'delete', fileId: driveId })
+                });
+            } catch (e) {
+                console.warn("Google Drive 刪除失敗:", e);
+            }
+        }
+
+        async function handlePhotoCaptured(dataUrl) {
+            lastUploadedPhotoId = null;
+            lastUploadedDriveId = null;
+
+            showResultView(dataUrl);
+
+            // 本機暫存紀錄（讓離線模式也可在後台檢視與刪除）
+            const localId = 'local_' + Date.now();
+            localSessionPhotos.unshift({
+                id: localId,
+                imageUrl: dataUrl,
+                createdAt: Date.now(),
+                isLocal: true
+            });
+            lastUploadedPhotoId = localId;
 
             if (db) {
-                const photosRef = collection(db, 'artifacts', appId, 'public', 'data', 'photos');
-                if (unsubscribePhotos) unsubscribePhotos();
-
-                unsubscribePhotos = onSnapshot(photosRef, (snapshot) => {
-                    allAdminPhotos = [];
-                    snapshot.forEach(docSnap => allAdminPhotos.push({ id: docSnap.id, ...docSnap.data() }));
-                    allAdminPhotos.sort((a, b) => b.timestamp - a.timestamp);
-                    renderAdminPhotos();
-                });
-
-                const framesRef = collection(db, 'artifacts', appId, 'public', 'data', 'frames');
-                onSnapshot(framesRef, (snapshot) => {
-                    let localFrames = [...DEFAULT_FRAMES];
-                    snapshot.forEach(docSnap => localFrames.push({ id: docSnap.id, ...docSnap.data(), isDefault: false }));
-                    renderAdminFrames(localFrames);
-                });
-
-                if (isAdmin) {
-                    const collabsRef = collection(db, 'artifacts', appId, 'public', 'data', 'collaborators');
-                    onSnapshot(collabsRef, (snapshot) => {
-                        const list = document.getElementById('admin-collab-list');
-                        if (!list) return;
-                        list.innerHTML = '';
-                        if (snapshot.empty) {
-                            list.innerHTML = '<li class="text-xs text-gray-400 text-center py-2">目前無協作者資料</li>';
-                            return;
-                        }
-                        snapshot.forEach(docSnap => {
-                            const data = docSnap.data();
-                            const li = document.createElement('li');
-                            li.className = "flex justify-between items-center bg-gray-50 p-2 rounded-lg border border-gray-100";
-                            li.innerHTML = `
-                                <div class="flex flex-col overflow-hidden">
-                                    <span class="text-sm font-bold text-gray-700 truncate">${data.username}</span>
-                                    <span class="text-xs text-gray-500 truncate">${data.note || '無備註'}</span>
-                                </div>
-                                <div class="flex gap-1 shrink-0">
-                                    <button type="button" class="btn-edit-collab text-blue-500 hover:bg-blue-100 p-1.5 rounded transition" data-id="${docSnap.id}" data-note="${data.note || ''}" title="修改備註"><i class="fa-solid fa-pen"></i></button>
-                                    <button type="button" class="btn-del-collab text-red-500 hover:bg-red-100 p-1.5 rounded transition" data-id="${docSnap.id}" title="移除名單"><i class="fa-solid fa-trash"></i></button>
-                                </div>
-                            `;
-
-                            li.querySelector('.btn-edit-collab').addEventListener('click', async (e) => {
-                                const id = e.target.closest('button').dataset.id;
-                                const oldNote = e.target.closest('button').dataset.note;
-                                const newNote = await uiPrompt("請輸入新的備註內容：", oldNote, "修改備註");
-                                if (newNote !== null) {
-                                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'collaborators', id), { note: newNote.trim() }, { merge: true });
-                                    showToast("✅ 備註已更新");
-                                }
-                            });
-
-                            li.querySelector('.btn-del-collab').addEventListener('click', async (e) => {
-                                const ok = await uiConfirm("確定要從名單中移除此協作者嗎？\n(注意：前端僅移除名單顯示。若要完整撤銷登入權限，請至 Firebase Authentication 刪除該帳號)", "移除協作者");
-                                if (ok) {
-                                    const id = e.target.closest('button').dataset.id;
-                                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'collaborators', id));
-                                    showToast("🗑️ 已從名單移除");
-                                }
-                            });
-                            list.appendChild(li);
-                        });
+                try {
+                    const driveId = await uploadToGoogleDrive(dataUrl);
+                    const docRef = await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'photos'), {
+                        imageUrl: dataUrl,
+                        driveFileId: driveId || '',
+                        createdAt: Date.now(),
+                        orientation
                     });
+                    lastUploadedPhotoId = docRef.id;
+                    lastUploadedDriveId = driveId || null;
+
+                    const shareUrl = `${window.location.origin}${window.location.pathname}?photoId=${docRef.id}`;
+                    generateQRCode(shareUrl);
+                } catch (e) {
+                    console.warn("雲端存檔失敗，僅保留於本機:", e);
+                    generateQRCode(window.location.href);
                 }
+            } else {
+                generateQRCode(window.location.href);
             }
+        }
+
+        function generateQRCode(text) {
+            const qrContainer = document.getElementById('qrcode');
+            if (!qrContainer) return;
+            qrContainer.innerHTML = '';
+            try {
+                new QRCode(qrContainer, {
+                    text: text,
+                    width: 168,
+                    height: 168,
+                    colorDark: "#0d3b8c",
+                    colorLight: "#ffffff"
+                });
+            } catch (e) {}
+        }
+
+        function showResultView(dataUrl) {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+            const imgEl = document.getElementById('result-image');
+            if (imgEl) imgEl.src = dataUrl;
+            const delBtn = document.getElementById('btn-delete-result');
+            if (delBtn) delBtn.classList.remove('hidden');
+            switchView('result');
+        }
+
+        function downloadImage(dataUrl, filename = `長安拍貼機_${Date.now()}.jpg`) {
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function downloadPDF4x6(dataUrl, filename = `長安拍貼機_4x6_${Date.now()}.pdf`) {
+            const img = new Image();
+            img.onload = () => {
+                const { jsPDF } = window.jspdf;
+                const isPort = img.naturalHeight > img.naturalWidth;
+                const pdf = new jsPDF({
+                    orientation: isPort ? 'portrait' : 'landscape',
+                    unit: 'mm',
+                    format: [101.6, 152.4]
+                });
+                const pw = isPort ? 101.6 : 152.4;
+                const ph = isPort ? 152.4 : 101.6;
+                pdf.addImage(dataUrl, 'JPEG', 0, 0, pw, ph);
+                pdf.save(filename);
+            };
+            img.src = dataUrl;
+        }
+
+        async function deleteSinglePhoto(photoId, driveId = null) {
+            if (photoId && !photoId.startsWith('local_') && db) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'photos', photoId));
+                if (driveId) await deleteFromGoogleDrive(driveId);
+            }
+            localSessionPhotos = localSessionPhotos.filter(p => p.id !== photoId);
+            allAdminPhotos = allAdminPhotos.filter(p => p.id !== photoId);
+            selectedPhotos.delete(photoId);
+            renderAdminPhotos();
+        }
+
+        // ==========================================
+        // 視圖切換與外觀套用
+        // ==========================================
+        function switchView(mode) {
+            currentMode = mode;
+            ['global-loading', 'view-booth', 'view-result', 'view-shared', 'view-admin-dashboard'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            if (mode === 'booth') {
+                document.getElementById('view-booth').classList.remove('hidden');
+                updateFullscreenUI();
+                startWebcam(false);
+            } else if (mode === 'result') {
+                document.getElementById('view-result').classList.remove('hidden');
+            } else if (mode === 'shared') {
+                document.getElementById('view-shared').classList.remove('hidden');
+            } else if (mode === 'admin') {
+                if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                document.getElementById('view-admin-dashboard').classList.remove('hidden');
+                loadAdminData();
+            }
+        }
+
+        function applySiteConfig(cfg) {
+            currentConfig = { ...currentConfig, ...cfg };
+            const title = currentConfig.siteTitle || '長安拍貼機';
+            const logo = currentConfig.logoUrl || DEFAULT_LOGO;
+            const bg = currentConfig.bgUrl || '';
+
+            document.title = title;
+            document.querySelectorAll('.dynamic-site-title').forEach(el => el.innerText = title);
+            document.querySelectorAll('.dynamic-site-logo').forEach(img => { img.src = logo; });
+
+            const svgBg = document.getElementById('dynamic-svg-bg');
+            if (bg) {
+                document.body.style.backgroundImage = `url('${bg}')`;
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundPosition = 'center';
+                if (svgBg) svgBg.classList.add('opacity-0');
+            } else {
+                document.body.style.backgroundImage = '';
+                if (svgBg) svgBg.classList.remove('opacity-0');
+            }
+
+            const titleInput = document.getElementById('admin-input-title');
+            const logoInput = document.getElementById('admin-input-logo');
+            const bgInput = document.getElementById('admin-input-bg');
+            if (titleInput) titleInput.value = title;
+            if (logoInput) logoInput.value = currentConfig.logoUrl === DEFAULT_LOGO ? '' : currentConfig.logoUrl;
+            if (bgInput) bgInput.value = bg;
+        }
+
+        // ==========================================
+        // 後台照片庫、邊框管理與帳號設定
+        // ==========================================
+        function updateBatchDeleteUI() {
+            const btn = document.getElementById('btn-batch-delete');
+            const countEl = document.getElementById('batch-delete-count');
+            if (!btn || !countEl) return;
+            countEl.innerText = String(selectedPhotos.size);
+            btn.classList.toggle('hidden', selectedPhotos.size === 0);
         }
 
         function renderAdminPhotos() {
             const grid = document.getElementById('admin-photos-grid');
-            const paginationContainer = document.getElementById('admin-photos-pagination');
-            grid.innerHTML = '';
+            const pag = document.getElementById('admin-photos-pagination');
+            if (!grid) return;
 
-            if (allAdminPhotos.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-center text-gray-400 py-10">尚無照片記錄</div>';
-                if (paginationContainer) paginationContainer.innerHTML = '';
-                return;
-            }
-
-            const totalPages = Math.ceil(allAdminPhotos.length / PHOTOS_PER_PAGE);
-            if (currentPhotoPage > totalPages) currentPhotoPage = totalPages;
-            if (currentPhotoPage < 1) currentPhotoPage = 1;
-
-            const startIndex = (currentPhotoPage - 1) * PHOTOS_PER_PAGE;
-            const currentPhotos = allAdminPhotos.slice(startIndex, startIndex + PHOTOS_PER_PAGE);
-
-            currentPhotos.forEach(photo => {
-                const dateStr = new Date(photo.timestamp).toLocaleString('zh-TW', { hour12: false });
-                const src = photo.imageUrl || photo.imageData;
-                const div = document.createElement('div');
-
-                const isSelected = selectedPhotos.has(photo.id);
-                div.className = `relative group rounded-2xl overflow-hidden shadow-sm border border-gray-100 h-fit transition-all duration-200 ${isSelected ? 'ring-4 ring-pink-500 scale-[0.98]' : ''}`;
-
-                div.innerHTML = `
-                    <img class="admin-photo-img w-full aspect-square object-cover cursor-pointer hover:opacity-90 transition bg-gray-100" loading="lazy" title="點擊放大並列印">
-                    <div class="absolute top-3 left-3 z-20">
-                        <input type="checkbox" class="photo-checkbox w-6 h-6 accent-pink-500 rounded cursor-pointer drop-shadow-md border-2 border-white shadow-sm" data-id="${photo.id}" ${isSelected ? 'checked' : ''}>
-                    </div>
-                    <div class="absolute inset-x-0 bottom-0 bg-black/50 p-2 flex justify-between items-center opacity-0 group-hover:opacity-100 transition pointer-events-none backdrop-blur-sm">
-                        <span class="text-white text-xs px-2">${dateStr}</span>
-                        <button type="button" class="bg-red-500 text-white w-8 h-8 rounded-full hover:bg-red-600 shadow-md btn-del-photo pointer-events-auto" data-id="${photo.id}" data-drive-id="${photo.driveFileId || ''}" title="刪除照片">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                `;
-
-                const imgEl = div.querySelector('.admin-photo-img');
-                imgEl.crossOrigin = "anonymous";
-                imgEl.referrerPolicy = "no-referrer";
-                imgEl.src = src;
-
-                imgEl.addEventListener('click', () => {
-                    document.getElementById('preview-modal-img').src = src;
-                    document.getElementById('modal-photo-preview').classList.remove('hidden');
-                });
-
-                const checkbox = div.querySelector('.photo-checkbox');
-                checkbox.addEventListener('change', (e) => {
-                    if (e.target.checked) {
-                        selectedPhotos.add(photo.id);
-                        div.classList.add('ring-4', 'ring-pink-500', 'scale-[0.98]');
-                    } else {
-                        selectedPhotos.delete(photo.id);
-                        div.classList.remove('ring-4', 'ring-pink-500', 'scale-[0.98]');
-                    }
-                    updateBatchDeleteUI();
-                });
-
-                grid.appendChild(div);
-            });
-
-            document.querySelectorAll('.btn-del-photo').forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    const ok = await uiConfirm('確定要刪除這張照片嗎？', '刪除照片');
-                    if (!ok) return;
-                    const btnEl = e.target.closest('button');
-                    const id = btnEl.dataset.id;
-                    const driveFileId = btnEl.dataset.driveId;
-
-                    try {
-                        if (driveFileId && typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
-                            fetch(GOOGLE_SCRIPT_URL, {
-                                method: 'POST',
-                                mode: 'no-cors',
-                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                                body: JSON.stringify({ action: 'delete', fileId: driveFileId })
-                            }).catch(() => {});
-                        }
-                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'photos', id));
-                        selectedPhotos.delete(id);
-                        updateBatchDeleteUI();
-                        showToast("🗑️ 已刪除照片");
-                    } catch (err) {}
-                });
-            });
-
-            renderPaginationControls(totalPages);
-        }
-
-        function renderPaginationControls(totalPages) {
-            const container = document.getElementById('admin-photos-pagination');
-            if (!container) return;
-            if (totalPages <= 1) { container.innerHTML = ''; return; }
-
-            container.innerHTML = `
-                <div class="flex justify-center items-center gap-4 pt-2 w-full">
-                    <button id="btn-page-prev" type="button" class="px-4 py-2 rounded-full text-sm font-bold transition ${currentPhotoPage === 1 ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-pink-50 text-pink-600 hover:bg-pink-100 shadow-sm border border-pink-100'}" ${currentPhotoPage === 1 ? 'disabled' : ''}>
-                        <i class="fa-solid fa-chevron-left mr-1"></i> 上一頁
-                    </button>
-                    <span class="text-sm font-bold text-gray-500 bg-gray-50 px-3 py-1 rounded-full border border-gray-100">第 ${currentPhotoPage} / ${totalPages} 頁</span>
-                    <button id="btn-page-next" type="button" class="px-4 py-2 rounded-full text-sm font-bold transition ${currentPhotoPage === totalPages ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-pink-50 text-pink-600 hover:bg-pink-100 shadow-sm border border-pink-100'}" ${currentPhotoPage === totalPages ? 'disabled' : ''}>
-                        下一頁 <i class="fa-solid fa-chevron-right ml-1"></i>
-                    </button>
-                </div>
-            `;
-
-            document.getElementById('btn-page-prev')?.addEventListener('click', () => {
-                if (currentPhotoPage > 1) { currentPhotoPage--; renderAdminPhotos(); }
-            });
-            document.getElementById('btn-page-next')?.addEventListener('click', () => {
-                if (currentPhotoPage < totalPages) { currentPhotoPage++; renderAdminPhotos(); }
-            });
-        }
-
-        document.getElementById('btn-close-photo-preview')?.addEventListener('click', () => {
-            document.getElementById('modal-photo-preview').classList.add('hidden');
-        });
-        document.getElementById('btn-preview-download-img')?.addEventListener('click', () => {
-            handleImageDownload(document.getElementById('preview-modal-img').src, `photo-${Date.now()}.jpg`);
-        });
-        document.getElementById('btn-preview-download-pdf')?.addEventListener('click', () => {
-            downloadAsPDF(document.getElementById('preview-modal-img').src);
-        });
-
-        function updateBatchDeleteUI() {
-            const btnBatchDelete = document.getElementById('btn-batch-delete');
-            const countSpan = document.getElementById('batch-delete-count');
-            if (!btnBatchDelete || !countSpan) return;
-            if (selectedPhotos.size > 0) {
-                btnBatchDelete.classList.remove('hidden');
-                countSpan.innerText = selectedPhotos.size;
-            } else {
-                btnBatchDelete.classList.add('hidden');
-            }
-        }
-
-        document.getElementById('btn-select-all')?.addEventListener('click', () => {
-            const checkboxes = document.querySelectorAll('.photo-checkbox');
-            const allCheckedOnPage = Array.from(checkboxes).every(cb => cb.checked);
-            checkboxes.forEach(cb => {
-                const photoId = cb.dataset.id;
-                if (allCheckedOnPage) {
-                    cb.checked = false;
-                    selectedPhotos.delete(photoId);
-                    cb.closest('div.group').classList.remove('ring-4', 'ring-pink-500', 'scale-[0.98]');
-                } else {
-                    cb.checked = true;
-                    selectedPhotos.add(photoId);
-                    cb.closest('div.group').classList.add('ring-4', 'ring-pink-500', 'scale-[0.98]');
-                }
-            });
-            updateBatchDeleteUI();
-        });
-
-        document.getElementById('btn-batch-delete')?.addEventListener('click', async () => {
-            if (selectedPhotos.size === 0) return;
-            const ok = await uiConfirm(`確定要刪除選取的 ${selectedPhotos.size} 張照片嗎？\n(此操作無法復原！)`, "批次刪除確認");
-            if (!ok) return;
-
-            const btn = document.getElementById('btn-batch-delete');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>刪除中...';
-
-            try {
-                const photosToDelete = allAdminPhotos.filter(p => selectedPhotos.has(p.id));
-                const deletePromises = photosToDelete.map(async (photo) => {
-                    if (photo.driveFileId && typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
-                        fetch(GOOGLE_SCRIPT_URL, {
-                            method: 'POST',
-                            mode: 'no-cors',
-                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: JSON.stringify({ action: 'delete', fileId: photo.driveFileId })
-                        }).catch(() => {});
-                    }
-                    return deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'photos', photo.id));
-                });
-
-                await Promise.all(deletePromises);
-                selectedPhotos.clear();
+            const combined = db ? allAdminPhotos : localSessionPhotos;
+            if (!combined.length) {
+                grid.innerHTML = `<div class="col-span-full text-center text-gray-400 py-12 font-bold">目前尚無照片紀錄</div>`;
+                if (pag) pag.innerHTML = '';
                 updateBatchDeleteUI();
-                showToast("🗑️ 已完成批次刪除");
-            } catch (err) {
-                await uiAlert("批次刪除時發生錯誤", "錯誤");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i class="fa-solid fa-trash mr-1"></i>刪除 (<span id="batch-delete-count">${selectedPhotos.size}</span>)`;
-            }
-        });
-
-        function renderAdminFrames(localFrames) {
-            const list = document.getElementById('admin-frames-list');
-            list.innerHTML = '';
-
-            if (localFrames.length === 0) {
-                list.innerHTML = '<li class="text-center text-gray-400 py-4 text-sm">目前無邊框記錄。</li>';
                 return;
             }
 
-            const currentUser = auth?.currentUser;
-            const currentUid = currentUser ? currentUser.uid : null;
-            const username = currentUser?.email ? currentUser.email.split('@')[0] : '';
-            const isAdmin = username === 'admin';
+            const totalPages = Math.max(1, Math.ceil(combined.length / PHOTOS_PER_PAGE));
+            if (currentPhotoPage > totalPages) currentPhotoPage = totalPages;
+            const start = (currentPhotoPage - 1) * PHOTOS_PER_PAGE;
+            const pageItems = combined.slice(start, start + PHOTOS_PER_PAGE);
 
-            localFrames.forEach(frame => {
-                const li = document.createElement('li');
-                li.className = "flex items-center gap-3 p-2 bg-white rounded-xl border border-gray-100 shadow-sm mr-1";
-
-                const isUploader = frame.uploaderUid === currentUid;
-                const canDelete = !frame.isDefault && (isAdmin || isUploader);
-
-                let actionHtml = '';
-                if (frame.isDefault) {
-                    actionHtml = `<span class="text-xs text-pink-600 bg-pink-50 px-2 py-1 rounded-md font-bold border border-pink-100 whitespace-nowrap">系統預設</span>`;
-                } else if (canDelete) {
-                    actionHtml = `<button type="button" class="text-red-400 hover:text-red-600 p-2 btn-del-frame bg-red-50 hover:bg-red-100 rounded-lg transition" data-id="${frame.id}"><i class="fa-solid fa-trash"></i></button>`;
-                } else {
-                    actionHtml = `<span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md border border-gray-200 whitespace-nowrap">來自: ${frame.uploaderName || '其他人'}</span>`;
-                }
-
-                li.innerHTML = `
-                    <div class="w-14 h-14 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 relative checkerboard flex items-center justify-center border border-gray-200">
-                        <i class="fa-solid fa-image-slash text-gray-300 absolute z-0 text-lg"></i>
-                        <img class="admin-frame-img w-full h-full object-contain absolute inset-0 z-10 bg-transparent">
-                    </div>
-                    <div class="flex-1 truncate text-sm font-bold text-gray-700">
-                        ${frame.name || '未命名邊框'}
-                        <span class="error-badge hidden text-[10px] text-red-500 ml-2 bg-red-50 px-1.5 py-0.5 rounded border border-red-100">圖片失效</span>
-                    </div>
-                    ${actionHtml}
+            grid.innerHTML = '';
+            pageItems.forEach(item => {
+                const isChecked = selectedPhotos.has(item.id);
+                const card = document.createElement('div');
+                card.className = `relative group rounded-2xl overflow-hidden border-2 bg-gray-50 shadow-sm transition ${isChecked ? 'border-pink-500 ring-2 ring-pink-200' : 'border-gray-100'}`;
+                card.innerHTML = `
+                    <img src="${item.imageUrl}" alt="Photo" class="w-full aspect-[3/2] object-cover cursor-pointer">
+                    <label class="absolute top-2 left-2 bg-white/90 rounded-lg p-1 shadow cursor-pointer flex items-center justify-center">
+                        <input type="checkbox" class="photo-select-cb w-4 h-4 accent-pink-500 cursor-pointer" ${isChecked ? 'checked' : ''}>
+                    </label>
+                    <button type="button" class="btn-del-one absolute top-2 right-2 w-8 h-8 rounded-full bg-red-500 hover:bg-red-600 text-white shadow-md flex items-center justify-center transition" title="刪除此照片">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
                 `;
 
-                const imgEl = li.querySelector('.admin-frame-img');
-                const errBadge = li.querySelector('.error-badge');
-                if (frame.url && !frame.url.startsWith('data:')) imgEl.crossOrigin = "anonymous";
-                imgEl.referrerPolicy = "no-referrer";
-                imgEl.onerror = () => { imgEl.style.display = 'none'; errBadge.classList.remove('hidden'); };
-                imgEl.src = frame.url || '';
+                card.querySelector('img').onclick = () => {
+                    currentPreviewPhoto = item;
+                    document.getElementById('preview-modal-img').src = item.imageUrl;
+                    document.getElementById('modal-photo-preview').classList.remove('hidden');
+                };
 
+                card.querySelector('.photo-select-cb').onchange = (e) => {
+                    if (e.target.checked) selectedPhotos.add(item.id);
+                    else selectedPhotos.delete(item.id);
+                    renderAdminPhotos();
+                };
+
+                card.querySelector('.btn-del-one').onclick = async (e) => {
+                    e.stopPropagation();
+                    const ok = await uiConfirm('確定要永久刪除這張照片嗎？', '刪除照片');
+                    if (!ok) return;
+                    await deleteSinglePhoto(item.id, item.driveFileId);
+                    showToast('已刪除照片');
+                };
+
+                grid.appendChild(card);
+            });
+
+            if (pag) {
+                pag.innerHTML = totalPages > 1 ? `
+                    <div class="flex items-center justify-center gap-3">
+                        <button id="btn-prev-page" type="button" class="px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm font-bold disabled:opacity-40" ${currentPhotoPage <= 1 ? 'disabled' : ''}>上一頁</button>
+                        <span class="text-sm font-bold text-gray-600">${currentPhotoPage} / ${totalPages}</span>
+                        <button id="btn-next-page" type="button" class="px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm font-bold disabled:opacity-40" ${currentPhotoPage >= totalPages ? 'disabled' : ''}>下一頁</button>
+                    </div>
+                ` : '';
+                const prevBtn = document.getElementById('btn-prev-page');
+                const nextBtn = document.getElementById('btn-next-page');
+                if (prevBtn) prevBtn.onclick = () => { currentPhotoPage--; renderAdminPhotos(); };
+                if (nextBtn) nextBtn.onclick = () => { currentPhotoPage++; renderAdminPhotos(); };
+            }
+            updateBatchDeleteUI();
+        }
+
+        function renderAdminFrames() {
+            const list = document.getElementById('admin-frames-list');
+            if (!list) return;
+            list.innerHTML = '';
+            frames.forEach(f => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center justify-between gap-2 bg-gray-50 p-2 rounded-xl border border-gray-100';
+                li.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0">
+                        <img src="${f.url}" class="w-12 h-8 object-contain rounded bg-white border checkerboard shrink-0">
+                        <span class="text-sm font-bold text-gray-700 truncate">${f.name}</span>
+                    </div>
+                    ${f.isDefault ? '<span class="text-[11px] text-gray-400 font-bold px-2">內建</span>' : `<button type="button" class="btn-del-frame text-red-500 hover:bg-red-50 px-2.5 py-1 rounded-lg text-xs font-bold"><i class="fa-solid fa-trash"></i></button>`}
+                `;
+                const delBtn = li.querySelector('.btn-del-frame');
+                if (delBtn) {
+                    delBtn.onclick = async () => {
+                        const ok = await uiConfirm(`確定要刪除邊框「${f.name}」嗎？`, '刪除邊框');
+                        if (!ok) return;
+                        if (db && !f.isLocal) {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'frames', f.id));
+                        } else {
+                            frames = frames.filter(x => x.id !== f.id);
+                            updateFrameImage();
+                            renderAdminFrames();
+                        }
+                        showToast('已刪除邊框');
+                    };
+                }
                 list.appendChild(li);
             });
+        }
 
-            document.querySelectorAll('.btn-del-frame').forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    const id = e.target.closest('button').dataset.id;
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'frames', id));
-                    showToast("🗑️ 已刪除邊框");
+        function loadAdminData() {
+            renderAdminFrames();
+            if (!db) {
+                renderAdminPhotos();
+                return;
+            }
+            if (unsubscribePhotos) unsubscribePhotos();
+            unsubscribePhotos = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'photos'), (snap) => {
+                const list = [];
+                snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                allAdminPhotos = list;
+                renderAdminPhotos();
+            });
+        }
+
+        // ==========================================
+        // 分享頁面載入 (QRCode 掃描)
+        // ==========================================
+        async function setupSharedView(photoId) {
+            switchView('shared');
+            const loading = document.getElementById('shared-loading');
+            const img = document.getElementById('shared-image');
+            const dlBtn = document.getElementById('btn-shared-download');
+            const hint = document.getElementById('shared-mobile-hint');
+
+            if (!db) {
+                loading.innerText = '目前為離線模式，無法讀取雲端分享照片。';
+                return;
+            }
+            try {
+                const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'photos', photoId));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    img.src = data.imageUrl;
+                    img.classList.remove('hidden');
+                    dlBtn.classList.remove('hidden');
+                    hint.classList.remove('hidden');
+                    loading.classList.add('hidden');
+                    dlBtn.onclick = () => downloadImage(data.imageUrl);
+                } else {
+                    loading.innerText = '找不到此照片，可能已被刪除。';
+                }
+            } catch (e) {
+                loading.innerText = '讀取照片失敗，請稍後再試。';
+            }
+        }
+
+        // ==========================================
+        // 互動按鈕事件綁定
+        // ==========================================
+        function bindAllEvents() {
+            // 全螢幕按鈕
+            document.querySelectorAll('.btn-toggle-fullscreen').forEach(btn => {
+                btn.onclick = toggleFullscreen;
+            });
+
+            // 拍貼機主畫面左上角「返回」按鈕（全螢幕時才顯示，點擊退出全螢幕）
+            document.getElementById('btn-booth-back').onclick = () => {
+                if (isInFullscreen()) {
+                    exitFullscreen();
+                }
+            };
+
+            // 結果頁 & 分享頁返回按鈕
+            document.getElementById('btn-result-back').onclick = () => switchView('booth');
+            document.getElementById('btn-shared-back').onclick = () => {
+                window.history.replaceState({}, '', window.location.pathname);
+                switchView('booth');
+            };
+
+            // 橫式 / 直式切換
+            const btnLand = document.getElementById('btn-orient-landscape');
+            const btnPort = document.getElementById('btn-orient-portrait');
+            const activeCls = 'bg-[#0d3b8c] text-white shadow-sm';
+            const inactiveCls = 'text-[#0d3b8c] hover:bg-blue-50';
+
+            function setOrientationUI(orient) {
+                orientation = orient;
+                btnLand.className = `flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-bold transition-all ${orient === 'landscape' ? activeCls : inactiveCls}`;
+                btnPort.className = `flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-bold transition-all ${orient === 'portrait' ? activeCls : inactiveCls}`;
+                updateCanvasOrientation();
+            }
+            btnLand.onclick = () => setOrientationUI('landscape');
+            btnPort.onclick = () => setOrientationUI('portrait');
+
+            // 拍攝模式切換 (單張 / 2張 / 4張 / 4格同框 / 直式3連拍)
+            const modeButtons = [
+                { id: 'btn-mode-1', mode: '1' },
+                { id: 'btn-mode-2', mode: '2' },
+                { id: 'btn-mode-4', mode: '4' },
+                { id: 'btn-mode-4live', mode: '4-live' },
+                { id: 'btn-mode-3strip', mode: '3-strip' }
+            ];
+            function setShootModeUI(mode) {
+                shootMode = mode;
+                capturedLiveImages = [];
+                modeButtons.forEach(item => {
+                    const el = document.getElementById(item.id);
+                    if (el) el.className = `px-3.5 py-1.5 rounded-full text-sm font-bold transition-all whitespace-nowrap ${item.mode === mode ? activeCls : inactiveCls}`;
                 });
+                if (mode === '4-live') {
+                    setOrientationUI('landscape');
+                    const aiIdx = frames.findIndex(f => f.id === 'def4');
+                    if (aiIdx >= 0) { currentFrameIndex = aiIdx; updateFrameImage(); }
+                }
+                updateSizeHint();
+            }
+            modeButtons.forEach(item => {
+                const el = document.getElementById(item.id);
+                if (el) el.onclick = () => setShootModeUI(item.mode);
             });
-        }
 
-        document.getElementById('form-add-frame').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const nameInput = document.getElementById('new-frame-name');
-            const urlInput = document.getElementById('new-frame-url');
-            const submitBtn = e.target.querySelector('button');
+            // 邊框左右切換與快門
+            document.getElementById('btn-prev-frame').onclick = () => { currentFrameIndex--; updateFrameImage(); };
+            document.getElementById('btn-next-frame').onclick = () => { currentFrameIndex++; updateFrameImage(); };
+            document.getElementById('btn-take-photo').onclick = triggerPhotoSequence;
 
-            const name = nameInput.value.trim();
-            const url = urlInput.value.trim().replace(/^['"]+/, '').replace(/['"]+$/, '');
-            if (!url) return;
+            // 相機重試與前後鏡頭切換
+            document.getElementById('btn-retry-camera').onclick = () => startWebcam(true);
+            document.getElementById('btn-switch-camera').onclick = () => {
+                currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+                startWebcam(true);
+            };
 
-            submitBtn.disabled = true;
-            submitBtn.innerText = "驗證中...";
+            // 邊框與背景側邊抽屜
+            const drawer = document.getElementById('modal-frame-select');
+            document.getElementById('btn-open-frame-select').onclick = () => {
+                renderFrameSelectorGrid();
+                renderBgSelectorGrid();
+                drawer.classList.remove('hidden');
+            };
+            document.getElementById('btn-close-frame-select').onclick = () => drawer.classList.add('hidden');
+            drawer.onclick = (e) => { if (e.target === drawer) drawer.classList.add('hidden'); };
 
-            const testImg = new Image();
-            if (!url.startsWith('data:')) testImg.crossOrigin = "anonymous";
+            // 本機上傳邊框
+            document.getElementById('input-upload-frame').onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const newFrame = {
+                        id: 'local_frame_' + Date.now(),
+                        url: ev.target.result,
+                        name: file.name.replace(/\.[^/.]+$/, '').slice(0, 12),
+                        isLocal: true
+                    };
+                    frames.push(newFrame);
+                    currentFrameIndex = frames.length - 1;
+                    updateFrameImage();
+                    showToast(`已套用自訂邊框「${newFrame.name}」`);
+                };
+                reader.readAsDataURL(file);
+                e.target.value = '';
+            };
 
-            testImg.onload = async () => {
-                submitBtn.innerText = "上傳中...";
+            // 去背開關、模式切換與強度滑桿
+            document.getElementById('toggle-greenscreen').onchange = (e) => {
+                greenScreenEnabled = e.target.checked;
+                if (greenScreenEnabled && bgKeyMode === 'ai' && !imageSegmenter) {
+                    initImageSegmenter();
+                }
+                updateKeyModeUI();
+                renderBgSelectorGrid();
+            };
+            document.getElementById('btn-keymode-ai').onclick = () => {
+                bgKeyMode = 'ai';
+                if (greenScreenEnabled && !imageSegmenter) initImageSegmenter();
+                updateKeyModeUI();
+            };
+            document.getElementById('btn-keymode-chroma').onclick = () => {
+                bgKeyMode = 'chroma';
+                updateKeyModeUI();
+            };
+            document.getElementById('slider-chroma-strength').oninput = (e) => {
+                chromaStrength = Number(e.target.value);
+                document.getElementById('chroma-strength-val').innerText = `${chromaStrength}%`;
+            };
+
+            // 本機上傳背景
+            document.getElementById('input-upload-bg').onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const newBg = {
+                        id: 'local_bg_' + Date.now(),
+                        url: ev.target.result,
+                        name: file.name.replace(/\.[^/.]+$/, '').slice(0, 10)
+                    };
+                    virtualBackgrounds.push(newBg);
+                    currentBgIndex = virtualBackgrounds.length - 1;
+                    currentBgImage = new Image();
+                    currentBgImage.src = newBg.url;
+                    greenScreenEnabled = true;
+                    document.getElementById('toggle-greenscreen').checked = true;
+                    if (bgKeyMode === 'ai' && !imageSegmenter) initImageSegmenter();
+                    updateKeyModeUI();
+                    renderBgSelectorGrid();
+                    showToast(`已套用自訂背景「${newBg.name}」`);
+                };
+                reader.readAsDataURL(file);
+                e.target.value = '';
+            };
+
+            // 結果頁操作按鈕
+            document.getElementById('btn-retake').onclick = () => switchView('booth');
+            document.getElementById('btn-download').onclick = () => {
+                const src = document.getElementById('result-image').src;
+                if (src) downloadImage(src);
+            };
+            document.getElementById('btn-download-pdf').onclick = () => {
+                const src = document.getElementById('result-image').src;
+                if (src) downloadPDF4x6(src);
+            };
+            document.getElementById('btn-delete-result').onclick = async () => {
+                const ok = await uiConfirm('確定要刪除這張剛拍好的照片並返回重拍嗎？', '刪除雲端檔案');
+                if (!ok) return;
+                await deleteSinglePhoto(lastUploadedPhotoId, lastUploadedDriveId);
+                lastUploadedPhotoId = null;
+                lastUploadedDriveId = null;
+                showToast('已刪除照片');
+                switchView('booth');
+            };
+
+            // 管理後台登入與導覽
+            const loginModal = document.getElementById('modal-admin-login');
+            document.getElementById('btn-go-admin').onclick = () => {
+                if (isLocalAdminLoggedIn || (auth && auth.currentUser && !auth.currentUser.isAnonymous)) {
+                    switchView('admin');
+                } else {
+                    loginModal.classList.remove('hidden');
+                }
+            };
+            document.getElementById('btn-close-login').onclick = () => loginModal.classList.add('hidden');
+            document.getElementById('btn-admin-home').onclick = () => switchView('booth');
+            document.getElementById('btn-logout').onclick = async () => {
+                isLocalAdminLoggedIn = false;
+                if (auth) { try { await signOut(auth); } catch (e) {} }
+                switchView('booth');
+                showToast('已登出管理後台');
+            };
+
+            document.getElementById('form-login').onsubmit = async (e) => {
+                e.preventDefault();
+                const user = document.getElementById('login-username').value.trim();
+                const pass = document.getElementById('login-password').value;
+                const errEl = document.getElementById('login-error');
+                errEl.classList.add('hidden');
+
+                if (!auth) {
+                    if (user === 'admin' && pass === 'admin123') {
+                        isLocalAdminLoggedIn = true;
+                        document.getElementById('admin-user-display').innerText = 'admin (離線)';
+                        loginModal.classList.add('hidden');
+                        switchView('admin');
+                    } else {
+                        errEl.innerText = '帳號或密碼錯誤（離線預設：admin / admin123）';
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+
                 try {
-                    const framesRef = collection(db, 'artifacts', appId, 'public', 'data', 'frames');
-                    const uploaderName = auth?.currentUser?.email ? auth.currentUser.email.split('@')[0] : 'unknown';
-                    await addDoc(framesRef, {
-                        name: name,
-                        url: url,
-                        timestamp: Date.now(),
-                        uploaderUid: auth?.currentUser ? auth.currentUser.uid : null,
-                        uploaderName: uploaderName
-                    });
-                    nameInput.value = '';
-                    urlInput.value = '';
-                    showToast("✅ 邊框上傳成功");
+                    const email = user.includes('@') ? user : `${user}@photobooth.local`;
+                    await signInWithEmailAndPassword(auth, email, pass);
+                    document.getElementById('admin-user-display').innerText = user;
+                    loginModal.classList.add('hidden');
+                    switchView('admin');
                 } catch (err) {
-                    await uiAlert("新增邊框失敗！", "錯誤");
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = "上傳邊框";
+                    errEl.innerText = '登入失敗，請檢查帳號與密碼。';
+                    errEl.classList.remove('hidden');
                 }
             };
-            testImg.onerror = async () => {
-                await uiAlert("圖片載入失敗！可能是防盜鏈或網址無效。", "驗證失敗");
-                submitBtn.disabled = false;
-                submitBtn.innerText = "上傳邊框";
+
+            // 後台照片批次操作與預覽視窗
+            document.getElementById('btn-select-all').onclick = () => {
+                const combined = db ? allAdminPhotos : localSessionPhotos;
+                const start = (currentPhotoPage - 1) * PHOTOS_PER_PAGE;
+                const pageItems = combined.slice(start, start + PHOTOS_PER_PAGE);
+                const allSelected = pageItems.every(p => selectedPhotos.has(p.id));
+                pageItems.forEach(p => {
+                    if (allSelected) selectedPhotos.delete(p.id);
+                    else selectedPhotos.add(p.id);
+                });
+                renderAdminPhotos();
             };
-            testImg.src = url;
-        });
 
-        // ==========================================
-        // 帳號與密碼管理視窗邏輯
-        // ==========================================
-        const modalPwd = document.getElementById('modal-change-password');
-        const modalCollab = document.getElementById('modal-add-collaborator');
+            document.getElementById('btn-batch-delete').onclick = async () => {
+                if (selectedPhotos.size === 0) return;
+                const ok = await uiConfirm(`確定要永久刪除已選取的 ${selectedPhotos.size} 張照片嗎？`, '批次刪除');
+                if (!ok) return;
+                const combined = db ? allAdminPhotos : localSessionPhotos;
+                const targets = combined.filter(p => selectedPhotos.has(p.id));
+                for (const t of targets) {
+                    await deleteSinglePhoto(t.id, t.driveFileId);
+                }
+                selectedPhotos.clear();
+                renderAdminPhotos();
+                showToast('批次刪除完成');
+            };
 
-        document.getElementById('btn-open-password-modal')?.addEventListener('click', () => {
-            modalPwd.classList.remove('hidden');
-            document.getElementById('change-pwd-msg').classList.add('hidden');
-        });
-        document.getElementById('btn-close-password-modal')?.addEventListener('click', () => modalPwd.classList.add('hidden'));
+            const previewModal = document.getElementById('modal-photo-preview');
+            document.getElementById('btn-close-photo-preview').onclick = () => previewModal.classList.add('hidden');
+            document.getElementById('btn-preview-download-img').onclick = () => {
+                if (currentPreviewPhoto) downloadImage(currentPreviewPhoto.imageUrl);
+            };
+            document.getElementById('btn-preview-download-pdf').onclick = () => {
+                if (currentPreviewPhoto) downloadPDF4x6(currentPreviewPhoto.imageUrl);
+            };
+            document.getElementById('btn-preview-delete-photo').onclick = async () => {
+                if (!currentPreviewPhoto) return;
+                const ok = await uiConfirm('確定要永久刪除這張照片嗎？', '刪除照片');
+                if (!ok) return;
+                await deleteSinglePhoto(currentPreviewPhoto.id, currentPreviewPhoto.driveFileId);
+                currentPreviewPhoto = null;
+                previewModal.classList.add('hidden');
+                showToast('已刪除照片');
+            };
 
-        document.getElementById('btn-open-collab-modal')?.addEventListener('click', () => {
-            modalCollab.classList.remove('hidden');
-            document.getElementById('add-collab-msg').classList.add('hidden');
-        });
-        document.getElementById('btn-close-collab-modal')?.addEventListener('click', () => modalCollab.classList.add('hidden'));
-
-        document.getElementById('form-change-password')?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const newPwd = document.getElementById('new-password').value;
-            const msgEl = document.getElementById('change-pwd-msg');
-            const btn = e.target.querySelector('button');
-
-            msgEl.classList.add('hidden');
-            btn.disabled = true;
-            btn.innerText = "更新中...";
-
-            try {
-                if (!auth?.currentUser || auth.currentUser.isAnonymous) throw new Error("無效身分。");
-                await updatePassword(auth.currentUser, newPwd);
-                msgEl.innerText = "✅ 更新成功！";
-                msgEl.className = "text-sm text-center mt-4 text-green-600 font-bold bg-green-50 py-2 rounded-lg";
-                e.target.reset();
-                setTimeout(() => modalPwd.classList.add('hidden'), 1500);
-            } catch (err) {
-                msgEl.innerText = err.code === 'auth/requires-recent-login' ? "❌ 驗證過期，請重新登入。" : "❌ 失敗：" + err.message;
-                msgEl.className = "text-sm text-center mt-4 text-red-500 font-bold bg-red-50 py-2 rounded-lg";
-            } finally {
-                msgEl.classList.remove('hidden');
-                btn.disabled = false;
-                btn.innerText = "確認更新";
-            }
-        });
-
-        document.getElementById('form-add-collaborator')?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const username = document.getElementById('new-collab-username').value.trim();
-            const pwd = document.getElementById('new-collab-password').value;
-            const note = document.getElementById('new-collab-note').value.trim();
-            const email = getFakeEmail(username);
-            const msgEl = document.getElementById('add-collab-msg');
-            const btn = e.target.querySelector('button');
-
-            msgEl.classList.add('hidden');
-            btn.disabled = true;
-            btn.innerText = "建立中...";
-
-            try {
-                const appName = "SecondaryApp_" + Date.now();
-                const secondaryApp = initializeApp(firebaseConfig, appName);
-                const secondaryAuth = getAuth(secondaryApp);
-                await createUserWithEmailAndPassword(secondaryAuth, email, pwd);
-                await signOut(secondaryAuth);
-
+            // 後台外觀設定儲存
+            document.getElementById('btn-save-config').onclick = async () => {
+                const newCfg = {
+                    siteTitle: document.getElementById('admin-input-title').value.trim() || '長安拍貼機',
+                    logoUrl: document.getElementById('admin-input-logo').value.trim() || DEFAULT_LOGO,
+                    bgUrl: document.getElementById('admin-input-bg').value.trim()
+                };
+                applySiteConfig(newCfg);
                 if (db) {
-                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'collaborators'), {
-                        username: username,
-                        email: email,
-                        note: note,
-                        timestamp: Date.now()
-                    });
+                    try {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'siteConfig'), newCfg, { merge: true });
+                    } catch (e) {}
                 }
+                showToast('外觀設定已儲存！');
+            };
 
-                msgEl.innerText = "✅ 建立成功！";
-                msgEl.className = "text-sm text-center mt-4 text-green-600 font-bold bg-green-50 py-2 rounded-lg";
-                e.target.reset();
-                setTimeout(() => modalCollab.classList.add('hidden'), 1500);
-            } catch (err) {
-                msgEl.innerText = "❌ 建立失敗：" + err.message;
-                msgEl.className = "text-sm text-center mt-4 text-red-500 font-bold bg-red-50 py-2 rounded-lg";
-            } finally {
-                msgEl.classList.remove('hidden');
-                btn.disabled = false;
-                btn.innerText = "建立帳號";
-            }
-        });
-
-        document.getElementById('btn-logout').addEventListener('click', async () => {
-            if (auth) await signOut(auth);
-            if (auth) await signInAnonymously(auth);
-            setupBoothMode();
-        });
-        document.getElementById('btn-admin-home').addEventListener('click', () => setupBoothMode());
-
-        // ==========================================
-        // 全螢幕切換與返回功能邏輯
-        // ==========================================
-        function isFullscreenActive() {
-            return !!(
-                document.fullscreenElement ||
-                document.webkitFullscreenElement ||
-                document.mozFullScreenElement ||
-                document.msFullscreenElement
-            );
-        }
-
-        function updateFullscreenUI() {
-            const active = isFullscreenActive();
-            document.querySelectorAll('.fullscreen-icon').forEach(icon => {
-                icon.classList.toggle('fa-expand', !active);
-                icon.classList.toggle('fa-compress', active);
-            });
-            document.querySelectorAll('.fullscreen-label').forEach(label => {
-                label.innerText = active ? '退出全螢幕' : '全螢幕';
-            });
-        }
-
-        async function toggleFullscreen() {
-            try {
-                if (!isFullscreenActive()) {
-                    const el = document.documentElement;
-                    if (el.requestFullscreen) await el.requestFullscreen();
-                    else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
-                    else if (el.msRequestFullscreen) await el.msRequestFullscreen();
-                    else {
-                        showToast("此裝置不支援網頁全螢幕，建議使用「加入主畫面」開啟");
-                        return;
+            // 後台新增邊框
+            document.getElementById('form-add-frame').onsubmit = async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('new-frame-name').value.trim() || '自訂邊框';
+                const url = document.getElementById('new-frame-url').value.trim();
+                if (!url) return;
+                if (db) {
+                    try {
+                        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'frames'), {
+                            name, url, createdAt: Date.now()
+                        });
+                    } catch (err) {
+                        frames.push({ id: 'local_' + Date.now(), name, url, isLocal: true });
+                        renderAdminFrames();
                     }
                 } else {
-                    if (document.exitFullscreen) await document.exitFullscreen();
-                    else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
-                    else if (document.msExitFullscreen) await document.msExitFullscreen();
+                    frames.push({ id: 'local_' + Date.now(), name, url, isLocal: true });
+                    renderAdminFrames();
                 }
-            } catch (err) {
-                console.warn("全螢幕切換受限:", err);
-                showToast("瀏覽器或預覽視窗目前限制全螢幕模式，請於獨立分頁開啟使用");
-            }
+                document.getElementById('new-frame-name').value = '';
+                document.getElementById('new-frame-url').value = '';
+                showToast('已新增邊框');
+            };
+
+            // 密碼與協作者 Modal
+            const pwdModal = document.getElementById('modal-change-password');
+            const collabModal = document.getElementById('modal-add-collaborator');
+            document.getElementById('btn-open-password-modal').onclick = () => pwdModal.classList.remove('hidden');
+            document.getElementById('btn-close-password-modal').onclick = () => pwdModal.classList.add('hidden');
+            document.getElementById('btn-open-collab-modal').onclick = () => collabModal.classList.remove('hidden');
+            document.getElementById('btn-close-collab-modal').onclick = () => collabModal.classList.add('hidden');
+
+            document.getElementById('form-change-password').onsubmit = async (e) => {
+                e.preventDefault();
+                const newPwd = document.getElementById('new-password').value;
+                const msg = document.getElementById('change-pwd-msg');
+                if (!auth || !auth.currentUser) {
+                    msg.innerText = '離線模式無法變更雲端密碼';
+                    msg.className = 'text-sm text-center mt-4 text-amber-600';
+                    msg.classList.remove('hidden');
+                    return;
+                }
+                try {
+                    await updatePassword(auth.currentUser, newPwd);
+                    msg.innerText = '密碼已更新成功！';
+                    msg.className = 'text-sm text-center mt-4 text-emerald-600 font-bold';
+                    msg.classList.remove('hidden');
+                } catch (err) {
+                    msg.innerText = '更新失敗，請重新登入後再試。';
+                    msg.className = 'text-sm text-center mt-4 text-red-500';
+                    msg.classList.remove('hidden');
+                }
+            };
         }
 
-        document.querySelectorAll('.btn-toggle-fullscreen').forEach(btn => {
-            btn.addEventListener('click', toggleFullscreen);
-        });
-        document.addEventListener('fullscreenchange', updateFullscreenUI);
-        document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+        // ==========================================
+        // 系統啟動入口
+        // ==========================================
+        async function initApp() {
+            bindAllEvents();
+            applySiteConfig(currentConfig);
+            updateCanvasOrientation();
+            updateFrameImage();
+            renderBgSelectorGrid();
+            updateKeyModeUI();
+            updateFullscreenUI();
 
-        document.getElementById('btn-booth-back')?.addEventListener('click', () => {
-            if (isFullscreenActive()) {
-                toggleFullscreen();
-            } else if (window.history.length > 1 && document.referrer) {
-                window.history.back();
-            } else {
-                showToast("目前已在拍貼機主畫面");
+            // 讀取雲端外觀設定與自訂邊框
+            if (db) {
+                try {
+                    if (auth && !auth.currentUser) {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    }
+                    const cfgSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'siteConfig'));
+                    if (cfgSnap.exists()) applySiteConfig(cfgSnap.data());
+
+                    unsubscribeFrames = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'frames'), (snap) => {
+                        const cloudFrames = [];
+                        snap.forEach(d => cloudFrames.push({ id: d.id, ...d.data() }));
+                        frames = [...DEFAULT_FRAMES, ...cloudFrames];
+                        updateFrameImage();
+                        renderAdminFrames();
+                    });
+                } catch (e) {
+                    console.warn("讀取雲端初始資料略過:", e);
+                }
             }
-        });
-        document.getElementById('btn-result-back')?.addEventListener('click', () => {
-            setupBoothMode();
-            if (gestureRecognizer) document.getElementById('gesture-hint').classList.remove('hidden');
-        });
-        document.getElementById('btn-shared-back')?.addEventListener('click', () => {
-            window.history.replaceState({}, document.title, window.location.pathname);
-            setupBoothMode();
-        });
+
+            const params = new URLSearchParams(window.location.search);
+            const sharedId = params.get('photoId');
+            if (sharedId) {
+                await setupSharedView(sharedId);
+            } else {
+                switchView('booth');
+                initMediaPipe();
+            }
+        }
 
         window.addEventListener('load', initApp);
     </script>
