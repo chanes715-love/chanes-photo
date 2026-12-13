@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>長安拍貼機</title>
+    <title>2026臺中EDU-BUFFET課程流動心饗宴</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome -->
@@ -173,12 +173,12 @@
 
     <!-- 主視圖：拍貼機畫面 -->
     <div id="view-booth" class="flex-1 flex flex-col items-center justify-center p-2 sm:p-3 relative z-10 hidden w-full overflow-y-auto no-scrollbar">
-        <!-- 頂部 Logo 與活動標題 -->
-        <div class="flex items-center justify-center mb-2 md:mb-3 bg-white/80 px-4 sm:px-6 py-1.5 rounded-full backdrop-blur-sm shadow-sm max-w-[88vw]">
-            <div class="w-9 h-9 md:w-20 md:h-20 mr-2.5 rounded-full overflow-hidden border-2 border-white shadow-sm bg-white flex items-center justify-center shrink-0">
-                <img src="https://raw.githubusercontent.com/chanes715-love/chanes-photo/refs/heads/main/chanes-1.png" alt="Logo" class="dynamic-site-logo w-full h-full object-contain p-1" onerror="this.src='https://placehold.co/200x200/0d3b8c/ffffff?text=EDU'">
+        <!-- 頂部 Logo 與活動標題（精巧緊湊白框） -->
+        <div class="flex items-center justify-center mb-2 bg-white/85 px-3 sm:px-4 py-1 rounded-full backdrop-blur-sm shadow-sm max-w-[86vw]">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 mr-2 rounded-full overflow-hidden bg-white flex items-center justify-center shrink-0">
+                <img src="https://placehold.co/200x200/0d3b8c/ffffff?text=EDU" alt="Logo" class="dynamic-site-logo w-full h-full object-contain scale-125" onerror="this.src='https://placehold.co/200x200/0d3b8c/ffffff?text=EDU'">
             </div>
-            <h1 class="dynamic-site-title font-cute text-base sm:text-xl md:text-2xl lg:text-3xl font-black text-[#2c3e50] tracking-wider truncate">2026臺中EDU-BUFFET課程流動心饗宴</h1>
+            <h1 class="dynamic-site-title font-cute text-base sm:text-lg md:text-xl lg:text-2xl font-black text-[#2c3e50] tracking-wide truncate">2026臺中EDU-BUFFET課程流動心饗宴</h1>
         </div>
         
         <!-- 相機與畫布容器 (4×6 吋 3:2 橫式與 2:3 直式動態切換) -->
@@ -477,11 +477,11 @@
             <form id="form-login" class="flex flex-col gap-4">
                 <div>
                     <label class="block text-sm font-bold text-gray-600 mb-1">帳號</label>
-                    <input type="text" id="login-username" placeholder="" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
+                    <input type="text" id="login-username" placeholder="預設: admin" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-600 mb-1">密碼</label>
-                    <input type="password" id="login-password" placeholder="" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
+                    <input type="password" id="login-password" placeholder="預設: admin123" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-pink-300 focus:outline-none bg-gray-50">
                 </div>
                 <button type="submit" id="btn-submit-login" class="w-full bg-gray-800 text-white py-3 rounded-xl font-bold hover:bg-gray-900 transition mt-2 shadow-md">
                     安全登入
@@ -637,16 +637,15 @@
         // =========================================================================
         // ⭐⭐⭐ 【資料庫與雲端硬碟設定區】請在這裡填入您的 Firebase 與 GAS 設定 ⭐⭐⭐
         // =========================================================================
-        const firebaseConfig = {
-  apiKey: "AIzaSyC4xX1pgQECCv_0BPJ7c3evNJHDLPvZkmE",
+        let firebaseConfig = {
+             apiKey: "AIzaSyC4xX1pgQECCv_0BPJ7c3evNJHDLPvZkmE",
   authDomain: "photobooth-92401.firebaseapp.com",
   projectId: "photobooth-92401",
   storageBucket: "photobooth-92401.firebasestorage.app",
   messagingSenderId: "948611804541",
   appId: "1:948611804541:web:7503665164cc4ac6907014"
-};
-      
 
+        };
 
         // 若在雲端預覽環境執行，自動套用環境變數的設定
         if (typeof __firebase_config !== 'undefined' && __firebase_config) {
